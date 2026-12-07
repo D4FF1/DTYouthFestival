@@ -163,6 +163,7 @@
       detail: c.detail || "",
       requirements: c.requirements || [],
       rules: c.rules || [],
+      detailUrl: c.detailUrl || "",
       registrationUrl: c.registrationUrl || "",
       note: c.note || ""
     };
@@ -176,6 +177,13 @@
   var activeLevel = "all";
   var activeCategory = "all";
 
+  function detailBtnHTML(c) {
+    if (c.detailUrl) {
+      return '<a class="btn small ghost" target="_blank" rel="noopener" href="' +
+        escAttr(c.detailUrl) + '">Lihat detail</a>';
+    }
+    return '<button type="button" class="btn small ghost" data-no-detail="1">Lihat detail</button>';
+  }
   function compRegUrl(c) {
     return c.registrationUrl || (D.registration && D.registration.url) || "";
   }
@@ -271,7 +279,7 @@
       (c.desc ? '<p class="comp-desc">' + esc(c.desc) + "</p>" : "") +
       (metaBits.length ? '<p class="comp-meta">' + metaBits.join(" <i>•</i> ") + "</p>" : "") +
       '<div class="card-actions">' +
-        '<button type="button" class="btn small ghost" data-detail="' + c._i + '">Lihat detail</button>' +
+        detailBtnHTML(c) +
         regBtnHTML(c, "") +
       "</div>" +
       "</li>";
@@ -345,9 +353,9 @@
 
   if (grid) {
     grid.addEventListener("click", function (e) {
-      var detail = e.target.closest("[data-detail]");
-      if (detail) {
-        openDetail(parseInt(detail.getAttribute("data-detail"), 10));
+      var noDetail = e.target.closest("[data-no-detail]");
+      if (noDetail) {
+        toast("Panduan lomba ini belum tersedia. Pantau halaman ini untuk pembaruan.");
         return;
       }
       var soon = e.target.closest("[data-soon]");

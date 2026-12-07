@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    DT YOUTH FESTIVAL 2027 — data.js
    Satu-satunya file yang perlu diedit admin.
    Data perlombaan diambil dari guidebook resmi di folder lomba2/.
@@ -59,6 +59,7 @@ window.DTYF = {
         "Peserta wajib berpakaian rapi, sopan, dan menutup aurat",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1YGI0_Z3IXfa9FYFPuNHv8LTb5W7s7Cz_/edit#heading=h.9n2h01zi9foh",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Contact Person: Husna Athiyah R (087776736350)"
     },
@@ -87,6 +88,7 @@ window.DTYF = {
         "5 peserta terbaik penyisihan masuk babak final",
         "Keputusan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1JMijZckYnryzEUFy-InzcOndCduEeMUq/edit#heading=h.9n2h01zi9foh",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Contact Person: Husna Athiyah R (087776736350)"
     },
@@ -112,6 +114,7 @@ window.DTYF = {
         "Pemenang ditentukan dari keberanian, menyelesaikan track, dan kecepatan",
         "Keputusan juri tidak dapat diganggu gugat"
       ],
+      detailUrl: "https://docs.google.com/document/d/1lUIpNou_FX6GQhGs5q3LealXHf2ow0Tl/edit#heading=h.9n2h01zi9foh",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Contact Person: Husna Athiyah R (087776736350)"
     },
@@ -137,6 +140,7 @@ window.DTYF = {
         "Pemenang ditentukan dari keberanian, menyelesaikan track, dan kecepatan",
         "Keputusan juri tidak dapat diganggu gugat"
       ],
+      detailUrl: "https://docs.google.com/document/d/1rpdb2yCcXZdTulPE6miDe2W5d86M0W8L/edit",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Contact Person: Husna Athiyah R (087776736350)"
     },
@@ -169,6 +173,7 @@ window.DTYF = {
         "Tim yang tidak hadir 10 menit sebelum kick-off: WO (skor 3–0)",
         "Keputusan wasit bersifat mutlak"
       ],
+      detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Technical Meeting: Sabtu 16 Januari 2027 via Zoom"
     },
@@ -196,6 +201,7 @@ window.DTYF = {
         "Kisi-kisi soal mencakup materi kelas 4–6 SD sesuai bidang pilihan",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1HS_Cr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -224,6 +230,7 @@ window.DTYF = {
         "Vanes plastik, shaft karbon/aluminium, dan point broadhead dilarang",
         "Peserta memulai dan berhenti sesuai instruksi panitia"
       ],
+      detailUrl: "https://docs.google.com/document/d/1AOwxU4ub2kKS5rVu1HEYcJVltUDIosV7/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Jadwal bisa berubah menyesuaikan jumlah peserta"
     },
@@ -253,6 +260,7 @@ window.DTYF = {
         "Hadir 30 menit sebelum jadwal dan serahkan 3 rangkap naskah",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1c9P2nGSK30FYxjlxpnyGh8uPr8dr8qTi/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Fasilitas: E-Sertifikat, ID Card, akses Grand Opening DTYF, dokumentasi foto & video"
     },
@@ -280,6 +288,7 @@ window.DTYF = {
         "Hadir 30 menit sebelum jadwal, serahkan 3 rangkap naskah",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1I5HBS4zZ359IjxUcztfol27l4ycYh8yO/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -309,6 +318,7 @@ window.DTYF = {
         "Tidak boleh memperkenalkan diri sebelum/sesudah tampil",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1L3APBB3Ky1qgeeq5xoQzqbFlYGJ3-3oa/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Link minus one lagu wajib: https://bit.ly/LaguWajibDTYF2627"
     },
@@ -337,6 +347,7 @@ window.DTYF = {
         "Nilai sama → ditentukan berdasarkan pertimbangan dewan juri",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1RyZTx3eoZT2ejSjjVipqQkyf6AfsBJsO/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Fasilitas: E-Sertifikat, ID Card, akses Grand Opening, dokumentasi"
     },
@@ -369,6 +380,7 @@ window.DTYF = {
         "Panitia berhak mempublikasikan karya dengan kredit pembuat",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1UngmmtomALdM_QPceWrB6tZMjSR0UKxG/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Closing ceremony dihadiri para pemenang secara offline"
     },
@@ -398,6 +410,7 @@ window.DTYF = {
         "Kuota 50 putra + 50 putri",
         "Keputusan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1pIPkTt-2uWekxNgYdkEvX6VJmlXZeZNz/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Panduan lengkap tersedia di guidebook resmi"
     },
@@ -426,6 +439,7 @@ window.DTYF = {
         "Hak cipta tetap milik peserta",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1-uVw92cIjGwm3M5RiwhoLf6T5Es_Iqsv9sXXY3XG0Ig/edit?usp=drive_link",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kuota terbatas 50 peserta"
     },
@@ -453,6 +467,7 @@ window.DTYF = {
         "Poin tidak diakumulasi antar babak (kecuali modal awal final)",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1gZLCpcIteAi6sQvzKlREAGw0Cbz1XZMt/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -479,6 +494,7 @@ window.DTYF = {
         "Penilaian: kelancaran, ketepatan ayat, tajwid, makharijul huruf",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/175pSih5mJKLt9pbvP_II0Z5uqGX8nB8wGp_QYBahNMY/edit?usp=drive_link",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -505,6 +521,7 @@ window.DTYF = {
         "Dilarang berbuat curang atau mengganggu jalannya lomba",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1PbWWqgKDBDorh525uecKaGZD21FGSoCeR_PaoFAWPdvEf4vaGQ/edit?usp=drive_link",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -533,6 +550,7 @@ window.DTYF = {
         "Tema diumumkan setelah Technical Meeting",
         "Closing ceremony offline hanya untuk pemenang"
       ],
+      detailUrl: "https://docs.google.com/document/d/1QsZWkbpRTKVpYDX6R1zsyUw2IHfGjWFw0yUmsDhaYHg/edit?usp=drive_link",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Pendaftaran dibuka 30 November – 15 Januari"
     },
@@ -561,6 +579,7 @@ window.DTYF = {
         "Peserta wajib mengikuti Technical Meeting",
         "Keputusan dewan juri bersifat mutlak"
       ],
+      detailUrl: "",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -590,6 +609,7 @@ window.DTYF = {
         "Tidak mengandung unsur SARA atau pornografi",
         "Hadir 30 menit sebelum jadwal"
       ],
+      detailUrl: "https://docs.google.com/document/d/1V-hE0Tp_0HiDG-l721PJ9L1-AKGRj4gFsFR7Dz1QI5g/edit?usp=drive_link",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -618,6 +638,7 @@ window.DTYF = {
         "Peserta dipanggil 3 kali tidak hadir → didiskualifikasi",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1HrHmyO4llG7AETKG43_jaZ_TRjfl7Z0n/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://docs.google.com/forms/d/17EB9-thVPwl5Ke0TwExgHxJAv1EUjK17swcCbTbm7y0/edit",
       note: "Format konfirmasi WA: NasyidSMP_NamaSekolah_JumlahTim_NamaPengirim"
     },
@@ -648,6 +669,7 @@ window.DTYF = {
         "Pakaian sopan dan menutup aurat",
         "Keputusan juri bersifat mutlak"
       ],
+      detailUrl: "https://docs.google.com/document/d/1PbWWqgKDBDorh525uecKaGZD21FGSoCeR/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -676,6 +698,7 @@ window.DTYF = {
         "Tidak boleh dibantu atau diberi teks selama tampil",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1EAvkOLNLS_l0urONHOgAU38bJ5pZrkYj/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -704,6 +727,7 @@ window.DTYF = {
         "Penilaian: hafalan, tajwid, fashahah, makharijul huruf, adab, suara",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/19K6jYIet1w1SfxM_uOGwPuy4jMceclhJg9nn4T80I5c/edit?usp=drive_link",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -732,6 +756,7 @@ window.DTYF = {
         "Peserta mempertanggungjawabkan karya",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/19K6jYIet1w1SfxM_uOGwPuy4jMceclhJg9nn4T80I5c/edit?usp=drive_link",
       registrationUrl: "https://docs.google.com/forms/d/17EB9-thVPwl5Ke0TwExgHxJAv1EUjK17swcCbTbm7y0/edit",
       note: ""
     },
@@ -760,6 +785,7 @@ window.DTYF = {
         "Urutan tampil ditentukan panitia",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1icDcQ8rp7bK5n-UFbPW6y35j-UpAPZYH/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://docs.google.com/forms/d/17EB9-thVPwl5Ke0TwExgHxJAv1EUjK17swcCbTbm7y0/edit",
       note: ""
     },
@@ -791,6 +817,7 @@ window.DTYF = {
         "Pakaian sopan, rapi, sesuai syariat Islam",
         "Keputusan dewan juri bersifat final"
       ],
+      detailUrl: "https://docs.google.com/document/d/1ax0TIz4zEj3cyYXudBz4oO7P4uqk81avCXnUzFxyffQ/edit?usp=drive_link",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Lokasi: Aula RKB SMA Daarut Tauhiid Pi, Geger Kalong"
     },
@@ -822,6 +849,7 @@ window.DTYF = {
         "5 peserta tercepat selesai mendapat poin tambahan 3,3,2,2,1",
         "Keputusan juri bersifat mutlak"
       ],
+      detailUrl: "https://docs.google.com/document/d/1yeeCkuWbqJGNbBCISk30pNkt0yjU8Zgu/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     }
