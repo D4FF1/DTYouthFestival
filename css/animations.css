@@ -268,23 +268,31 @@ body.is-loading { overflow: hidden; }
    KINETIC TYPOGRAPHY
    ════════════════════════════════════════════════════════════ */
 .char-wrap {
-  display: inline-block;
+  display: inline-block !important;
   overflow: hidden;
   vertical-align: bottom;
   line-height: inherit;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
 }
 .char {
-  display: inline-block;
+  display: inline-block !important;
   will-change: transform, opacity;
   white-space: pre;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
 }
 .word {
-  display: inline-block;
+  display: inline-block !important;
   overflow: hidden;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
 }
 .word-inner {
-  display: inline-block;
+  display: inline-block !important;
   will-change: transform, opacity;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
 }
 
 
@@ -522,7 +530,11 @@ body.is-loading { overflow: hidden; }
 /* ════════════════════════════════════════════════════════════
    ABOUT SECTION
    ════════════════════════════════════════════════════════════ */
-.ghost-word { will-change: transform; }
+.ghost-word {
+  will-change: transform;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
 
 /* Highlight underline animation */
 .hl {

@@ -585,7 +585,8 @@ section {
   letter-spacing: -.02em;
 }
 
-.hero-title span {
+/* Keep each title line as a block, but force all split chars/words horizontal */
+.hero-title > span {
   display: block;
 }
 
@@ -604,9 +605,23 @@ section {
 .hero-title .t2 {
   font-weight: 700;
   display: block;
-  /* When JS splits into chars, keep them inline on one row */
-  white-space: nowrap;
+  /* Force horizontal layout even after JS char-split */
+  white-space: nowrap !important;
   overflow: visible;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
+
+/* Guaranteed horizontal for every split character / word inside the title */
+.hero-title .char-wrap,
+.hero-title .char,
+.hero-title .word,
+.hero-title .word-inner {
+  display: inline-block !important;
+  white-space: pre;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  vertical-align: bottom;
 }
 
 .hero-title .t3 {
@@ -944,6 +959,11 @@ section {
   letter-spacing: .02em;
 
   -webkit-text-stroke: 1.5px rgba(0, 27, 54, .07);
+
+  /* Force horizontal — never vertical / sideways */
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: nowrap;
 
   pointer-events: none;
   user-select: none;
