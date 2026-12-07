@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#001B36">
+<title>DT Youth Festival 2027 · Young Spirit, Big Impact!</title>
+<meta name="description" content="Daarut Tauhiid Youth Festival 2027 — festival kreativitas, prestasi, dan karya bermanfaat untuk jenjang TK, SD, SMP, dan SMA/K di Bandung. Young Spirit, Big Impact!">
+<meta name="author" content="Sekolah Daarut Tauhiid Indonesia">
+<link rel="canonical" href="https://dtyouthfestival.id/">
+<link rel="icon" type="image/png" href="assets/logo.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DT Youth Festival 2027">
+<meta property="og:title" content="DT Youth Festival 2027 · Young Spirit, Big Impact!">
+<meta property="og:description" content="Panggung kreativitas, prestasi, dan karya bermanfaat untuk generasi muda TK–SMA/K. Bandung, 2027.">
+<meta property="og:image" content="assets/logo.png">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="is-loading">
+
+<div id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Lewati ke konten utama</a>
+
+<!-- ══════════ PRELOADER ══════════ -->
+<div id="preloader" aria-hidden="true">
+  <button id="preloaderSkip" type="button">Skip intro</button>
+  <div class="pl-bg"></div>
+  <div class="pl-geo" aria-hidden="true">
+    <div class="pl-ring pl-ring-1"></div>
+    <div class="pl-ring pl-ring-2"></div>
+    <div class="pl-ring pl-ring-3"></div>
+    <div class="pl-dot pl-dot-1"></div>
+    <div class="pl-dot pl-dot-2"></div>
+    <div class="pl-dot pl-dot-3"></div>
+  </div>
+  <div class="pl-logo">
+    <img src="assets/logo.png" alt="" width="140" height="93">
+  </div>
+  <div class="pl-words">
+    <span class="pl-w1">Young</span>
+    <span class="pl-w2">Spirit</span>
+    <span class="pl-w3">Big Impact</span>
+  </div>
+  <div class="pl-bar"><div class="pl-fill"></div></div>
+  <div class="pl-year">2027</div>
+</div>
+
+<!-- ══════════ CUSTOM CURSOR ══════════ -->
+<div id="cursor" aria-hidden="true">
+  <div class="cur-dot"></div>
+  <div class="cur-ring"></div>
+  <span class="cur-label"></span>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home" aria-label="DT Youth Festival 2027 — kembali ke beranda">
+      <img src="assets/logo.png" alt="Logo DT Youth Festival 2027" width="84" height="56">
+    </a>
+    <button id="menuBtn" class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="menu" id="menu" aria-label="Navigasi utama">
+      <li><a href="#about">About</a></li>
+      <li><a href="#acara">Event</a></li>
+      <li><a href="#lomba">Lomba</a></li>
+      <li><a href="#lokasi">Lokasi</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+      <li><a class="pill" href="#daftar">Info Pendaftaran</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="home">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <canvas id="atmCanvas" aria-hidden="true"></canvas>
+    <div class="hero-bg" aria-hidden="true">
+      <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    </div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span>Sekolah Daarut Tauhiid Indonesia</p>
+        <h1 class="hero-title">
+          <span class="t1" data-split="words">Daarut Tauhiid</span>
+          <span class="t2" data-split="chars">Youth Festival</span>
+          <span class="t3">2027</span>
+        </h1>
+        <p class="tag">Young Spirit, Big Impact!</p>
+        <p class="lead">Panggung kreativitas, prestasi, dan karya bermanfaat bagi generasi muda dari jenjang TK sampai SMA/K. Datang, tampil, dan tinggalkan dampak.</p>
+        <div class="cta">
+          <a class="btn" href="#lomba">Lihat perlombaan</a>
+          <a class="btn on-dark" href="#daftar">Info pendaftaran</a>
+        </div>
+
+        <div class="count" id="countdown">
+          <div class="count-head">
+            <span>Menuju hari-H</span>
+            <span class="count-note" id="countNote">Tanggal tentatif</span>
+          </div>
+          <div class="count-grid">
+            <div class="cbox"><b id="cd-d">00</b><small>Hari</small></div>
+            <div class="cbox"><b id="cd-h">00</b><small>Jam</small></div>
+            <div class="cbox"><b id="cd-m">00</b><small>Menit</small></div>
+            <div class="cbox"><b id="cd-s">00</b><small>Detik</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 200 200" focusable="false">
+            <defs><path id="ringPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"></path></defs>
+            <text><textPath href="#ringPath">DT YOUTH FESTIVAL 2027 · BANDUNG · YOUNG SPIRIT BIG IMPACT · </textPath></text>
+          </svg>
+        </div>
+        <img class="hero-logo" src="assets/logo.png" alt="Identitas visual DT Youth Festival 2027: piala, palet lukis, topeng teater, nada musik, dan pelari" width="600" height="400" fetchpriority="high" decoding="async">
+        <span class="bub b1" aria-hidden="true"></span>
+        <span class="bub b2" aria-hidden="true"></span>
+        <span class="bub b3" aria-hidden="true"></span>
+        <span class="bub b4" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TICKER ══════════ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>Young Spirit, Big Impact!</span><span>Bertauhid</span><span>Berkarakter</span>
+        <span>Bermanfaat</span><span>TK · SD · SMP · SMA/K</span><span>Bandung 2027</span>
+      </div>
+      <div class="ticker-group">
+        <span>Young Spirit, Big Impact!</span><span>Bertauhid</span><span>Berkarakter</span>
+        <span>Bermanfaat</span><span>TK · SD · SMP · SMA/K</span><span>Bandung 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section class="about" id="about">
+    <span class="ghost-word" aria-hidden="true">IMPACT</span>
+    <div class="wrap">
+      <div class="about-top">
+        <div class="about-title rv">
+          <p class="kicker">Tentang festival</p>
+          <h2 data-split="words">Muda, berani,<br><span class="hl">berdampak.</span></h2>
+        </div>
+        <div class="about-lead rv">
+          <p class="lead">DT Youth Festival 2027 adalah panggung tahunan Sekolah Daarut Tauhiid Indonesia bagi anak dan remaja untuk menuangkan ide, menguji keberanian, dan menunjukkan karya terbaiknya.</p>
+          <p>Festival ini lahir dari keyakinan sederhana: generasi muda perlu ruang nyata untuk mencoba. Bukan hanya untuk menang, tetapi untuk berani tampil, belajar dari proses, dan menemukan potensi yang belum tergali.</p>
+          <p>Tema <strong>Young Spirit, Big Impact!</strong> merangkum dua hal yang saling menguatkan — semangat muda yang meluap, dan dampak yang ingin ditinggalkan. Semangat tanpa arah hanya menjadi keramaian; dampak tanpa semangat mudah kehilangan tenaga. Festival ini mempertemukan keduanya.</p>
+        </div>
+      </div>
+
+      <ul class="values">
+        <li class="rv">
+          <span class="vnum">01</span>
+          <h3>Bertauhid</h3>
+          <p>Setiap karya dan prestasi berangkat dari kesadaran akan Allah — bukan sekadar panggung, tetapi juga proses membentuk diri.</p>
+        </li>
+        <li class="rv">
+          <span class="vnum">02</span>
+          <h3>Berkarakter</h3>
+          <p>Sportif saat menang, lapang saat belum berhasil, dan santun kepada semua pihak yang terlibat.</p>
+        </li>
+        <li class="rv">
+          <span class="vnum">03</span>
+          <h3>Bermanfaat</h3>
+          <p>Karya terbaik adalah yang bisa dipakai orang lain — bukan hanya dipamerkan di atas panggung.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ EVENT INFO ══════════ -->
+  <section class="event" id="acara">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="kicker">Informasi acara</p>
+        <h2>Tandai kalendermu.</h2>
+        <p class="lead">Festival berlangsung beberapa hari di Bandung. Jadwal lengkap tiap lomba akan diumumkan panitia melalui halaman ini.</p>
+      </header>
+
+      <div class="facts rv">
+        <div class="fact date">
+          <small>Tanggal</small>
+          <b id="factDate">XX–XX Januari 2027</b>
+          <span>Tanggal pasti menunggu pengumuman resmi panitia.</span>
+        </div>
+        <div class="fact">
+          <small>Tahun</small>
+          <b>2027</b>
+        </div>
+        <div class="fact">
+          <small>Lokasi</small>
+          <b>Bandung</b>
+        </div>
+        <div class="fact wide">
+          <small>Jenjang peserta</small>
+          <div class="levels" id="factLevels">
+            <span>TK</span><span>SD</span><span>SMP</span><span>SMA/K</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ COMPETITIONS ══════════ -->
+  <section class="comp" id="lomba">
+    <div class="wrap">
+      <header class="sec-head split rv">
+        <div>
+          <p class="kicker">Perlombaan</p>
+          <h2>Temukan lomba<br>sesuai jenjangmu.</h2>
+        </div>
+        <p class="sec-note">Pilih jenjang kelas untuk menyaring daftar lomba. Klik <b>Lihat detail</b> untuk membaca deskripsi, persyaratan, dan ketentuan lengkap sebelum mendaftar.</p>
+      </header>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter jenjang kelas"></div>
+      <div class="filters cat-filters" id="catFilters" role="group" aria-label="Filter kategori lomba" hidden></div>
+      <p class="comp-count" id="compCount" aria-live="polite"></p>
+
+      <ul class="comp-grid" id="compGrid"></ul>
+
+      <!-- <div class="empty" id="compEmpty" hidden>
+        <img src="assets/logo.png" alt="" width="120" height="80" loading="lazy">
+        <div>
+          <h3>Belum ada lomba pada jenjang ini</h3>
+          <p>Coba pilih jenjang lain, atau kembali ke <b>Semua</b>. Daftar lomba, kategori, dan jadwal resmi akan diumumkan panitia di halaman ini.</p>
+        </div>
+      </div> -->
+    </div>
+  </section>
+
+  <!-- ══════════ LOCATION ══════════ -->
+  <section class="loc" id="lokasi">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="kicker">Lokasi</p>
+        <h2>Dua kampus, satu festival.</h2>
+        <p class="lead">Acara berlangsung di dua kampus Sekolah Daarut Tauhiid Indonesia. Ketuk tombol untuk membuka rute di Google Maps.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card-loc rv">
+          <div class="map">
+            <iframe title="Peta Kampus 1 — Jl. Gegerkalong Girang, Bandung" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Jl.%20Gegerkalong%20Girang%2C%20Sukasari%2C%20Bandung&z=15&output=embed"></iframe>
+          </div>
+          <div class="body body-blue">
+            <h3>Kampus 1</h3>
+            <p>Jl. Gegerkalong Girang, Gegerkalong / Isola, Kecamatan Sukasari, Bandung.</p>
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jl.+Gegerkalong+Girang%2C+Gegerkalong%2C+Kecamatan+Sukasari%2C+Bandung">Buka di Google Maps</a>
+          </div>
+        </article>
+
+        <article class="card-loc rv">
+          <div class="map">
+            <iframe title="Peta Kampus 2 — Jl. Cigugur Girang No. 33, Parongpong" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Jl.%20Cigugur%20Girang%20No.%2033%2C%20Parongpong%2C%20Bandung%20Barat&z=15&output=embed"></iframe>
+          </div>
+          <div class="body">
+            <h3>Kampus 2</h3>
+            <p>Jl. Babakan-Ciwaruga, Cigugur Girang, Kec. Parongpong, Kabupaten Bandung Barat.</p>
+            <a class="btn navy" target="_blank" rel="noopener" href="https://maps.app.goo.gl/YD7rYgKBTYYoiQLq5">Buka di Google Maps</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ REGISTRATION ══════════ -->
+  <section class="reg" id="daftar">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="kicker">Pendaftaran</p>
+        <h2>Siap tampil?<br>Daftar di sini.</h2>
+        <p class="note" id="regNote">Pendaftaran belum dibuka. Tautan resmi akan muncul di halaman ini.</p>
+      </header>
+
+      <ol class="steps rv">
+        <li><span>01</span><div><h3>Pilih jenjang</h3><p>Saring daftar lomba sesuai jenjang kelasmu.</p></div></li>
+        <li><span>02</span><div><h3>Baca detail</h3><p>Buka detail lomba dan pelajari persyaratannya.</p></div></li>
+        <li><span>03</span><div><h3>Isi formulir</h3><p>Klik <b>Daftar sekarang</b> — kamu diarahkan ke Google Forms resmi.</p></div></li>
+      </ol>
+      
+      <div class="reg-grid">
+        <div class="rv">
+          <h3 class="reg-sub">Persyaratan</h3>
+          <ul id="reqList" class="req-list">
+            <li>Persyaratan resmi akan diumumkan panitia.</li>
+          </ul>
+          <a class="btn is-off" id="regCta" href="#daftar" aria-disabled="true">
+            Link pendaftaran segera hadir
+          </a>
+        </div>
+
+        <div class="rv qr-wrapper">
+          <div id="qrBox" class="qr">
+            <img
+              src="assets/image/qrcode_438534479_fa9e351da12b0846baf1d0e34de8c4f6.png"
+              alt="QR Code Pendaftaran DT Youth Festival 2027"
+              class="qr-image"
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FAQ ══════════ -->
+  <section class="faq" id="faq">
+    <div class="wrap faq-wrap">
+      <header class="sec-head rv">
+        <p class="kicker">FAQ</p>
+        <h2>Pertanyaan yang sering muncul.</h2>
+        <p class="lead">Belum menemukan jawabannya? Hubungi panitia melalui bagian kontak di bawah.</p>
+      </header>
+      <div class="acc rv" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section class="contact" id="kontak">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="kicker">Kontak</p>
+        <h2>Hubungi panitia.</h2>
+        <p class="lead">Ada pertanyaan soal acara atau pendaftaran? Tim kami siap membantu.</p>
+      </header>
+
+      <div class="contact-grid">
+        <ul id="contactList" class="contact-list rv"></ul>
+        <div class="rv">
+          <p class="contact-mail-label">Email resmi</p>
+          <a class="mail" id="emailLink" href="#kontak">email@panitia-dtyf.id</a>
+          <div class="socials" id="socials" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="assets/logo.png" alt="DT Youth Festival 2027" width="144" height="96" loading="lazy">
+      <p><strong>Young Spirit, Big Impact!</strong><br>Festival kreativitas dan prestasi Sekolah Daarut Tauhiid Indonesia, Bandung.</p>
+    </div>
+    <div>
+      <h3>Navigasi</h3>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#acara">Event Information</a></li>
+        <li><a href="#lomba">Perlombaan</a></li>
+        <li><a href="#lokasi">Location</a></li>
+        <li><a href="#daftar">Pendaftaran</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Kontak</h3>
+      <ul id="footContact"></ul>
+    </div>
+  </div>
+  <p class="copy wrap">© <span id="year">2027</span> Daarut Tauhiid Youth Festival · Sekolah Daarut Tauhiid Indonesia</p>
+</footer>
+
+<!-- ══════════ MODAL DETAIL LOMBA ══════════ -->
+<dialog id="compModal" class="modal" aria-labelledby="mTitle">
+  <div class="modal-in">
+    <button class="modal-x" id="modalClose" type="button" aria-label="Tutup detail lomba">×</button>
+    <div id="modalBody"></div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+
+<!-- Three.js r165 (ES module shim via CDN) -->
+<script async src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+<!-- GSAP 3.12 + ScrollTrigger + CustomEase -->
+<script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+<!-- Animation system — runs after all libs are loaded -->
+<script>
+(function waitForLibs() {
+  var checks = 0;
+  var maxChecks = 120;
+  function tryInit() {
+    checks++;
+    var gsapReady  = typeof window.gsap !== "undefined";
+    var stReady    = gsapReady && typeof window.ScrollTrigger !== "undefined";
+    var ceReady    = gsapReady && typeof window.CustomEase !== "undefined";
+    var threeReady = typeof window.THREE !== "undefined";
+    if (gsapReady && stReady && ceReady && threeReady) {
+      var s = document.createElement("script");
+      s.src = "js/animations.js";
+      document.body.appendChild(s);
+    } else if (checks < maxChecks) {
+      setTimeout(tryInit, 50);
+    } else {
+      if (gsapReady && stReady) {
+        var s2 = document.createElement("script");
+        s2.src = "js/animations.js";
+        document.body.appendChild(s2);
+      }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", tryInit);
+  } else {
+    tryInit();
+  }
+})();
+</script>
+</body>
+</html>
