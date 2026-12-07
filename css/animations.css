@@ -1,10 +1,11 @@
 /* ============================================================
-   DT YOUTH FESTIVAL 2027 — animations.css  v2
-   Full immersive motion design layer
+   DT YOUTH FESTIVAL 2027 — animations.css  v3
+   Full cinematic motion design layer
    ============================================================ */
 
-/* ── Loading state ────────────────────────────────────────── */
+/* ── Loading state ─────────────────────────────────────────── */
 body.is-loading { overflow: hidden; }
+
 
 /* ════════════════════════════════════════════════════════════
    PRELOADER
@@ -27,7 +28,7 @@ body.is-loading { overflow: hidden; }
   background: var(--navy);
 }
 
-/* Animated gradient sweep across preloader bg */
+/* Gradient sweep */
 .pl-bg::after {
   content: "";
   position: absolute;
@@ -71,21 +72,9 @@ body.is-loading { overflow: hidden; }
   border-radius: 50%;
   opacity: 0;
 }
-.pl-dot-1 {
-  width: 10px; height: 10px;
-  background: var(--yellow);
-  top: 32%; left: 28%;
-}
-.pl-dot-2 {
-  width: 7px; height: 7px;
-  background: var(--blue);
-  top: 62%; right: 30%;
-}
-.pl-dot-3 {
-  width: 5px; height: 5px;
-  background: var(--green);
-  top: 24%; right: 24%;
-}
+.pl-dot-1 { width: 10px; height: 10px; background: var(--yellow); top: 32%; left: 28%; }
+.pl-dot-2 { width: 7px;  height: 7px;  background: var(--blue);   top: 62%; right: 30%; }
+.pl-dot-3 { width: 5px;  height: 5px;  background: var(--green);  top: 24%; right: 24%; }
 
 /* Logo */
 .pl-logo {
@@ -174,31 +163,22 @@ body.is-loading { overflow: hidden; }
   opacity: 0;
   transition: background .2s, color .2s;
 }
-#preloaderSkip:hover {
-  background: rgba(255,255,255,.18);
-  color: var(--white);
-}
-
-/* Preloader exit curtain */
-#preloader.pl-exit {
-  pointer-events: none;
-}
+#preloaderSkip:hover { background: rgba(255,255,255,.18); color: var(--white); }
 
 
 /* ════════════════════════════════════════════════════════════
-   CUSTOM CURSOR  (desktop / fine-pointer only)
+   CUSTOM CURSOR
    ════════════════════════════════════════════════════════════ */
 #cursor {
   position: fixed;
   top: 0; left: 0;
   z-index: 9000;
   pointer-events: none;
-  display: none; /* enabled by JS on fine-pointer devices */
+  display: none;
 }
 
 @media (pointer: fine) {
   #cursor { display: block; }
-  /* hide native cursor when custom one is active */
   body.cursor-active,
   body.cursor-active * { cursor: none !important; }
 }
@@ -218,11 +198,12 @@ body.is-loading { overflow: hidden; }
   margin: -18px 0 0 -18px;
   border: 2px solid rgba(248,171,0,.55);
   border-radius: 50%;
-  transition: width .35s cubic-bezier(.25,.46,.45,.94),
-              height .35s cubic-bezier(.25,.46,.45,.94),
-              margin .35s cubic-bezier(.25,.46,.45,.94),
-              border-color .3s ease,
-              background .3s ease;
+  transition:
+    width .35s cubic-bezier(.25,.46,.45,.94),
+    height .35s cubic-bezier(.25,.46,.45,.94),
+    margin .35s cubic-bezier(.25,.46,.45,.94),
+    border-color .3s ease,
+    background .3s ease;
   will-change: transform;
 }
 
@@ -242,30 +223,20 @@ body.is-loading { overflow: hidden; }
   pointer-events: none;
 }
 
-/* Hover states */
 #cursor.is-hover .cur-ring {
-  width: 56px; height: 56px;
-  margin: -28px 0 0 -28px;
+  width: 56px; height: 56px; margin: -28px 0 0 -28px;
   border-color: rgba(248,171,0,.8);
   background: rgba(248,171,0,.08);
 }
 #cursor.is-hover .cur-dot { transform: scale(.5); }
-
 #cursor.is-magnetic .cur-ring {
-  width: 64px; height: 64px;
-  margin: -32px 0 0 -32px;
+  width: 64px; height: 64px; margin: -32px 0 0 -32px;
   border-color: var(--yellow);
   background: rgba(248,171,0,.12);
 }
-
-#cursor.show-label .cur-label {
-  opacity: 1;
-  transform: scale(1);
-}
-
+#cursor.show-label .cur-label { opacity: 1; transform: scale(1); }
 #cursor.is-drag .cur-ring {
-  width: 72px; height: 72px;
-  margin: -36px 0 0 -36px;
+  width: 72px; height: 72px; margin: -36px 0 0 -36px;
   border-color: var(--blue);
   background: rgba(0,125,217,.1);
 }
@@ -294,7 +265,7 @@ body.is-loading { overflow: hidden; }
 
 
 /* ════════════════════════════════════════════════════════════
-   KINETIC TYPOGRAPHY  — split spans
+   KINETIC TYPOGRAPHY
    ════════════════════════════════════════════════════════════ */
 .char-wrap {
   display: inline-block;
@@ -330,7 +301,7 @@ body.is-loading { overflow: hidden; }
   background: linear-gradient(
     105deg,
     transparent 30%,
-    rgba(255,255,255,.5) 50%,
+    rgba(255,255,255,.52) 50%,
     transparent 70%
   );
   pointer-events: none;
@@ -338,7 +309,6 @@ body.is-loading { overflow: hidden; }
   z-index: 10;
   border-radius: inherit;
 }
-/* Ripple */
 .btn-ripple {
   position: absolute;
   border-radius: 50%;
@@ -353,14 +323,46 @@ body.is-loading { overflow: hidden; }
 
 
 /* ════════════════════════════════════════════════════════════
-   COMPETITION CARDS — 3D tilt + spotlight
+   COMPETITION CARDS — 3D tilt + spotlight + animated borders
    ════════════════════════════════════════════════════════════ */
 .comp-card {
   transform-style: preserve-3d;
   will-change: transform;
   position: relative;
   overflow: hidden;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease;
 }
+
+/* Animated gradient border on hover */
+.comp-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--r) + 2px);
+  background: linear-gradient(
+    135deg,
+    var(--yellow) 0%,
+    var(--blue) 50%,
+    var(--green) 100%
+  );
+  background-size: 200% 200%;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity .35s ease;
+  animation: borderRotate 3s linear infinite paused;
+}
+.comp-card:hover::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+@keyframes borderRotate {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 /* Spotlight overlay */
 .card-spotlight {
   position: absolute;
@@ -376,20 +378,33 @@ body.is-loading { overflow: hidden; }
   transition: opacity .3s ease;
   z-index: 5;
 }
-.comp-card:hover .card-spotlight { opacity: 1; }
 
-/* Gradient border on hover */
-.comp-card::after {
+/* Category icon pulse on hover */
+.comp-card:hover .comp-cat {
+  color: var(--navy);
+  transition: color .2s ease;
+}
+
+/* Image mask shimmer on new cards (class added by JS) */
+.comp-card-shimmer::after {
   content: "";
   position: absolute;
-  inset: -2px;
-  border-radius: calc(var(--r) + 2px);
-  background: linear-gradient(135deg, var(--yellow), var(--blue), var(--green));
-  opacity: 0;
-  z-index: -1;
-  transition: opacity .35s ease;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255,255,255,.18) 50%,
+    transparent 100%
+  );
+  animation: shimmerPass .7s ease forwards;
+  pointer-events: none;
+  z-index: 6;
 }
-.comp-card:hover::after { opacity: 1; }
+@keyframes shimmerPass {
+  to { left: 160%; }
+}
 
 
 /* ════════════════════════════════════════════════════════════
@@ -398,17 +413,48 @@ body.is-loading { overflow: hidden; }
 .card-loc {
   will-change: transform;
   transform-style: preserve-3d;
+  overflow: hidden;
 }
 .map { overflow: hidden; }
 .map iframe { will-change: transform; }
 
+/* Map overlay shimmer on card entrance */
+.card-loc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(255,255,255,.06) 55%,
+    transparent 70%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s ease;
+  z-index: 4;
+}
+.card-loc:hover::after { opacity: 1; }
+
 
 /* ════════════════════════════════════════════════════════════
-   QR CARD
+   QR CARD + SCAN LINE
    ════════════════════════════════════════════════════════════ */
 .qr {
   transform-style: preserve-3d;
   will-change: transform;
+}
+
+.qr-scan {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), var(--yellow), var(--blue), transparent);
+  border-radius: 1px;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(0,125,217,.7);
+  z-index: 5;
 }
 
 
@@ -447,18 +493,9 @@ body.is-loading { overflow: hidden; }
   background: var(--green);
   animation: blobDrift3 22s ease-in-out infinite alternate;
 }
-@keyframes blobDrift1 {
-  from { transform: translate(0,0) scale(1); }
-  to   { transform: translate(6%,8%) scale(1.08); }
-}
-@keyframes blobDrift2 {
-  from { transform: translate(0,0) scale(1); }
-  to   { transform: translate(-8%,-6%) scale(1.12); }
-}
-@keyframes blobDrift3 {
-  from { transform: translate(0,0) scale(1); }
-  to   { transform: translate(10%,-12%) scale(.9); }
-}
+@keyframes blobDrift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(6%,8%) scale(1.08); } }
+@keyframes blobDrift2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-8%,-6%) scale(1.12); } }
+@keyframes blobDrift3 { from { transform: translate(0,0) scale(1); } to { transform: translate(10%,-12%) scale(.9); } }
 
 /* Light beam */
 .atm-beam {
@@ -479,12 +516,11 @@ body.is-loading { overflow: hidden; }
   to   { transform: rotate(-10deg) translateX(-50%); opacity: 1; }
 }
 
-/* Sections with atmosphere get this class */
 .has-atm { overflow: hidden; position: relative; }
 
 
 /* ════════════════════════════════════════════════════════════
-   ABOUT SECTION — ghost word
+   ABOUT SECTION
    ════════════════════════════════════════════════════════════ */
 .ghost-word { will-change: transform; }
 
@@ -497,37 +533,178 @@ body.is-loading { overflow: hidden; }
   content: "";
   position: absolute;
   bottom: 2px; left: 0;
-  width: 0%; height: 6px;
+  width: 100%; height: 6px;
   background: var(--yellow);
   opacity: .65;
   border-radius: 2px;
-  transition: none; /* driven by GSAP */
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  transition: transform .8s cubic-bezier(.22,1,.36,1) .3s;
 }
+
+/* Trigger highlight once in-view (via GSAP backgroundSize — keep as is) */
 
 
 /* ════════════════════════════════════════════════════════════
-   SCROLL REVEAL — coexistence with existing .rv system
+   ABOUT VALUES — animated entry line
    ════════════════════════════════════════════════════════════ */
-[data-gsap-handled="1"].rv,
-[data-gsap-handled="1"].rv.pre {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
+.values {
+  position: relative;
 }
-
-/* Split chars/words initial hide — only when GSAP is ready */
-.split-ready .char { opacity: 0; }
-.split-ready .word-inner { opacity: 0; }
+.values::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--blue), var(--green));
+  transition: width 1.0s cubic-bezier(.22,1,.36,1);
+}
+.values.animated-in::before { width: 100%; }
 
 
 /* ════════════════════════════════════════════════════════════
-   NAVBAR
+   EVENT FACTS — cinematic number display
+   ════════════════════════════════════════════════════════════ */
+.fact {
+  will-change: transform, opacity;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.fact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,27,54,.12);
+}
+.fact b { display: block; will-change: contents; }
+
+/* Animated left border stripe */
+.fact::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 10%; bottom: 10%;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--yellow), var(--blue));
+  border-radius: 2px;
+  transform: scaleY(0);
+  transform-origin: 50% 0%;
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+.fact { position: relative; }
+.fact.in-view::before { transform: scaleY(1); }
+
+
+/* ════════════════════════════════════════════════════════════
+   REGISTRATION STEPS — connector lines
+   ════════════════════════════════════════════════════════════ */
+.steps {
+  position: relative;
+}
+.steps li {
+  position: relative;
+  will-change: transform, opacity;
+}
+
+/* Step number animated ring */
+.steps span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.steps span::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  opacity: 0;
+  transform: scale(0);
+  transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .4s ease;
+}
+.steps li:hover span::before {
+  opacity: .3;
+  transform: scale(1);
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   FAQ ACCORDION — enhanced
+   ════════════════════════════════════════════════════════════ */
+.acc-panel { will-change: grid-template-rows; }
+.acc-item  { will-change: box-shadow, background-color; }
+
+/* Animated left border on open */
+.acc-item {
+  border-left-width: 2px;
+  transition: border-left-color .3s ease, box-shadow .2s ease, background .2s ease;
+}
+.acc-item.open {
+  border-left-color: var(--yellow);
+  border-left-width: 4px;
+}
+
+/* Button + indicator animation */
+.acc-btn {
+  transition: background .18s ease, padding-left .2s ease;
+}
+.acc-item.open .acc-btn {
+  padding-left: 28px;
+}
+.acc-btn::after {
+  transition: transform .28s cubic-bezier(.22,1,.36,1), background .2s ease;
+}
+.acc-item.open .acc-btn::after {
+  transform: rotate(180deg);
+  background: var(--navy);
+  color: var(--white);
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   CONTACT — hover effects
+   ════════════════════════════════════════════════════════════ */
+.contact-list li {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.contact-list li:hover {
+  box-shadow: 0 6px 0 rgba(0,27,54,.14);
+  border-color: var(--blue);
+}
+
+/* Social icons */
+.socials a {
+  will-change: transform;
+  transition: background .18s ease, transform .22s ease;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   FOOTER — cinematic close
+   ════════════════════════════════════════════════════════════ */
+.foot-grid > * { will-change: transform, opacity; }
+
+.foot-accent-bar {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--yellow) 0%, var(--blue) 50%, var(--green) 100%);
+  transform-origin: 0% 50%;
+  pointer-events: none;
+}
+
+/* Footer nav links hover */
+footer a {
+  transition: color .16s ease, transform .18s ease;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   NAVBAR — indicator
    ════════════════════════════════════════════════════════════ */
 .brand img {
   will-change: transform;
   transform-origin: left center;
 }
-/* Active nav indicator underline */
 .menu a {
   position: relative;
 }
@@ -548,62 +725,54 @@ body.is-loading { overflow: hidden; }
 
 
 /* ════════════════════════════════════════════════════════════
-   SOCIAL ICONS
+   SCROLL REVEAL — coexistence with existing .rv system
    ════════════════════════════════════════════════════════════ */
-.socials a { will-change: transform; }
+[data-gsap-handled="1"].rv,
+[data-gsap-handled="1"].rv.pre {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Split chars/words initial hide */
+.split-ready .char { opacity: 0; }
+.split-ready .word-inner { opacity: 0; }
 
 
 /* ════════════════════════════════════════════════════════════
-   TICKER
-   ════════════════════════════════════════════════════════════ */
-/* no changes — existing marquee is fine */
-
-
-/* ════════════════════════════════════════════════════════════
-   FOOTER
-   ════════════════════════════════════════════════════════════ */
-.foot-grid > * { will-change: transform, opacity; }
-
-
-/* ════════════════════════════════════════════════════════════
-   ACC (FAQ)
-   ════════════════════════════════════════════════════════════ */
-.acc-panel { will-change: grid-template-rows; }
-.acc-item  { will-change: box-shadow, background-color; }
-
-
-/* ════════════════════════════════════════════════════════════
-   FACTS
-   ════════════════════════════════════════════════════════════ */
-.fact { will-change: transform, opacity; }
-
-/* Fact counter number pop */
-.fact b { display: block; will-change: contents; }
-
-
-/* ════════════════════════════════════════════════════════════
-   ORBS
+   ORBS & HERO ART
    ════════════════════════════════════════════════════════════ */
 .orb { will-change: transform; }
-
-
-/* ════════════════════════════════════════════════════════════
-   HERO ART
-   ════════════════════════════════════════════════════════════ */
 .hero-art { will-change: transform, opacity; }
 .hero-logo { will-change: transform; }
 
 
 /* ════════════════════════════════════════════════════════════
-   CHIP FILTER MICRO-BOUNCE
+   CHIPS
    ════════════════════════════════════════════════════════════ */
 .chip { will-change: transform; }
+.chip.on {
+  position: relative;
+  overflow: hidden;
+}
+.chip.on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,.12) 60%, transparent 70%);
+  pointer-events: none;
+}
 
 
 /* ════════════════════════════════════════════════════════════
-   STEPS — registration
+   STEPS
    ════════════════════════════════════════════════════════════ */
 .steps li { will-change: transform, opacity; }
+
+
+/* ════════════════════════════════════════════════════════════
+   TICKER — no changes (marquee is fine)
+   ════════════════════════════════════════════════════════════ */
 
 
 /* ════════════════════════════════════════════════════════════
@@ -626,16 +795,17 @@ body.is-loading { overflow: hidden; }
 
   #heroCanvas { opacity: .75; }
   #atmCanvas  { display: none; }
-
   .atm-blob   { filter: blur(60px); }
-
   .pl-ring-2,
   .pl-ring-3  { display: none; }
+
+  .foot-accent-bar { display: none; }
+  .comp-card::before { display: none; }
 }
 
 
 /* ════════════════════════════════════════════════════════════
-   REDUCED MOTION — kill everything decorative
+   REDUCED MOTION — kill all decorative
    ════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   #preloader  { display: none !important; }
@@ -645,9 +815,14 @@ body.is-loading { overflow: hidden; }
   .btn-shine  { display: none; }
   .atm-mesh,
   .atm-beam   { display: none; }
-  .pl-bg::after { animation: none; }
-  .atm-blob   { animation: none; }
-  .beamSway   { animation: none; }
+  .foot-accent-bar { display: none; }
+  .qr-scan    { display: none; }
+  .comp-card::before { display: none; }
+  .card-spotlight { display: none; }
+
+  .pl-bg::after   { animation: none; }
+  .atm-blob       { animation: none; }
+  beamSway        { animation: none; }
 
   [data-gsap-handled="1"].rv,
   [data-gsap-handled="1"].rv.pre {
@@ -658,4 +833,8 @@ body.is-loading { overflow: hidden; }
   .char, .word-inner { opacity: 1 !important; transform: none !important; }
 
   body.is-loading { overflow: auto; }
+
+  .hl::after { transform: scaleX(1) !important; }
+  .values::before { width: 100% !important; }
+  .acc-item.open .acc-btn { padding-left: 22px; }
 }
