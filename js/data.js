@@ -858,7 +858,9 @@ window.DTYF = {
 
   /* ── KONTAK ───────────────────────────────────────────── */
   contacts: [
-    { name: "Humas DTYF (Husna Athiyah R)", phone: "087776736350" }
+    { name: "Humas DTYF (Ustadzah Dini H.)", phone: "08112243019" },
+    { name: "Humas DTYF (M. Satria Gigih)", phone: "085147303364" },
+    { name: "Humas DTYF (Husna Athiyah)", phone: "087776736350" }
   ],
   email: "dtyouthfestival27@gmail.com",
 
