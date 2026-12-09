@@ -44,10 +44,34 @@
 <link rel="stylesheet" href="css/dark-mode.css">
 </head>
 
-<body>
+<body class="is-loading">
 
 <div id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Lewati ke konten utama</a>
+
+<!-- ══════════ PRELOADER ══════════ -->
+<div id="preloader" aria-hidden="true">
+  <button id="preloaderSkip" type="button">Skip intro</button>
+  <div class="pl-bg"></div>
+  <div class="pl-geo" aria-hidden="true">
+    <div class="pl-ring pl-ring-1"></div>
+    <div class="pl-ring pl-ring-2"></div>
+    <div class="pl-ring pl-ring-3"></div>
+    <div class="pl-dot pl-dot-1"></div>
+    <div class="pl-dot pl-dot-2"></div>
+    <div class="pl-dot pl-dot-3"></div>
+  </div>
+  <div class="pl-logo">
+    <img src="assets/logo.png" alt="" width="140" height="93">
+  </div>
+  <div class="pl-words">
+    <span class="pl-w1">Young</span>
+    <span class="pl-w2">Spirit</span>
+    <span class="pl-w3">Big Impact</span>
+  </div>
+  <div class="pl-bar"><div class="pl-fill"></div></div>
+  <div class="pl-year">2027</div>
+</div>
 
 <!-- ══════════ CUSTOM CURSOR ══════════ -->
 <div id="cursor" aria-hidden="true">
@@ -436,6 +460,7 @@
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+
 <!-- Animation system — runs after all libs loaded -->
 <script>
 (function waitForLibs() {
@@ -468,5 +493,29 @@
   }
 })();
 </script>
+
+<!-- ══════════ PRELOADER AUTO-SKIP ══════════ -->
+<!-- Tampil 900ms lalu klik otomatis tombol skip (memulai intro animasi) -->
+<script>
+(function () {
+  function autoSkip() {
+    var skip = document.getElementById('preloaderSkip');
+    if (skip) {
+      setTimeout(function () { skip.click(); }, 900);
+    } else {
+      // Fallback: kalau tombol tidak ada, hapus class is-loading langsung
+      setTimeout(function () {
+        document.body.classList.remove('is-loading');
+      }, 300);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', autoSkip);
+  } else {
+    autoSkip();
+  }
+})();
+</script>
+
 </body>
 </html>
