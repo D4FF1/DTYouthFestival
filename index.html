@@ -50,7 +50,7 @@
 <a class="skip" href="#main">Lewati ke konten utama</a>
 
 <!-- ══════════ PRELOADER ══════════ -->
-<div id="preloader" aria-hidden="true">
+<!-- <div id="preloader" aria-hidden="true">
   <button id="preloaderSkip" type="button">Skip intro</button>
   <div class="pl-bg"></div>
   <div class="pl-geo" aria-hidden="true">
@@ -71,7 +71,7 @@
   </div>
   <div class="pl-bar"><div class="pl-fill"></div></div>
   <div class="pl-year">2027</div>
-</div>
+</div> -->
 
 <!-- ══════════ CUSTOM CURSOR ══════════ -->
 <div id="cursor" aria-hidden="true">
@@ -89,6 +89,7 @@
     <ul class="menu" id="menu" aria-label="Navigasi utama">
       <li><a href="#about">About</a></li>
       <li><a href="#acara">Event</a></li>
+      <li><a href="#rundown">Rundown</a></li>   <!-- ← tambah ini -->
       <li><a href="#lomba">Lomba</a></li>
       <li><a href="#lokasi">Lokasi</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -270,6 +271,396 @@
     </div>
   </section>
 
+  <!-- ══════════ RUNDOWN ══════════ -->
+<section class="rundown" id="rundown">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="kicker">Rundown</p>
+      <h2>Susunan acara.</h2>
+      <p class="lead">Alur kegiatan DT Youth Festival 2027 dari pembukaan sampai penutupan. Jadwal bisa berubah — pantau pengumuman resmi panitia di halaman ini.</p>
+    </header>
+
+    <div class="rd-days" id="rdDays" role="group" aria-label="Pilih hari rundown">
+      <button type="button" class="rd-day active" aria-pressed="true" data-day="1">
+        <small>Hari 1</small><b>Jumat</b><span>23 Jan 2027</span>
+      </button>
+      <button type="button" class="rd-day" aria-pressed="false" data-day="2">
+        <small>Hari 2</small><b>Sabtu</b><span>24 Jan 2027</span>
+      </button>
+      <button type="button" class="rd-day" aria-pressed="false" data-day="3">
+        <small>Hari 3</small><b>Ahad</b><span>25 Jan 2027</span>
+      </button>
+    </div>
+
+    <ol class="rd-list" id="rdList" aria-live="polite"></ol>
+
+    <p class="rd-note">
+      <b>Catatan:</b> Semua waktu dalam WIB. Peserta diharapkan hadir 15 menit sebelum sesi dimulai.
+    </p>
+  </div>
+</section>
+
+<style>
+/* ══════════ RUNDOWN — LIGHT ══════════ */
+.rundown {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(255, 208, 70, .16), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, rgba(121, 184, 42, .06), transparent 45%),
+    #fdf8ec;
+}
+.rundown::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(7, 52, 95, .05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+.rundown .wrap { position: relative; z-index: 1; }
+
+.rd-days {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+.rd-day {
+  flex: 1;
+  min-width: 170px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #fff;
+  border: 2px solid #ffdc82;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgba(7, 52, 95, .08);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--f-body);
+  transition: transform .25s var(--ease, ease), box-shadow .25s, background .25s;
+}
+.rd-day small {
+  font-size: .7rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; color: #a86b00;
+}
+.rd-day b {
+  font-family: var(--f-head); font-size: 1.25rem;
+  color: #07345f; line-height: 1.1;
+}
+.rd-day span { font-size: .85rem; color: var(--ink-70); font-weight: 600; }
+.rd-day:hover { transform: translateY(-3px); box-shadow: 0 7px 0 rgba(7, 52, 95, .1); }
+.rd-day.active {
+  background: #ffb800;
+  border-color: #07345f;
+  box-shadow: 0 5px 0 #07345f;
+  transform: translateY(-2px);
+}
+.rd-day.active small,
+.rd-day.active b,
+.rd-day.active span { color: #07345f; }
+
+.rd-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.rd-item {
+  display: grid;
+  grid-template-columns: 110px 22px 1fr;
+  gap: 16px;
+  align-items: start;
+  animation: rdIn .45s var(--ease, cubic-bezier(.22,1,.36,1)) backwards;
+}
+.rd-item:nth-child(1) { animation-delay: .02s; }
+.rd-item:nth-child(2) { animation-delay: .06s; }
+.rd-item:nth-child(3) { animation-delay: .10s; }
+.rd-item:nth-child(4) { animation-delay: .14s; }
+.rd-item:nth-child(5) { animation-delay: .18s; }
+.rd-item:nth-child(6) { animation-delay: .22s; }
+.rd-item:nth-child(7) { animation-delay: .26s; }
+.rd-item:nth-child(8) { animation-delay: .30s; }
+.rd-item:nth-child(9) { animation-delay: .34s; }
+@keyframes rdIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rd-time {
+  padding-top: 18px;
+  text-align: right;
+  font-family: var(--f-head);
+}
+.rd-time b {
+  display: block;
+  font-size: 1.4rem;
+  color: #07345f;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rd-time small {
+  display: block;
+  margin-top: 3px;
+  font-size: .68rem; font-weight: 800; letter-spacing: .14em;
+  color: var(--ink-50);
+}
+
+.rd-dot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 100%;
+}
+.rd-dot::before {
+  content: "";
+  position: relative;
+  z-index: 2;
+  width: 16px; height: 16px;
+  margin-top: 20px;
+  border-radius: 50%;
+  background: #ffb800;
+  border: 3px solid #fdf8ec;
+  box-shadow: 0 0 0 2px #07345f;
+}
+.rd-dot::after {
+  content: "";
+  position: absolute;
+  top: 40px; bottom: -16px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    180deg,
+    #b9e1f6 0 6px, transparent 6px 12px
+  );
+  z-index: 1;
+}
+.rd-item:last-child .rd-dot::after { display: none; }
+
+.rd-card {
+  background: #fff;
+  border: 2px solid #c5e6f8;
+  border-radius: 20px;
+  padding: 18px 22px;
+  box-shadow: 0 4px 0 rgba(7, 52, 95, .08);
+  transition: transform .25s var(--ease, ease), box-shadow .25s;
+}
+.rd-card:hover { transform: translateY(-3px); box-shadow: 0 7px 0 rgba(7, 52, 95, .1); }
+.rd-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  margin-bottom: 8px;
+  background: #fff1c7;
+  color: #805400;
+  border-radius: 999px;
+  font-size: .7rem; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.rd-tag.break { background: #e8f6ff; color: #0783c8; }
+.rd-tag.key   { background: #ffb800; color: #07345f; }
+.rd-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  color: #07345f;
+  line-height: 1.3;
+}
+.rd-card p {
+  margin: 0;
+  font-size: .92rem;
+  color: var(--ink-70);
+  line-height: 1.55;
+  max-width: none;
+}
+
+.rd-note {
+  margin-top: 26px;
+  padding: 14px 18px;
+  background: #fffdf5;
+  border: 2px dashed #ffdc82;
+  border-radius: 16px;
+  font-size: .9rem;
+  color: var(--ink-70);
+  max-width: none;
+}
+.rd-note b { color: #07345f; }
+
+/* ─── DARK MODE ──────────────────────────────── */
+html.dark .rundown {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(255, 201, 63, .07), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, rgba(79, 184, 255, .05), transparent 45%),
+    var(--dm-bg-alt, #0A2138);
+}
+html.dark .rundown::before {
+  background-image: radial-gradient(rgba(148, 197, 240, .07) 1px, transparent 1px);
+}
+html.dark .rd-day {
+  background: var(--dm-surface, #0F2440);
+  border-color: rgba(255, 201, 63, .3);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .3);
+}
+html.dark .rd-day small { color: #FFC93F; }
+html.dark .rd-day b     { color: var(--dm-text, #EAF3FC); }
+html.dark .rd-day span  { color: var(--dm-text-70, rgba(234,243,252,.72)); }
+html.dark .rd-day:hover { background: var(--dm-surface-2, #162E4D); box-shadow: 0 7px 0 rgba(0,0,0,.35); }
+html.dark .rd-day.active {
+  background: #FFC93F; border-color: #07345f; box-shadow: 0 5px 0 #07345f;
+}
+html.dark .rd-day.active small,
+html.dark .rd-day.active b,
+html.dark .rd-day.active span { color: #07345f; }
+
+html.dark .rd-time b     { color: var(--dm-text, #EAF3FC); }
+html.dark .rd-time small { color: var(--dm-text-50, rgba(234,243,252,.5)); }
+
+html.dark .rd-dot::before {
+  background: #FFC93F;
+  border-color: var(--dm-bg-alt, #0A2138);
+  box-shadow: 0 0 0 2px #FFC93F;
+}
+html.dark .rd-dot::after {
+  background: repeating-linear-gradient(180deg,
+    rgba(148, 197, 240, .4) 0 6px, transparent 6px 12px);
+}
+
+html.dark .rd-card {
+  background: var(--dm-surface, #0F2440);
+  border-color: var(--dm-border-2, rgba(148,197,240,.28));
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .32);
+}
+html.dark .rd-card:hover { box-shadow: 0 7px 0 rgba(0, 0, 0, .38); }
+html.dark .rd-card h3 { color: var(--dm-text, #EAF3FC); }
+html.dark .rd-card p  { color: var(--dm-text-70, rgba(234,243,252,.72)); }
+
+html.dark .rd-tag         { background: rgba(255, 201, 63, .18); color: #FFC93F; }
+html.dark .rd-tag.break   { background: rgba(79, 184, 255, .18); color: #5FC0FF; }
+html.dark .rd-tag.key     { background: #FFC93F; color: #07345f; }
+
+html.dark .rd-note {
+  background: var(--dm-surface, #0F2440);
+  border-color: rgba(255, 201, 63, .38);
+  color: var(--dm-text-70, rgba(234,243,252,.72));
+}
+html.dark .rd-note b { color: var(--dm-text, #EAF3FC); }
+
+/* ─── RESPONSIVE ────────────────────────────── */
+@media (max-width: 640px) {
+  .rd-days    { gap: 8px; }
+  .rd-day     { min-width: 0; padding: 12px 14px; border-radius: 16px; }
+  .rd-day b   { font-size: 1.05rem; }
+  .rd-day span{ font-size: .76rem; }
+  .rd-item    { grid-template-columns: 62px 16px 1fr; gap: 10px; }
+  .rd-time    { padding-top: 16px; }
+  .rd-time b  { font-size: 1rem; }
+  .rd-time small { font-size: .58rem; }
+  .rd-dot::before { width: 12px; height: 12px; margin-top: 16px; border-width: 2px; }
+  .rd-dot::after  { top: 32px; }
+  .rd-card    { padding: 14px 16px; border-radius: 16px; }
+  .rd-card h3 { font-size: .98rem; }
+  .rd-card p  { font-size: .86rem; }
+}
+</style>
+
+<script>
+(function () {
+  var DATA = {
+    "1": [
+      { time:"07.30", tag:"Registrasi", title:"Registrasi Ulang Peserta",
+        desc:"Peserta hadir di lobi utama, verifikasi data, dan pengambilan ID card." },
+      { time:"08.00", tag:"Pembukaan", tagType:"key", title:"Upacara Pembukaan",
+        desc:"Pembacaan ayat suci Al-Qur'an, sambutan ketua panitia dan pimpinan sekolah." },
+      { time:"08.30", tag:"Performance", title:"Penampilan Pembuka",
+        desc:"Persembahan tari saman, nasyid, dan teater dari siswa DT." },
+      { time:"09.15", tag:"Lomba", title:"Sesi 1: Lomba TK",
+        desc:"Mewarnai, tahfidz juz 30, dan hafalan doa harian di Aula Kampus 1." },
+      { time:"11.00", tag:"Lomba", title:"Sesi 2: Lomba SD",
+        desc:"Kaligrafi, tahfidz, dan pidato di ruang kelas 4–6." },
+      { time:"12.00", tag:"ISHOMA", tagType:"break", title:"Istirahat, Sholat, Makan",
+        desc:"Sholat dzuhur berjamaah di masjid kampus, dilanjutkan makan siang." },
+      { time:"13.00", tag:"Lomba", title:"Lanjutan Lomba SD",
+        desc:"Lomba sains, matematika, dan seni kriya untuk siswa SD." },
+      { time:"15.00", tag:"Pengumuman", tagType:"key", title:"Pengumuman Juara Hari 1",
+        desc:"Pengumuman pemenang lomba TK dan SD, dilanjutkan penyerahan hadiah." },
+      { time:"16.00", tag:"Penutupan", title:"Closing Day 1",
+        desc:"Doa penutup dan foto bersama seluruh peserta hari pertama." }
+    ],
+    "2": [
+      { time:"07.30", tag:"Registrasi", title:"Registrasi Ulang Peserta",
+        desc:"Verifikasi data dan pembagian ID card untuk peserta SMP dan SMA/K." },
+      { time:"08.00", tag:"Pembukaan", title:"Pembukaan Hari 2",
+        desc:"Sambutan singkat dan briefing teknis lomba dari panitia." },
+      { time:"08.30", tag:"Lomba", title:"Sesi 1: Lomba SMP",
+        desc:"Olimpiade MIPA, tahfidz, dan kaligrafi di Kampus 1." },
+      { time:"10.30", tag:"Lomba", title:"Sesi 2: Lomba SMA/K",
+        desc:"Debat bahasa, story telling, dan robotik dasar di Kampus 2." },
+      { time:"12.00", tag:"ISHOMA", tagType:"break", title:"Istirahat, Sholat, Makan",
+        desc:"Sholat dzuhur berjamaah dan makan siang bersama." },
+      { time:"13.00", tag:"Workshop", title:"Workshop Kreatif",
+        desc:"Kelas singkat public speaking dan content creation untuk remaja." },
+      { time:"14.30", tag:"Lomba", title:"Lanjutan Lomba",
+        desc:"Final babak penyisihan dan penjurian karya." },
+      { time:"16.00", tag:"Pengumuman", tagType:"key", title:"Pengumuman Juara Hari 2",
+        desc:"Pengumuman pemenang lomba SMP dan SMA/K hari kedua." },
+      { time:"16.30", tag:"Penutupan", title:"Closing Day 2",
+        desc:"Doa penutup dan persiapan menuju grand final." }
+    ],
+    "3": [
+      { time:"07.30", tag:"Registrasi", title:"Registrasi Finalis",
+        desc:"Finalis hadir untuk konfirmasi kehadiran dan technical meeting singkat." },
+      { time:"08.00", tag:"Grand Final", tagType:"key", title:"Grand Final Semua Lomba",
+        desc:"Babak final seluruh cabang lomba. Penjurian langsung oleh dewan juri." },
+      { time:"10.00", tag:"Performance", title:"Penampilan Spesial",
+        desc:"Guest star dan persembahan seni dari siswa berprestasi DT." },
+      { time:"11.00", tag:"Pengumuman", tagType:"key", title:"Pengumuman Juara Umum",
+        desc:"Pengumuman juara umum, best of the best, dan penyerahan piala bergilir." },
+      { time:"11.30", tag:"Penutupan", tagType:"key", title:"Upacara Penutupan",
+        desc:"Sambutan penutup, doa, dan foto bersama seluruh peserta dan panitia." },
+      { time:"12.00", tag:"Selesai", title:"Acara Selesai",
+        desc:"Peserta dan tamu undangan dipersilakan pulang dengan tertib." }
+    ]
+  };
+
+  var list = document.getElementById("rdList");
+  var days = document.querySelectorAll(".rd-day");
+  if (!list || !days.length) return;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
+    });
+  }
+
+  function render(day) {
+    var items = DATA[day] || [];
+    list.innerHTML = items.map(function (it) {
+      return '<li class="rd-item">'
+        + '<div class="rd-time"><b>' + esc(it.time) + '</b><small>WIB</small></div>'
+        + '<div class="rd-dot" aria-hidden="true"></div>'
+        + '<div class="rd-card">'
+        +   (it.tag ? '<span class="rd-tag ' + (it.tagType || "") + '">' + esc(it.tag) + '</span>' : "")
+        +   '<h3>' + esc(it.title) + '</h3>'
+        +   (it.desc ? '<p>' + esc(it.desc) + '</p>' : "")
+        + '</div>'
+        + '</li>';
+    }).join("");
+  }
+
+  days.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      days.forEach(function (b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      render(btn.dataset.day);
+    });
+  });
+
+  render("1");
+})();
+</script>
+
   <!-- ══════════ COMPETITIONS ══════════ -->
   <section class="comp" id="lomba">
     <div class="wrap">
@@ -424,6 +815,7 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#acara">Event Information</a></li>
+        <li><a href="#rundown">Rundown</a></li>   <!-- ← tambah ini -->
         <li><a href="#lomba">Perlombaan</a></li>
         <li><a href="#lokasi">Location</a></li>
         <li><a href="#daftar">Pendaftaran</a></li>
