@@ -1,0 +1,687 @@
+/* ================================================================
+   DT YOUTH FESTIVAL 2027 — DARK MODE + THEME TOGGLE + LIVE CLOCK
+   Load AFTER style.css / animations.css / poster-theme.css
+   ================================================================ */
+
+/* ─── 1. NAV ACTIONS WRAPPER ──────────────────────────────────── */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.nav-actions .menu-btn { margin-left: 0; }
+
+@media (max-width: 1040px) {
+  .nav-actions { margin-left: auto; }
+}
+
+/* ─── 2. THEME TOGGLE ─────────────────────────────────────────── */
+.theme-toggle {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 36px;
+  padding: 0 7px;
+  background: rgba(255, 255, 255, .14);
+  border: 2px solid rgba(255, 255, 255, .42);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .22);
+  cursor: pointer;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  isolation: isolate;
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .25s var(--ease, cubic-bezier(.22,1,.36,1)),
+    transform .25s var(--ease, cubic-bezier(.22,1,.36,1));
+}
+.theme-toggle:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(0,0,0,.26); }
+.theme-toggle:active { transform: translateY(1px);  box-shadow: 0 2px 0 rgba(0,0,0,.22); }
+.theme-toggle:focus-visible { outline: 3px solid var(--yellow, #ffb800); outline-offset: 3px; }
+
+.tt-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--yellow, #ffb800);
+  box-shadow: 0 2px 5px rgba(0,0,0,.28), inset 0 -2px 0 rgba(0,0,0,.12);
+  transition:
+    transform .45s var(--ease, cubic-bezier(.22,1,.36,1)),
+    background .3s ease;
+  z-index: 1;
+}
+html.dark .tt-thumb {
+  transform: translateX(32px);
+  background: var(--blue, #168bd5);
+}
+
+.tt-icon {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  pointer-events: none;
+  transition: color .3s ease, transform .35s var(--ease, cubic-bezier(.22,1,.36,1));
+}
+.tt-sun  { color: #07345f; }
+.tt-moon { color: rgba(7, 52, 95, .45); transform: rotate(-25deg) scale(.88); }
+
+html.dark .tt-sun  { color: rgba(255,255,255,.45); }
+html.dark .tt-moon { color: #fff; transform: rotate(0) scale(1); }
+
+/* Smooth cross-fade when theme toggles */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color .32s ease,
+    color .32s ease,
+    border-color .32s ease,
+    box-shadow .32s ease !important;
+}
+
+/* ─── 3. DARK TOKENS ──────────────────────────────────────────── */
+html.dark {
+  color-scheme: dark;
+
+  --dm-bg:        #081B30;
+  --dm-bg-alt:    #0A2138;
+  --dm-surface:   #0F2440;
+  --dm-surface-2: #162E4D;
+  --dm-surface-3: #1E3A5C;
+  --dm-border:    rgba(148, 197, 240, .16);
+  --dm-border-2:  rgba(148, 197, 240, .28);
+  --dm-text:      #EAF3FC;
+  --dm-text-70:   rgba(234, 243, 252, .72);
+  --dm-text-50:   rgba(234, 243, 252, .5);
+
+  --ink:    var(--dm-text);
+  --ink-70: var(--dm-text-70);
+  --ink-50: var(--dm-text-50);
+  --line:   var(--dm-border);
+}
+
+html.dark body {
+  background: var(--dm-bg);
+  color: var(--dm-text);
+}
+
+/* ─── 4. NAV ──────────────────────────────────────────────────── */
+html.dark .nav {
+  background: rgba(8, 27, 48, .78);
+  border-bottom-color: rgba(255, 255, 255, .06);
+  box-shadow: 0 5px 24px rgba(0, 0, 0, .35);
+}
+html.dark .nav.stuck {
+  background: rgba(8, 27, 48, .94);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+}
+html.dark .nav.open { background: rgba(8, 27, 48, .98); }
+
+html.dark .menu a                { color: #E2EEFB; }
+html.dark .menu a:hover,
+html.dark .menu a.on             { background: rgba(255, 255, 255, .08); color: var(--yellow, #FFC93F); }
+html.dark .menu a.pill           { background: var(--yellow, #FFC93F); color: #07345f; }
+html.dark .menu a.pill:hover     { background: #FFD15C; color: #07345f; }
+html.dark .menu-btn span         { background: #07345f; }
+html.dark .theme-toggle          { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .28); }
+
+/* ─── 5. HERO — NIGHT SKY ─────────────────────────────────────── */
+html.dark .hero {
+  background: linear-gradient(125deg, #041528 0%, #0A2240 43%, #0E2C52 100%);
+  color: var(--dm-text);
+}
+html.dark .hero::before {
+  background:
+    radial-gradient(1px 1px at 12% 15%,  #fff, transparent 60%),
+    radial-gradient(1px 1px at 25% 8%,   #fff, transparent 60%),
+    radial-gradient(1.4px 1.4px at 45% 20%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 62% 12%,  #fff, transparent 60%),
+    radial-gradient(1px 1px at 78% 25%,  #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 88% 18%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 30% 35%,  #fff, transparent 60%),
+    radial-gradient(1px 1px at 70% 40%,  #fff, transparent 60%),
+    radial-gradient(1px 1px at 15% 50%,  #fff, transparent 60%),
+    radial-gradient(1px 1px at 92% 45%,  #fff, transparent 60%),
+    radial-gradient(1.4px 1.4px at 55% 55%, #fff, transparent 60%),
+    linear-gradient(180deg, rgba(4, 20, 40, .35), rgba(4, 20, 40, .72));
+  opacity: .9;
+}
+html.dark .hero::after {
+  background:
+    radial-gradient(ellipse at 8% 100%,  #1A3326 0 23%, transparent 24%),
+    radial-gradient(ellipse at 24% 110%, #1F3B2B 0 26%, transparent 27%),
+    radial-gradient(ellipse at 44% 110%, #142C20 0 25%, transparent 26%),
+    radial-gradient(ellipse at 68% 110%, #1A3628 0 27%, transparent 28%),
+    radial-gradient(ellipse at 91% 110%, #142C20 0 25%, transparent 26%),
+    linear-gradient(0deg, #142C20 0 28%, transparent 29%);
+}
+html.dark .hero-title           { color: var(--dm-text); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+html.dark .hero-title .t1       { color: var(--dm-text); }
+html.dark .hero-title .t2       { color: #7FD3FF; -webkit-text-stroke: 1px rgba(255,255,255,.35); text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+html.dark .hero-title .t3       { color: var(--yellow, #FFC93F); -webkit-text-stroke-color: var(--yellow, #FFC93F); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+html.dark .hero .eyebrow        { color: rgba(234,243,252,.85); }
+html.dark .hero .eyebrow span   { background: var(--yellow, #FFC93F); box-shadow: 0 0 0 5px rgba(255,201,63,.15); }
+html.dark .hero .lead           { color: var(--dm-text-70); text-shadow: none; }
+html.dark .hero .tag            { color: #07345f; box-shadow: 0 4px 0 rgba(0,0,0,.4); }
+html.dark .hero-bg .orb         { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); }
+html.dark #heroCanvas,
+html.dark #atmCanvas            { opacity: .12; }
+html.dark .hero-logo            { filter: drop-shadow(0 20px 34px rgba(0,0,0,.6)); }
+html.dark .ring text            { fill: var(--yellow, #FFC93F); }
+
+html.dark .count {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+html.dark .count::before        { background: linear-gradient(180deg, var(--yellow, #FFC93F), #4FB8FF, #A8DE45); }
+html.dark .count-head           { color: rgba(234,243,252,.75); }
+html.dark .count-note           { color: var(--yellow, #FFC93F); }
+html.dark .count .cbox          { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); }
+html.dark .count .cbox:hover    { background: rgba(255,255,255,.1); }
+html.dark .count .cbox b        { color: var(--yellow, #FFC93F); }
+html.dark .count .cbox small    { color: rgba(234,243,252,.65); }
+
+/* ─── 6. TICKER ───────────────────────────────────────────────── */
+html.dark .ticker {
+  background: #0e5c94;
+  border-block-color: rgba(255, 255, 255, .15);
+  box-shadow: 0 5px 0 rgba(0,0,0,.2);
+}
+html.dark .ticker-group span::after { color: var(--yellow, #FFC93F); }
+
+/* ─── 7. SHARED TYPOGRAPHY ────────────────────────────────────── */
+html.dark .kicker                { color: #5FC0FF; }
+html.dark .kicker::before        { background: currentColor; }
+html.dark .sec-head h2,
+html.dark .about-title h2        { color: var(--dm-text); }
+html.dark .hl                    { background: linear-gradient(transparent 56%, rgba(255,201,63,.55) 56% 91%, transparent 91%); }
+html.dark .sec-note              { color: var(--dm-text-70); }
+html.dark .sec-note b            { color: var(--dm-text); }
+
+/* ─── 8. BUTTONS ──────────────────────────────────────────────── */
+html.dark .btn {
+  border-color: rgba(255,255,255,.85);
+  box-shadow: 0 4px 0 #b37700;
+}
+html.dark .btn:hover { box-shadow: 0 7px 0 #b37700; }
+html.dark .btn:active { box-shadow: 0 2px 0 #b37700; }
+html.dark .btn.navy  { background: #0e5c94; color: #fff; box-shadow: 0 4px 0 #073c63; }
+html.dark .btn.navy:hover { box-shadow: 0 7px 0 #073c63; }
+html.dark .btn.on-dark { background: #0e5c94; color: #fff; box-shadow: 0 4px 0 #073c63; }
+html.dark .btn.on-dark:hover { background: #1472b3; box-shadow: 0 7px 0 #073c63; }
+html.dark .btn.is-off {
+  background: var(--dm-surface-2);
+  color: var(--dm-text-50);
+  border-color: rgba(148,197,240,.3);
+}
+
+/* ─── 9. ABOUT ────────────────────────────────────────────────── */
+html.dark .about {
+  background: var(--dm-bg-alt);
+}
+html.dark .about::before {
+  background: linear-gradient(135deg, transparent 35%, rgba(79, 184, 255, .06));
+}
+html.dark .ghost-word {
+  -webkit-text-stroke: 1.5px rgba(148, 197, 240, .1);
+}
+html.dark .values {
+  border-top-color: rgba(148, 197, 240, .35);
+}
+html.dark .values li {
+  background: var(--dm-surface);
+  border-color: var(--dm-border-2);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .25);
+  border-right-color: transparent;
+}
+html.dark .values li:nth-child(2) {
+  background: #2A2410;
+  border-color: rgba(255, 201, 63, .35);
+}
+html.dark .values li:nth-child(3) {
+  background: #12291A;
+  border-color: rgba(168, 222, 69, .3);
+}
+html.dark .values .vnum { color: #5FC0FF; }
+html.dark .values h3    { color: var(--dm-text); }
+html.dark .values p     { color: var(--dm-text-70); }
+
+/* ─── 10. EVENT ───────────────────────────────────────────────── */
+html.dark .event {
+  background:
+    radial-gradient(720px 460px at 88% 0%, rgba(79, 184, 255, .22), transparent 62%),
+    radial-gradient(600px 420px at 0% 100%, rgba(168, 222, 69, .08), transparent 65%),
+    linear-gradient(180deg, #041629 0%, #061F3A 100%);
+}
+html.dark .event .sec-head h2,
+html.dark .event .lead,
+html.dark .event .kicker { color: #fff; }
+html.dark .event .kicker { opacity: .85; color: var(--yellow, #FFC93F); }
+html.dark .fact {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+html.dark .fact:hover {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .35);
+}
+html.dark .fact small,
+html.dark .fact b,
+html.dark .fact span { color: #fff; }
+html.dark .fact.date {
+  background: var(--yellow, #FFC93F);
+  border-color: #fff;
+  color: #07345f;
+}
+html.dark .fact.date:hover { background: #FFD15C; }
+html.dark .fact.date small,
+html.dark .fact.date b,
+html.dark .fact.date span { color: #07345f; }
+html.dark .levels span {
+  background: var(--dm-surface-3);
+  color: #EAF3FC;
+  border-color: rgba(148, 197, 240, .35);
+}
+
+/* ─── 11. COMPETITIONS ────────────────────────────────────────── */
+html.dark .comp {
+  background-color: var(--dm-bg);
+  background-image: radial-gradient(rgba(148, 197, 240, .07) 1px, transparent 1px);
+}
+html.dark .comp::before {
+  background:
+    radial-gradient(ellipse at 8% 15%, rgba(79, 184, 255, .06), transparent 32%),
+    radial-gradient(ellipse at 90% 90%, rgba(168, 222, 69, .04), transparent 30%);
+}
+html.dark .comp-search {
+  background: var(--dm-surface);
+  border-color: var(--dm-border-2);
+  color: var(--dm-text);
+}
+html.dark .comp-search::placeholder { color: var(--dm-text-50); }
+html.dark .comp-search:focus {
+  border-color: #5FC0FF;
+  box-shadow: 0 0 0 4px rgba(79, 184, 255, .18);
+}
+html.dark .chip,
+html.dark .filters .chip,
+html.dark .filters button {
+  background: var(--dm-surface) !important;
+  border-color: var(--dm-border-2) !important;
+  color: var(--dm-text) !important;
+}
+html.dark .chip:hover {
+  background: var(--dm-surface-3) !important;
+  box-shadow: 0 3px 0 rgba(0,0,0,.35);
+}
+html.dark .chip.on,
+html.dark .filters .chip.active,
+html.dark .filters button.active {
+  background: #168bd5 !important;
+  border-color: #168bd5 !important;
+  color: #fff !important;
+  box-shadow: 0 3px 0 #0a4a7a;
+}
+html.dark .gender-filters .chip.on {
+  background: var(--yellow, #FFC93F) !important;
+  color: #07345f !important;
+  border-color: var(--yellow, #FFC93F) !important;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.2), 0 3px 0 #b37700;
+}
+html.dark .comp-count { color: var(--dm-text-50); }
+html.dark .comp-card {
+  background: var(--dm-surface);
+  border-color: var(--dm-border-2);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .3);
+}
+html.dark .comp-card:hover { box-shadow: 0 12px 0 rgba(0, 0, 0, .35); }
+html.dark .comp-cat {
+  background: rgba(255, 201, 63, .18);
+  color: #FFC93F;
+}
+html.dark .comp-name        { color: var(--dm-text); }
+html.dark .comp-desc,
+html.dark .comp-meta        { color: var(--dm-text-70); }
+html.dark .comp-meta i      { color: var(--yellow, #FFC93F); }
+html.dark .lvl {
+  background: var(--yellow, #FFC93F);
+  color: #07345f;
+  border-color: #fff;
+}
+html.dark .empty {
+  background: var(--dm-surface);
+  border-color: rgba(79, 184, 255, .4);
+}
+html.dark .empty h3 { color: var(--dm-text); }
+html.dark .empty p  { color: var(--dm-text-70); }
+
+/* ─── 12. LOCATION ────────────────────────────────────────────── */
+html.dark .loc {
+  background: linear-gradient(180deg, #0A2138 0%, #081B30 100%);
+}
+html.dark .card-loc {
+  background: var(--dm-surface);
+  border-color: var(--dm-border-2);
+  box-shadow: 0 7px 0 rgba(0, 0, 0, .3);
+}
+html.dark .card-loc:hover { box-shadow: 0 12px 0 rgba(0, 0, 0, .35); }
+html.dark .card-loc .map { border-bottom-color: var(--dm-border-2); }
+html.dark .card-loc .body-blue {
+  background: #0e5c94;
+  color: #fff;
+}
+html.dark .card-loc .body p { color: var(--dm-text-70); }
+html.dark .card-loc .body-blue h3,
+html.dark .card-loc .body-blue p { color: #fff; }
+
+/* ─── 13. REGISTRATION — NIGHT EDITION ────────────────────────── */
+html.dark .reg {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(255, 201, 63, .12), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgba(22, 139, 213, .12), transparent 45%),
+    linear-gradient(125deg, #0A2138 0%, #061A2E 100%);
+  color: var(--dm-text);
+}
+html.dark .reg::before {
+  border-color: rgba(255, 201, 63, .16);
+  box-shadow:
+    0 0 0 35px rgba(255, 201, 63, .03),
+    0 0 0 70px rgba(255, 201, 63, .02);
+}
+html.dark .reg::after {
+  border-color: rgba(255, 201, 63, .22);
+  opacity: 1;
+}
+html.dark .reg .kicker           { color: var(--yellow, #FFC93F); }
+html.dark .reg .sec-head h2      { color: var(--dm-text); }
+html.dark .reg .lead             { color: var(--dm-text-70); }
+html.dark #daftar .note {
+  background: var(--dm-surface);
+  border-color: var(--yellow, #FFC93F);
+  color: var(--dm-text);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .35);
+}
+html.dark #daftar .note::before {
+  background: var(--yellow, #FFC93F);
+  box-shadow: 0 0 0 4px rgba(255, 201, 63, .25);
+}
+html.dark #daftar .steps li {
+  background: var(--dm-surface);
+  border-color: var(--dm-border-2);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .3);
+}
+html.dark #daftar .steps li:hover {
+  background: var(--dm-surface-2);
+  box-shadow: 0 9px 0 rgba(0, 0, 0, .35);
+}
+html.dark #daftar .steps span {
+  background: var(--yellow, #FFC93F);
+  color: #07345f;
+  border-color: #fff;
+  box-shadow: 0 3px 0 #b37700;
+}
+html.dark #daftar .steps h3 { color: var(--dm-text); }
+html.dark #daftar .steps p  { color: var(--dm-text-70); }
+html.dark #daftar .reg-grid > div:first-child {
+  background: var(--dm-surface);
+  border-color: var(--dm-border-2);
+  box-shadow: 0 7px 0 rgba(0, 0, 0, .32);
+}
+html.dark .reg-sub       { color: var(--dm-text); }
+html.dark #daftar .reg-sub::before {
+  background: var(--yellow, #FFC93F);
+  color: #07345f;
+  border-color: #fff;
+}
+html.dark .req-list li,
+html.dark #daftar .req-list li { color: var(--dm-text-70); }
+html.dark #daftar .qr {
+  background: #fff;
+  border-color: var(--yellow, #FFC93F);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .4), 0 0 0 4px rgba(255, 201, 63, .15);
+}
+html.dark #daftar .qr:hover {
+  box-shadow: 0 13px 0 rgba(0, 0, 0, .4), 0 0 0 4px rgba(255, 201, 63, .2);
+}
+html.dark #daftar .qr::before { border-color: rgba(0, 27, 54, .15); }
+
+/* ─── 14. FAQ ─────────────────────────────────────────────────── */
+html.dark .faq { background: var(--dm-bg-alt); }
+html.dark .acc-item {
+  background: var(--dm-surface);
+  border-color: var(--dm-border-2);
+}
+html.dark .acc-item:hover { box-shadow: 0 5px 0 rgba(0, 0, 0, .28); }
+html.dark .acc-item.open {
+  background: var(--dm-surface-2);
+  border-color: var(--yellow, #FFC93F);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .28);
+}
+html.dark .acc-btn { color: var(--dm-text); }
+html.dark .acc-btn::after {
+  background: var(--yellow, #FFC93F);
+  color: #07345f;
+  border-color: #fff;
+}
+html.dark .acc-inner p { color: var(--dm-text-70); }
+
+/* ─── 15. CONTACT ─────────────────────────────────────────────── */
+html.dark .contact { background: var(--dm-bg); }
+html.dark .contact-list li {
+  background: var(--dm-surface);
+  border-color: var(--dm-border-2);
+}
+html.dark .contact-list li:hover {
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .28);
+  transform: translateX(5px);
+}
+html.dark .contact-list span   { color: var(--dm-text-70); }
+html.dark .contact-list strong { color: var(--dm-text); }
+html.dark .contact-mail-label  { color: #5FC0FF; }
+html.dark .mail {
+  color: var(--yellow, #FFC93F);
+  border-bottom-color: var(--yellow, #FFC93F);
+}
+html.dark .mail:hover {
+  color: #FFD15C;
+  border-color: #FFD15C;
+}
+html.dark .socials a {
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  border-color: var(--dm-border-2);
+}
+html.dark .socials a:hover {
+  background: var(--yellow, #FFC93F);
+  color: #07345f;
+  border-color: #fff;
+}
+
+/* ─── 16. FOOTER ──────────────────────────────────────────────── */
+html.dark footer {
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(79, 184, 255, .18), transparent 70%),
+    #041528;
+}
+html.dark footer h3  { color: var(--yellow, #FFC93F); }
+html.dark footer a   { color: rgba(255, 255, 255, .82); }
+html.dark footer a:hover { color: var(--yellow, #FFC93F); }
+
+/* ─── 17. MODAL ───────────────────────────────────────────────── */
+html.dark .modal-in {
+  background: var(--dm-surface);
+  border-color: var(--yellow, #FFC93F);
+  box-shadow: 0 14px 0 rgba(0, 0, 0, .4);
+}
+html.dark .modal::backdrop {
+  background: rgba(0, 10, 20, .82);
+  backdrop-filter: blur(8px);
+}
+html.dark .modal-x {
+  background: var(--yellow, #FFC93F);
+  color: #07345f;
+  border-color: #fff;
+}
+html.dark .m-kicker { color: #5FC0FF; }
+html.dark .m-title  { color: var(--dm-text); }
+html.dark .m-desc   { color: var(--dm-text-70); }
+html.dark .m-h      { color: var(--dm-text); }
+html.dark .m-list   { color: var(--dm-text-70); }
+html.dark .m-list li::marker { color: #5FC0FF; }
+html.dark .m-muted  { color: var(--dm-text-50); }
+html.dark .m-actions { border-top-color: var(--dm-border-2); }
+
+/* ─── 18. TOAST ───────────────────────────────────────────────── */
+html.dark #toast {
+  background: var(--yellow, #FFC93F);
+  color: #07345f;
+  border-color: rgba(0, 0, 0, .2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+}
+
+/* ─── 19. SELECTION ───────────────────────────────────────────── */
+html.dark ::selection {
+  background: var(--yellow, #FFC93F);
+  color: #07345f;
+}
+
+/* ─── 20. LIVE CLOCK — inside countdown block ─────────────────── */
+.count-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(7, 52, 95, .18);
+}
+
+.count-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(7, 52, 95, .7);
+  font-family: var(--f-body, "Nunito", system-ui, sans-serif);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.clock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22b859;
+  box-shadow: 0 0 0 3px rgba(34, 184, 89, .22);
+  animation: clockPulse 2s ease-in-out infinite;
+  flex: none;
+}
+
+@keyframes clockPulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: .55; transform: scale(.85); }
+}
+
+.clock-label {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .68rem;
+  opacity: .85;
+}
+
+.count-now b {
+  color: #07345f;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .05em;
+  min-width: 2.2ch;
+  text-align: center;
+}
+
+.count-now small {
+  opacity: .65;
+  font-weight: 800;
+  font-size: .72rem;
+  letter-spacing: .08em;
+}
+
+/* ─── 21. LIVE CLOCK — Dark mode ──────────────────────────────── */
+html.dark .count-foot {
+  border-top-color: rgba(255, 255, 255, .15);
+}
+html.dark .count-now {
+  color: rgba(234, 243, 252, .75);
+}
+html.dark .count-now b {
+  color: var(--yellow, #FFC93F);
+}
+html.dark .clock-dot {
+  background: #7ddf4f;
+  box-shadow: 0 0 0 3px rgba(125, 223, 79, .22);
+}
+
+/* ─── 22. COUNTDOWN — LIVE STATE ──────────────────────────────── */
+.count.is-live .cbox b {
+  color: #22b859;
+  animation: cdPulse 1.4s ease-in-out infinite;
+}
+.count.is-live .count-note { color: #22b859; font-weight: 800; }
+html.dark .count.is-live .cbox b { color: #7ddf4f; }
+html.dark .count.is-live .count-note { color: #7ddf4f; }
+
+@keyframes cdPulse {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%      { transform: scale(1.06); opacity: .85; }
+}
+
+/* Sync visual: clock & countdown same digit width */
+.count-grid b { min-width: 2.2ch; text-align: center; }
+
+/* ─── 23. RESPONSIVE — SMALL SCREENS ──────────────────────────── */
+@media (max-width: 760px) {
+  .theme-toggle {
+    width: 60px;
+    height: 32px;
+    padding: 0 6px;
+  }
+  .tt-thumb {
+    width: 22px;
+    height: 22px;
+    top: 3px;
+    left: 3px;
+  }
+  html.dark .tt-thumb { transform: translateX(28px); }
+  .tt-icon { width: 15px; height: 15px; }
+  .tt-icon svg { width: 14px; height: 14px; }
+}
+
+@media (max-width: 480px) {
+  .count-now   { font-size: .76rem; gap: 6px; }
+  .clock-label { display: none; }
+}
+
+/* ─── 24. REDUCED MOTION ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .tt-thumb,
+  .tt-icon,
+  .clock-dot,
+  .count.is-live .cbox b,
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -19,41 +19,35 @@
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 
+<!-- Anti-FOUC theme — HARUS jalan sebelum CSS diload -->
+<script>
+(function () {
+  try {
+    var stored = localStorage.getItem('dtyf-theme');
+    var dark = stored ? stored === 'dark'
+                      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) {
+      document.documentElement.classList.add('dark');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#081B30');
+    }
+  } catch (e) {}
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/poster-theme.css">
+<link rel="stylesheet" href="css/dark-mode.css">
 </head>
-<body class="is-loading">
+
+<body>
 
 <div id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Lewati ke konten utama</a>
-
-<!-- ══════════ PRELOADER ══════════ -->
-<div id="preloader" aria-hidden="true">
-  <button id="preloaderSkip" type="button">Skip intro</button>
-  <div class="pl-bg"></div>
-  <div class="pl-geo" aria-hidden="true">
-    <div class="pl-ring pl-ring-1"></div>
-    <div class="pl-ring pl-ring-2"></div>
-    <div class="pl-ring pl-ring-3"></div>
-    <div class="pl-dot pl-dot-1"></div>
-    <div class="pl-dot pl-dot-2"></div>
-    <div class="pl-dot pl-dot-3"></div>
-  </div>
-  <div class="pl-logo">
-    <img src="assets/logo.png" alt="" width="140" height="93">
-  </div>
-  <div class="pl-words">
-    <span class="pl-w1">Young</span>
-    <span class="pl-w2">Spirit</span>
-    <span class="pl-w3">Big Impact</span>
-  </div>
-  <div class="pl-bar"><div class="pl-fill"></div></div>
-  <div class="pl-year">2027</div>
-</div>
 
 <!-- ══════════ CUSTOM CURSOR ══════════ -->
 <div id="cursor" aria-hidden="true">
@@ -67,9 +61,7 @@
     <a class="brand" href="#home" aria-label="DT Youth Festival 2027 — kembali ke beranda">
       <img src="assets/logo.png" alt="Logo DT Youth Festival 2027" width="84" height="56">
     </a>
-    <button id="menuBtn" class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
-      <span></span><span></span><span></span>
-    </button>
+
     <ul class="menu" id="menu" aria-label="Navigasi utama">
       <li><a href="#about">About</a></li>
       <li><a href="#acara">Event</a></li>
@@ -79,6 +71,32 @@
       <li><a href="#kontak">Kontak</a></li>
       <li><a class="pill" href="#daftar">Info Pendaftaran</a></li>
     </ul>
+
+    <div class="nav-actions">
+      <!-- THEME TOGGLE -->
+      <button id="themeToggle" class="theme-toggle" type="button"
+              aria-label="Aktifkan mode gelap" aria-pressed="false">
+        <span class="tt-icon tt-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+               stroke="currentColor" stroke-width="2.4"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </span>
+        <span class="tt-icon tt-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+        <span class="tt-thumb" aria-hidden="true"></span>
+      </button>
+
+      <button id="menuBtn" class="menu-btn" type="button"
+              aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -106,7 +124,8 @@
           <a class="btn on-dark" href="#daftar">Info pendaftaran</a>
         </div>
 
-        <div class="count" id="countdown">
+        <!-- ══════════ COUNTDOWN + LIVE CLOCK ══════════ -->
+        <div class="count" id="countdown" data-target="2027-01-23T08:00:00+07:00">
           <div class="count-head">
             <span>Menuju hari-H</span>
             <span class="count-note" id="countNote">Tanggal tentatif</span>
@@ -116,6 +135,14 @@
             <div class="cbox"><b id="cd-h">00</b><small>Jam</small></div>
             <div class="cbox"><b id="cd-m">00</b><small>Menit</small></div>
             <div class="cbox"><b id="cd-s">00</b><small>Detik</small></div>
+          </div>
+          <div class="count-foot">
+            <span class="count-now" aria-label="Waktu sekarang">
+              <span class="clock-dot" aria-hidden="true"></span>
+              <span class="clock-label">Sekarang</span>
+              <b id="liveClock" aria-live="off">--:--:--</b>
+              <small>WIB</small>
+            </span>
           </div>
         </div>
       </div>
@@ -198,7 +225,7 @@
       <div class="facts rv">
         <div class="fact date">
           <small>Tanggal</small>
-          <b id="factDate">XX–XX Januari 2027</b>
+          <b id="factDate">23 Januari 2027 · 08.00 WIB</b>
           <span>Tanggal pasti menunggu pengumuman resmi panitia.</span>
         </div>
         <div class="fact">
@@ -302,7 +329,7 @@
         <li><span>02</span><div><h3>Baca detail</h3><p>Buka detail lomba dan pelajari persyaratannya.</p></div></li>
         <li><span>03</span><div><h3>Isi formulir</h3><p>Klik <b>Daftar sekarang</b> — kamu diarahkan ke Google Forms resmi.</p></div></li>
       </ol>
-      
+
       <div class="reg-grid">
         <div class="rv">
           <h3 class="reg-sub">Persyaratan</h3>
@@ -397,16 +424,19 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<!-- ══════════ SCRIPTS ══════════ -->
 <script src="js/data.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/main.js"></script>
 
-<!-- Three.js r165 (ES module shim via CDN) -->
+<!-- Three.js r165 -->
 <script async src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
 <!-- GSAP 3.12 + ScrollTrigger + CustomEase -->
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
-<!-- Animation system — runs after all libs are loaded -->
+<!-- Animation system — runs after all libs loaded -->
 <script>
 (function waitForLibs() {
   var checks = 0;

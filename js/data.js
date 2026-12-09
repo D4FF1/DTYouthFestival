@@ -8,8 +8,8 @@ window.DTYF = {
 
   /* ── EVENT / COUNTDOWN ──────────────────────────────────── */
   event: {
-    startDate: "2027-01-23T08:00:00+07:00",
-    dateLabel: "23–29 Januari 2027",
+    startDate: "2027-01-23T08:00:00+07:00",   // ⬅️ target countdown
+    dateLabel: "23 Januari 2027 · 08.00 WIB", // ⬅️ label di #factDate
     year: "2027"
   },
 

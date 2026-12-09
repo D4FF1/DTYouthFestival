@@ -17,7 +17,6 @@
   var escAttr = function (t) {
     return esc(t).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   };
-  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
 
   /* ── Toast ─────────────────────────────────────────────── */
   var toastEl = $("#toast"), toastTimer;
@@ -95,46 +94,21 @@
     }).join("");
   }
 
-  /* ── Countdown ─────────────────────────────────────────── */
-  var cd = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
-  var cdNote = $("#countNote");
-  var hasCd = cd.d && cd.h && cd.m && cd.s;
-  var target = ev.startDate ? Date.parse(ev.startDate) : NaN;
-  var timer = null;
+  /* ── Countdown: diserahkan sepenuhnya ke js/clock.js ──── */
+  /*
+     clock.js sudah mengurus #cd-d/#cd-h/#cd-m/#cd-s, #countNote,
+     dan #liveClock dalam satu tick engine (sinkron, tanpa drift).
 
-  function cdSetDash() {
-    if (!hasCd) return;
-    cd.d.textContent = "--";
-    cd.h.textContent = "--";
-    cd.m.textContent = "--";
-    cd.s.textContent = "--";
-  }
-  function cdTick() {
-    var diff = target - Date.now();
-    if (diff <= 0) {
-      cd.d.textContent = "00";
-      cd.h.textContent = "00";
-      cd.m.textContent = "00";
-      cd.s.textContent = "00";
-      if (cdNote) cdNote.textContent = "Acara telah berlangsung";
-      clearInterval(timer);
-      return;
-    }
-    var total = Math.floor(diff / 1000);
-    cd.d.textContent = pad(Math.floor(total / 86400));
-    cd.h.textContent = pad(Math.floor((total % 86400) / 3600));
-    cd.m.textContent = pad(Math.floor((total % 3600) / 60));
-    cd.s.textContent = pad(total % 60);
-  }
-
-  if (hasCd) {
-    if (isNaN(target)) {
-      cdSetDash();
-      if (cdNote) cdNote.textContent = "Tanggal tentatif";
-    } else {
-      cdTick();
-      timer = setInterval(cdTick, 1000);
-    }
+     Tugas main.js di sini HANYA menyinkronkan target date:
+     - Jika HTML #countdown punya `data-target`, biarkan itu yang menang.
+     - Jika tidak ada `data-target` dan data.js menyediakan ev.startDate,
+       push ke dtyfClock.setTarget() supaya countdown tetap jalan.
+  */
+  var cdEl = $("#countdown");
+  var hasDataTarget = cdEl && cdEl.getAttribute("data-target");
+  if (window.dtyfClock && !hasDataTarget && ev.startDate) {
+    var syncTarget = new Date(ev.startDate);
+    if (!isNaN(syncTarget.getTime())) window.dtyfClock.setTarget(syncTarget);
   }
 
   /* ── Perlombaan ────────────────────────────────────────── */
@@ -529,6 +503,8 @@
     }
   }
 
+  /* Hanya replace img QR jika data.js menyediakan R.qr.
+     Jika tidak, <img> bawaan di HTML tetap dipakai apa adanya. */
   if (qrBox && R.qr) {
     qrBox.innerHTML = '<img src="' + escAttr(R.qr) +
       '" alt="QR Code pendaftaran DT Youth Festival 2027" loading="lazy" width="300" height="300">';
@@ -584,7 +560,7 @@
       faqList.innerHTML = faqData.map(function (item, i) {
         var pid = "faq-p" + i;
         return '<div class="acc-item">' +
-          "<h3 style=\"margin:0\">" +
+          '<h3 style="margin:0">' +
             '<button type="button" class="acc-btn" aria-expanded="false" aria-controls="' + pid + '">' +
               esc(item.q) +
             "</button>" +
