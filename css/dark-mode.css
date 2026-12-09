@@ -685,3 +685,26 @@ html.dark .count.is-live .count-note { color: #7ddf4f; }
     animation: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   FIX: Countdown block di LIGHT MODE
+   (poster-theme.css lupa override warna putih dari style.css)
+   ═══════════════════════════════════════════════════════════ */
+
+/* Header "Menuju hari-H" + label "Tanggal tentatif" */
+html:not(.dark) .count-head {
+  color: rgba(7, 52, 95, .78);
+}
+html:not(.dark) .count-note {
+  color: #a86b00; /* amber gelap, kontras di bg terang */
+}
+
+/* Label kecil di bawah angka: Hari / Jam / Menit / Detik */
+html:not(.dark) .count .cbox small {
+  color: rgba(7, 52, 95, .55);
+}
+
+/* Hover state — default style.css bikin cbox jadi putih transparan (= invisible di bg putih) */
+html:not(.dark) .count .cbox:hover {
+  background: #e8f6ff;
+}
