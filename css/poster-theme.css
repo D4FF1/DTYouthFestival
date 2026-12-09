@@ -314,10 +314,9 @@ section {
   color: rgba(22, 139, 213, .055);
 }
 
-/* ── About ─────────────────────────────────────────────────── */
 .values {
   gap: 24px;
-  padding-top: 28px; /* jarak antara garis atas dan area card */
+  padding-top: 28px;
 }
 
 .values li {
@@ -524,11 +523,62 @@ section {
   color: #07345f;
 }
 
+#daftar .sec-head {
+  max-width: 760px;
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+#daftar .note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #fffdf5;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(7, 52, 95, .14);
+  font-size: .92rem;
+  font-weight: 800;
+}
+
+#daftar .note::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px rgba(22, 139, 213, .2);
+  flex: none;
+}
+
+#daftar .steps {
+  gap: 18px;
+  margin-bottom: clamp(28px, 3.8vw, 44px);
+}
+
 .steps li {
   background: rgba(255, 255, 255, .58);
   border: 2px solid rgba(255, 255, 255, .9);
   border-radius: 20px;
   padding: 18px;
+}
+
+#daftar .steps li {
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 22px 24px;
+  background: rgba(255, 255, 255, .82);
+  border: 2px solid var(--navy);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 rgba(7, 52, 95, .12);
+  backdrop-filter: blur(8px);
+}
+
+#daftar .steps li:hover {
+  background: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 0 rgba(7, 52, 95, .15);
 }
 
 .steps span {
@@ -538,12 +588,90 @@ section {
   box-shadow: 0 3px 0 #07558b;
 }
 
+#daftar .steps span {
+  width: 42px;
+  height: 42px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border: 2px solid var(--navy);
+}
+
+#daftar .steps h3 {
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+#daftar .steps p {
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+#daftar .reg-grid {
+  align-items: stretch;
+  gap: clamp(20px, 3.5vw, 36px);
+}
+
+#daftar .reg-grid > div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 3.2vw, 36px);
+  background: rgba(255, 255, 255, .86);
+  border: 2px solid var(--navy);
+  border-radius: 26px;
+  box-shadow: 0 7px 0 rgba(7, 52, 95, .14);
+  backdrop-filter: blur(8px);
+}
+
 .reg-sub {
   color: #07345f;
 }
 
+#daftar .reg-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+#daftar .reg-sub::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: var(--yellow);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  font-size: .85rem;
+  font-weight: 900;
+}
+
+#daftar .req-list {
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-left: 1.15em;
+}
+
 .req-list li {
   color: #244d6c;
+}
+
+#daftar .req-list li {
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+#daftar .reg-grid > div:first-child .btn {
+  align-self: flex-start;
+}
+
+#daftar .qr-wrapper {
+  justify-content: center;
 }
 
 .qr {
@@ -551,6 +679,45 @@ section {
   border: 5px solid #fff;
   border-radius: 26px;
   box-shadow: 0 8px 0 rgba(7, 52, 95, .2);
+}
+
+#daftar .qr {
+  flex-direction: column;
+  gap: 14px;
+  max-width: 340px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  padding: 24px 24px 22px;
+  background: #fff;
+  border: 3px solid var(--navy);
+  border-radius: 26px;
+  box-shadow: 0 8px 0 var(--navy);
+  transform: rotate(1.5deg);
+}
+
+#daftar .qr:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 13px 0 var(--navy);
+}
+
+#daftar .qr-caption {
+  margin: 0;
+  font-family: var(--f-head);
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  letter-spacing: .02em;
+}
+
+#daftar .qr-caption small {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--f-body);
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--ink-70);
 }
 
 /* ── FAQ and contact ───────────────────────────────────────── */
@@ -664,6 +831,24 @@ footer a:hover {
 
   .reg {
     padding-block: 70px;
+  }
+
+  #daftar .note {
+    border-radius: 16px;
+    align-items: flex-start;
+  }
+
+  #daftar .note::before {
+    margin-top: 6px;
+  }
+
+  #daftar .reg-grid > div:first-child .btn {
+    width: 100%;
+  }
+
+  #daftar .qr {
+    max-width: 290px;
+    transform: rotate(0deg);
   }
 }
 
