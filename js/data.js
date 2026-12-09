@@ -16,6 +16,38 @@ window.DTYF = {
   /* ── LEVEL / JENJANG ──────────────────────────────────── */
   levels: ["TK", "SD", "SMP", "SMA/K"],
 
+  /* ── KLASIFIKASI GENDER PERLOMBAAN ─────────────────────── */
+  competitionGender: {
+    "tk-mewarnai": { gender: ["umum"], genderMode: "open" },
+    "tk-mhq": { gender: ["umum"], genderMode: "open" },
+    "tk-ninja-3-4": { gender: ["umum"], genderMode: "open" },
+    "tk-ninja-5-6": { gender: ["umum"], genderMode: "open" },
+    "sd-pildacil": { gender: ["akhwat"], genderMode: "exclusive" },
+    "sd-publik-speaking": { gender: [], genderMode: "pending" },
+    "sd-solo-vokal": { gender: ["akhwat"], genderMode: "exclusive" },
+    "sd-tahfidz": { gender: ["akhwat"], genderMode: "exclusive" },
+    "sd-futsal": { gender: ["ikhwan"], genderMode: "exclusive" },
+    "sd-olimpiade": { gender: ["umum"], genderMode: "open" },
+    "sd-smp-panahan": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
+    "smp-nasyid": { gender: ["akhwat"], genderMode: "exclusive" },
+    "smp-fotografi": { gender: ["umum"], genderMode: "open" },
+    "smp-ilustrasi-digital": { gender: ["umum"], genderMode: "open" },
+    "smp-lcc": { gender: ["umum"], genderMode: "open" },
+    "smp-mhq": { gender: ["umum"], genderMode: "open" },
+    "smp-mmq": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
+    "smp-reels": { gender: ["umum"], genderMode: "mixed" },
+    "smp-robot": { gender: ["umum"], genderMode: "open" },
+    "smp-storytelling": { gender: ["umum"], genderMode: "mixed" },
+    "smp-ground-archery": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
+    "sma-cci": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
+    "sma-dai-muda": { gender: ["umum"], genderMode: "open" },
+    "sma-speech": { gender: [], genderMode: "pending" },
+    "sma-kaligrafi": { gender: [], genderMode: "pending" },
+    "sma-mhq": { gender: ["akhwat"], genderMode: "exclusive" },
+    "sma-mmq": { gender: [], genderMode: "pending" },
+    "sma-nasyid": { gender: ["umum"], genderMode: "mixed" }
+  },
+
   /* ── PENDAFTARAN UMUM ─────────────────────────────────── */
   registration: {
     url: "https://bit.ly/PendaftaranDTYF2027",
@@ -201,7 +233,7 @@ window.DTYF = {
         "Kisi-kisi soal mencakup materi kelas 4–6 SD sesuai bidang pilihan",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1HS_Cr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1HS_CrahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -521,7 +553,7 @@ window.DTYF = {
         "Dilarang berbuat curang atau mengganggu jalannya lomba",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1PbWWqgKDBDorh525uecKaGZD21FGSoCeR_PaoFAWPdvEf4vaGQ/edit?usp=drive_link",
+      detailUrl: "https://docs.google.com/document/d/1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR_PaoFAWPdvEf4vaGQ/edit?usp=drive_link",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -669,7 +701,7 @@ window.DTYF = {
         "Pakaian sopan dan menutup aurat",
         "Keputusan juri bersifat mutlak"
       ],
-      detailUrl: "https://docs.google.com/document/d/1PbWWqgKDBDorh525uecKaGZD21FGSoCeR/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },

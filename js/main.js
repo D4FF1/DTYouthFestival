@@ -149,14 +149,38 @@
     "Teknologi & Digital": "💻"
   };
 
+  function isValidGenderInfo(info) {
+    if (!info || !Array.isArray(info.gender)) return false;
+    if (info.genderMode === "exclusive") {
+      return info.gender.length === 1 &&
+        (info.gender[0] === "ikhwan" || info.gender[0] === "akhwat");
+    }
+    if (info.genderMode === "separate") {
+      return info.gender.length === 2 &&
+        info.gender.indexOf("ikhwan") >= 0 &&
+        info.gender.indexOf("akhwat") >= 0;
+    }
+    if (info.genderMode === "mixed" || info.genderMode === "open") {
+      return info.gender.length === 1 && info.gender[0] === "umum";
+    }
+    return info.genderMode === "pending" && info.gender.length === 0;
+  }
+
   var comps = (D.competitions || []).map(function (c, i) {
     var lv = Array.isArray(c.level) ? c.level : (c.level ? [c.level] : []);
     lv = lv.map(function (x) { return String(x).trim(); }).filter(Boolean);
+    var genderInfo = D.competitionGender && D.competitionGender[c.id];
+    if (!isValidGenderInfo(genderInfo)) {
+      console.error("Klasifikasi gender tidak tersedia atau tidak valid untuk perlombaan:", c.id || ("comp-" + i));
+      genderInfo = { gender: [], genderMode: "pending" };
+    }
     return {
       _i: i,
       id: c.id || ("comp-" + i),
       name: c.name || "",
       levels: lv,
+      gender: genderInfo.gender,
+      genderMode: genderInfo.genderMode,
       category: c.category || "",
       schedule: c.schedule || "",
       desc: c.desc || "",
@@ -171,11 +195,15 @@
 
   var filterWrap = $("#filters");
   var catFilterWrap = $("#catFilters");
+  var genderFilterWrap = $("#genderFilters");
+  var searchInput = $("#compSearch");
   var grid = $("#compGrid");
   var emptyBox = $("#compEmpty");
   var countEl = $("#compCount");
   var activeLevel = "all";
   var activeCategory = "all";
+  var activeGender = "ikhwan";
+  var searchQuery = "";
 
   function detailBtnHTML(c) {
     if (c.detailUrl) {
@@ -238,6 +266,11 @@
   }
 
   function buildFilters() {
+    if (genderFilterWrap) {
+      genderFilterWrap.innerHTML =
+        '<button type="button" class="chip gender-chip on" data-gender="ikhwan" aria-pressed="true">Ikhwan</button>' +
+        '<button type="button" class="chip gender-chip" data-gender="akhwat" aria-pressed="false">Akhwat</button>';
+    }
     if (!filterWrap) return;
     var levels = allLevels();
     filterWrap.innerHTML =
@@ -270,7 +303,8 @@
     var catLabel = c.category || "Perlombaan";
     var icon = catIcon(catLabel);
 
-    return '<li class="comp-card" style="animation-delay:' + Math.min(idx * 55, 330) + 'ms">' +
+    return '<li class="comp-card" data-comp-id="' + escAttr(c.id) +
+      '" style="animation-delay:' + Math.min(idx * 55, 330) + 'ms">' +
       '<div class="card-top">' +
         '<span class="comp-cat">' + icon + " " + esc(catLabel) + "</span>" +
         '<div class="lvl-row">' + lvls + "</div>" +
@@ -290,7 +324,12 @@
     var list = comps.filter(function (c) {
       var lvlOk = activeLevel === "all" || c.levels.indexOf(activeLevel) >= 0;
       var catOk = activeCategory === "all" || c.category === activeCategory;
-      return lvlOk && catOk;
+      var genderOk = c.genderMode === "open" || c.genderMode === "mixed" ||
+        ((c.genderMode === "exclusive" || c.genderMode === "separate") &&
+          c.gender.indexOf(activeGender) >= 0);
+      var searchable = [c.name, c.category, c.schedule, c.desc].join(" ").toLowerCase();
+      var searchOk = !searchQuery || searchable.indexOf(searchQuery) >= 0;
+      return lvlOk && catOk && genderOk && searchOk;
     });
 
     grid.innerHTML = list.map(cardHTML).join("");
@@ -301,9 +340,12 @@
       } else {
         var lvlLabel = activeLevel !== "all" ? " jenjang " + activeLevel : "";
         var catLabel = activeCategory !== "all" ? " kategori " + activeCategory : "";
-        var filterLabel = (lvlLabel || catLabel)
-          ? " untuk" + (lvlLabel || "") + (catLabel ? (lvlLabel ? " ·" : "") + catLabel : "")
-          : " tersedia";
+        var genderLabel = activeGender === "ikhwan" ? "Ikhwan" : "Akhwat";
+        var filterLabel = " untuk " + genderLabel +
+          (lvlLabel || catLabel
+            ? " ·" + (lvlLabel || "") + (catLabel ? (lvlLabel ? " ·" : "") + catLabel : "")
+            : "");
+        if (searchQuery) filterLabel += ' · pencarian "' + searchQuery + '"';
         countEl.textContent = list.length + " lomba" + filterLabel;
       }
     }
@@ -317,6 +359,29 @@
           : "Belum ada lomba untuk filter ini";
       }
     }
+  }
+
+  if (genderFilterWrap) {
+    genderFilterWrap.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-gender]");
+      if (!btn) return;
+      var val = btn.getAttribute("data-gender");
+      if (val === activeGender) return;
+      activeGender = val;
+      $$(".gender-chip", genderFilterWrap).forEach(function (b) {
+        var on = b.getAttribute("data-gender") === activeGender;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderComps();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      renderComps();
+    });
   }
 
   if (filterWrap) {

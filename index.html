@@ -18,12 +18,13 @@
 <meta property="og:image" content="assets/logo.png">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
-   
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/poster-theme.css">
 </head>
 <body class="is-loading">
 
@@ -229,19 +230,24 @@
         <p class="sec-note">Pilih jenjang kelas untuk menyaring daftar lomba. Klik <b>Lihat detail</b> untuk membaca deskripsi, persyaratan, dan ketentuan lengkap sebelum mendaftar.</p>
       </header>
 
+      <div class="comp-controls">
+        <label class="sr-only" for="compSearch">Cari perlombaan</label>
+        <input class="comp-search" id="compSearch" type="search" placeholder="Cari nama, kategori, atau jadwal lomba…" autocomplete="off">
+      </div>
+      <div class="filters gender-filters" id="genderFilters" role="group" aria-label="Filter gender peserta"></div>
       <div class="filters" id="filters" role="group" aria-label="Filter jenjang kelas"></div>
       <div class="filters cat-filters" id="catFilters" role="group" aria-label="Filter kategori lomba" hidden></div>
       <p class="comp-count" id="compCount" aria-live="polite"></p>
 
       <ul class="comp-grid" id="compGrid"></ul>
 
-      <!-- <div class="empty" id="compEmpty" hidden>
+      <div class="empty" id="compEmpty" hidden>
         <img src="assets/logo.png" alt="" width="120" height="80" loading="lazy">
         <div>
-          <h3>Belum ada lomba pada jenjang ini</h3>
-          <p>Coba pilih jenjang lain, atau kembali ke <b>Semua</b>. Daftar lomba, kategori, dan jadwal resmi akan diumumkan panitia di halaman ini.</p>
+          <h3>Belum ada lomba untuk filter ini</h3>
+          <p>Coba ubah filter gender, jenjang, kategori, atau kata kunci pencarian.</p>
         </div>
-      </div> -->
+      </div>
     </div>
   </section>
 
