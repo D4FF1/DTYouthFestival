@@ -22,13 +22,15 @@ window.DTYF = {
     "tk-mhq": { gender: ["umum"], genderMode: "open" },
     "tk-ninja-3-4": { gender: ["umum"], genderMode: "open" },
     "tk-ninja-5-6": { gender: ["umum"], genderMode: "open" },
+
     "sd-pildacil": { gender: ["akhwat"], genderMode: "exclusive" },
-    "sd-publik-speaking": { gender: [], genderMode: "pending" },
+    "sd-publik-speaking": { gender: ["akhwat"], genderMode: "exclusive" },
     "sd-solo-vokal": { gender: ["akhwat"], genderMode: "exclusive" },
     "sd-tahfidz": { gender: ["akhwat"], genderMode: "exclusive" },
     "sd-futsal": { gender: ["ikhwan"], genderMode: "exclusive" },
     "sd-olimpiade": { gender: ["umum"], genderMode: "open" },
     "sd-smp-panahan": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
+
     "smp-nasyid": { gender: ["akhwat"], genderMode: "exclusive" },
     "smp-fotografi": { gender: ["umum"], genderMode: "open" },
     "smp-ilustrasi-digital": { gender: ["umum"], genderMode: "open" },
@@ -39,13 +41,16 @@ window.DTYF = {
     "smp-robot": { gender: ["umum"], genderMode: "open" },
     "smp-storytelling": { gender: ["umum"], genderMode: "mixed" },
     "smp-ground-archery": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
+
     "sma-cci": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
     "sma-dai-muda": { gender: ["umum"], genderMode: "open" },
-    "sma-speech": { gender: [], genderMode: "pending" },
-    "sma-kaligrafi": { gender: [], genderMode: "pending" },
+    "sma-speech": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
+    "sma-kaligrafi": { gender: ["ikhwan", "akhwat"], genderMode: "separate" },
     "sma-mhq": { gender: ["akhwat"], genderMode: "exclusive" },
-    "sma-mmq": { gender: [], genderMode: "pending" },
-    "sma-nasyid": { gender: ["umum"], genderMode: "mixed" }
+    "sma-nasyid": { gender: ["umum"], genderMode: "mixed" },
+    
+    // TAMBAHKAN BARIS INI:
+    "silat-dtyf": { gender: ["ikhwan", "akhwat"], genderMode: "separate" }
   },
 
   /* ── PENDAFTARAN UMUM ─────────────────────────────────── */
@@ -233,7 +238,7 @@ window.DTYF = {
         "Kisi-kisi soal mencakup materi kelas 4–6 SD sesuai bidang pilihan",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1HS_CrahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1jK19aytjmEy4NMqB3Nz134cPy2fdI8qU/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -383,6 +388,50 @@ window.DTYF = {
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Fasilitas: E-Sertifikat, ID Card, akses Grand Opening, dokumentasi"
     },
+
+
+    {
+      id: "silat-dtyf",
+      name: "Pencak Silat",
+      level: ["SD", "SMP"],
+      category: "Olahraga",
+      schedule: "Kamis, 28 Januari 2027",
+      desc: "Kompetisi pencak silat tingkat SD dan SMP sederajat se-Jawa Barat untuk mengembangkan potensi atlet muda, sportivitas, dan prestasi melalui kategori tanding dan seni.",
+      detail: "DT Youth Festival Cabor Pencak Silat 2027 merupakan kompetisi pencak silat yang diselenggarakan pada Kamis, 28 Januari 2027 (08:00 - Selesai) di ECO Pesantren Daarut Tauhiid, Bandung. Perlombaan terbagi menjadi kelompok usia pemula dan usia prestasi, meliputi Usia Dini I (5–8 tahun), Usia Dini II (8–11 tahun), dan Pra Remaja (11–14 tahun). Kategori pertandingan meliputi tanding berdasarkan kelas berat badan serta kategori tunggal putra, tunggal putri, tangan kosong, dan bersenjata. Pendaftaran dilakukan secara kolektif melalui sistem IndoSilat.",
+      requirements: [
+        "Peserta merupakan atlet pencak silat tingkat SD/SMP sederajat se-Jawa Barat sesuai kelompok usia pertandingan",
+        "Melakukan pendaftaran kontingen melalui https://indosilat.com",
+        "Mengunggah pas foto atlet",
+        "Mengunggah Kartu Keluarga",
+        "Mengikuti akun Instagram @dt.youthfest dan akun sponsor",
+        "Melakukan pembayaran pendaftaran secara kolektif per tim/kontingen",
+        "Mengirimkan bukti pembayaran dan melakukan konfirmasi kepada admin",
+        "Official kontingen wajib mengikuti Technical Meeting",
+        "Membawa surat izin dan pernyataan orang tua/wali yang ditandatangani di atas materai Rp10.000",
+        "Membawa surat keterangan sehat dari puskesmas, dokter, atau klinik yang mencantumkan tinggi badan, berat badan, dan kondisi kesehatan peserta"
+      ],
+      rules: [
+        "Pertandingan dibagi menjadi kelompok usia pemula dan usia prestasi",
+        "Kelompok usia meliputi Usia Dini I (5–8 tahun), Usia Dini II (8–11 tahun), dan Pra Remaja (11–14 tahun)",
+        "Kategori tanding menggunakan pembagian kelas berdasarkan berat badan",
+        "Kategori tanding meliputi kelas Under A, A hingga kelas berikutnya, dan kelas Bebas sesuai kelompok usia",
+        "Kategori seni meliputi Tunggal Putra, Tunggal Putri, Tunggal Tangan Kosong, dan Tunggal Bersenjata sesuai kelompok usia",
+        "Kategori Usia Dini I menggunakan mekanisme final dan pool maksimal 10 peserta untuk kategori tunggal",
+        "Kategori Usia Dini II dan Pra Remaja memiliki mekanisme pertandingan sesuai kelompok pemula dan prestasi",
+        "Atlet dianggap resmi terdaftar dalam kuota setelah menyelesaikan pembayaran",
+        "Pendaftaran pada nomor pertandingan ditutup apabila kuota telah terpenuhi",
+        "Pesilat, official, dan suporter wajib menjaga ketertiban serta kebersihan area pertandingan",
+        "Dilarang melakukan tindakan kasar secara verbal maupun nonverbal terhadap wasit, juri, panitia, pesilat, dan official",
+        "Dilarang membawa senjata api dan senjata tajam",
+        "Dilarang merokok di area venue",
+        "Dilarang membuat keributan atau melakukan protes berlebihan yang mengganggu pertandingan",
+        "Segala keputusan pertandingan merupakan keputusan mutlak ketua pertandingan dan bersifat final"
+      ],
+      detailUrl: "https://docs.google.com/document/d/10WNih98ijzvzO_6RqjACzV6Nl_PxsjWj/edit?usp=drive_link",
+      registrationUrl: "https://indosilat.com",
+      note: "Contact Person Pendaftaran: Arif Hidayatullah (0822-3062-3272). Informasi Pertandingan: 0878-3711-3107. Penginapan & Tenant: 0838-2777-7005. Biaya pendaftaran: Tanding Rp300.000/atlet, Tunggal Rp300.000/atlet, Ganda Rp600.000/tim, Regu Rp900.000/tim. Pembayaran melalui VA Bank Muamalat 7406402627000023 a.n. SMP LOMBA SILAT DTYF. Pembayaran wajib kolektif per tim/kontingen."
+    },
+
 
     /* ══════════ SMP ══════════ */
 
@@ -553,7 +602,7 @@ window.DTYF = {
         "Dilarang berbuat curang atau mengganggu jalannya lomba",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR_PaoFAWPdvEf4vaGQ/edit?usp=drive_link",
+      detailUrl: "https://docs.google.com/document/d/1mOLk_4hbIaxcbON3K39CL3Y-_oLNYFde1Qr---U7dxs/edit?tab=t.0",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -611,7 +660,7 @@ window.DTYF = {
         "Peserta wajib mengikuti Technical Meeting",
         "Keputusan dewan juri bersifat mutlak"
       ],
-      detailUrl: "https://docs.google.com/document/d/1aCfmeKPkcNcvS-Bm8C2RWcpSK63RlVRY/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1aCfmeKPkcNcvS-Bm8C2RWcpSK63RlVRY/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -765,35 +814,6 @@ window.DTYF = {
     },
 
     {
-      id: "sma-mmq",
-      name: "MMQ Inovatif (Makalah/Infografis Al-Qur'an)",
-      level: ["SMA/K"],
-      category: "Keagamaan",
-      schedule: "Online; Presentasi offline",
-      desc: "Lomba karya ilmiah infografis berbasis kajian Al-Qur'an secara individu untuk siswi SMA. Karya diunggah di Instagram. Menguji kemampuan analisis, literasi, dan presentasi.",
-      detail: "MMQ Inovatif DTYF 2027 adalah lomba membuat infografis ilmiah berbasis kajian ayat Al-Qur'an, dilaksanakan secara individu. Karya memuat kajian ayat relevan dengan isu yang dipilih peserta, dilengkapi sumber tafsir dan referensi. Karya diunggah melalui akun Instagram peserta (akun harus publik). Peserta mempresentasikan dan mempertanggungjawabkan karyanya. Penilaian: kedalaman kajian, orisinalitas, kualitas visual, dan kemampuan presentasi.",
-      requirements: [
-        "Siswi aktif SMA/SMK/MA sederajat",
-        "Kartu pelajar + surat rekomendasi kepala sekolah",
-        "Mendaftar melalui Google Forms panitia",
-        "Karya orisinal, tidak menggunakan materi orang lain tanpa atribusi",
-        "Akun Instagram peserta harus publik selama masa lomba hingga pengumuman"
-      ],
-      rules: [
-        "Lomba individu",
-        "1 karya infografis ilmiah per peserta",
-        "Karya memuat kajian ayat Al-Qur'an beserta sumber tafsir",
-        "Diunggah melalui akun Instagram (publik) peserta",
-        "Tidak boleh plagiarisme atau manipulasi sumber",
-        "Peserta mempertanggungjawabkan karya",
-        "Keputusan dewan juri bersifat final"
-      ],
-      detailUrl: "https://docs.google.com/document/d/19K6jYIet1w1SfxM_uOGwPuy4jMceclhJg9nn4T80I5c/edit?usp=drive_link",
-      registrationUrl: "https://docs.google.com/forms/d/17EB9-thVPwl5Ke0TwExgHxJAv1EUjK17swcCbTbm7y0/edit",
-      note: ""
-    },
-
-    {
       id: "sma-nasyid",
       name: "Nasyid",
       level: ["SMA/K"],
@@ -859,31 +879,33 @@ window.DTYF = {
       name: "Kaligrafi",
       level: ["SMA/K"],
       category: "Seni & Kreativitas",
-      schedule: "Sabtu, 25 Januari 2027",
-      desc: "Lomba menulis kaligrafi Islam (Khat Naskhah) untuk siswa SMA/SMK/MA. Ayat Al-Qur'an dipilih dari 3 pilihan. Kertas karton plano 61×86 cm disediakan panitia. Durasi maks 3 jam.",
-      detail: "Lomba Kaligrafi DTYF 2027 untuk siswa SMA/SMK/MA (putra saja atau putri saja, maks 1 peserta putra + 1 peserta putri per sekolah). Kuota 20 peserta. Peserta menulis ayat Al-Qur'an pilihan (QS Ali Imran:159, QS Fushilat:30, atau QS An-Nahl:97) dalam Khat Naskhah pada kertas karton plano 61×86 cm (disediakan panitia). Pewarnaan dengan cat air, krayon, atau spidol. Boleh menghiasi dengan bingkai. Durasi maks 3 jam. Dinilai secara serentak.",
+      schedule: "Rabu, 27 Januari 2027",
+      desc: "Lomba menulis kaligrafi Islam (Khat Naskhi) untuk siswa SMA/SMK/MA. Ayat Al-Qur'an dipilih dari 2 pilihan. Kertas karton plano 61×86 cm disediakan panitia. Durasi maks 3 jam.",
+      detail: "Lomba Kaligrafi DTYF 2027 untuk siswa SMA/SMK/MA (putra dan putri, maks 1 peserta putra & 1 putri per sekolah). Peserta menulis ayat Al-Qur'an pilihan (QS Fushilat:30 atau QS An-Nahl:97) dalam Khat Naskhi pada kertas karton plano 61×86 cm (disediakan panitia). Peserta wajib membawa Al-Qur'an masing-masing. Pewarnaan dengan cat air, krayon, atau spidol. Boleh menghiasi dengan bingkai. Durasi maksimal 3 jam. Penilaian dilakukan serentak oleh juri.",
       requirements: [
         "Siswa aktif SMA/MA/SMK sederajat",
         "Maks 1 peserta putra + 1 peserta putri per sekolah",
         "Biaya pendaftaran Rp65.000/peserta",
-        "Kartu pelajar + surat rekomendasi sekolah",
+        "Transfer ke: Bank Muamalat 7406402627000032 (a.n. SMA SMK LOMBA KALIGRAFI DTYF)",
+        "Kartu pelajar/biodata raport + surat rekomendasi sekolah",
         "Kuota 20 peserta",
         "WAJIB mengikuti Grand Opening dan Grand Closing"
       ],
       rules: [
-        "Jenis khat: Khat Naskhah",
+        "Lomba individu (putra/putri terpisah)",
+        "Jenis khat: Khat Naskhi",
         "Kertas karton plano 61×86 cm disediakan panitia",
-        "Pilihan ayat: QS Ali Imran:159 / QS Fushilat:30 / QS An-Nahl:97",
-        "Pewarnaan: cat air, krayon, atau spidol",
-        "Boleh menghiasi dengan bingkai",
-        "Durasi maksimal 3 jam",
+        "Pilihan ayat: QS Fushilat:30 atau QS An-Nahl:97",
+        "Peserta wajib membawa Al-Qur'an dan peralatan sendiri (selain karton)",
+        "Pewarnaan: cat air, krayon, atau spidol. Boleh dihiasi bingkai",
+        "Durasi maksimal 3 jam (pengurangan 3 poin jika melebihi)",
+        "5 peserta pertama yang selesai di bawah durasi maksimal mendapat tambahan poin 3,3,2,2,1",
         "Dilarang dibantu orang lain atau menggunakan alat cetak/stempel",
-        "5 peserta tercepat selesai mendapat poin tambahan 3,3,2,2,1",
         "Keputusan juri bersifat mutlak"
       ],
-      detailUrl: "https://docs.google.com/document/d/1yeeCkuWbqJGNbBCISk30pNkt0yjU8Zgu/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1iBVuK0cTpl8ZMzC4Pe-nuYSpZjY3jn7r/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: ""
+      note: "Contact Person DTYF: 083157542820"
     }
 
   ],
