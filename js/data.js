@@ -611,7 +611,7 @@ window.DTYF = {
         "Peserta wajib mengikuti Technical Meeting",
         "Keputusan dewan juri bersifat mutlak"
       ],
-      detailUrl: "",
+      detailUrl: "https://docs.google.com/document/d/1aCfmeKPkcNcvS-Bm8C2RWcpSK63RlVRY/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
