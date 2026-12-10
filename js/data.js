@@ -85,8 +85,8 @@ window.DTYF = {
       level: ["TK"],
       category: "Seni & Kreativitas",
       schedule: "Sabtu, 23 Januari 2027",
-      desc: "Lomba mewarnai gambar bersama ayah/bunda, menguji kreativitas, kerapian, dan keserasian warna. Khusus peserta usia 4–5 tahun.",
-      detail: "Lomba mewarnai DTYF 2027 merupakan kompetisi kolaborasi antara anak dan orang tua/pendamping. Peserta berusia 4–5 tahun dan dilaksanakan secara tatap muka (onsite) di Dome Central V. Kertas gambar disediakan panitia; peserta membawa meja lipat dan krayon sendiri. Durasi pengerjaan 50 menit (15 menit anak, 15 menit orang tua, 20 menit bersama). Penilaian meliputi kolaborasi, kreativitas, kerapian, keserasian warna, dan keindahan karya.",
+      desc: "Lomba mewarnai kolaborasi anak dan orang tua untuk usia 4–5 tahun. Menguji kreativitas, kerapian, dan keserasian warna.",
+      detail: "Lomba mewarnai DTYF 2027 merupakan kompetisi kolaborasi antara anak dan orang tua/pendamping. Peserta berusia 4–5 tahun dan dilaksanakan secara tatap muka di Dome Central V. Kertas gambar disediakan panitia; peserta membawa meja lipat dan krayon sendiri. Total durasi pengerjaan 50 menit (15 menit anak, 15 menit orang tua, 20 menit bersama). Penilaian meliputi kolaborasi, kreativitas, kerapian, keserasian warna, dan keindahan karya.",
       requirements: [
         "Peserta berusia 4–5 tahun (anak RA/TK)",
         "Didampingi orang tua atau pendamping",
@@ -98,7 +98,6 @@ window.DTYF = {
         "Peserta wajib membawa meja lipat sendiri",
         "Peserta wajib membawa perlengkapan mewarnai (krayon) sendiri",
         "Kertas gambar disediakan panitia",
-        "Durasi pengerjaan 50 menit total",
         "Peserta wajib berpakaian rapi, sopan, dan menutup aurat",
         "Keputusan dewan juri bersifat final"
       ],
@@ -113,8 +112,8 @@ window.DTYF = {
       level: ["TK"],
       category: "Olahraga",
       schedule: "Senin, 25 Januari 2027",
-      desc: "Lomba ketangkasan melewati rintangan bersama ayah/pendamping untuk anak usia 3–4 tahun. Menguji keberanian, keseimbangan, dan kecepatan.",
-      detail: "Ninja Warrior DTYF 2027 adalah kompetisi fisik anak yang mengasah keseimbangan, kelincahan, koordinasi, dan kemampuan berpikir taktis. Peserta berusia 3–4 tahun didampingi ayah/pendamping. Pemenang ditentukan dari keberanian, menyelesaikan track, dan kecepatan. Lokasi: Dome Central V Gegerkalong.",
+      desc: "Lomba ketangkasan fisik melewati rintangan bersama pendamping untuk anak usia 3–4 tahun. Menguji keberanian, keseimbangan, dan kecepatan.",
+      detail: "Ninja Warrior DTYF 2027 adalah kompetisi fisik anak yang mengasah keseimbangan, kelincahan, koordinasi, dan berpikir taktis. Peserta berusia 3–4 tahun didampingi ayah/pendamping. Pemenang ditentukan dari keberanian, keberhasilan menyelesaikan track, dan kecepatan. Lokasi: Dome Central V Gegerkalong.",
       requirements: [
         "Peserta usia 3–4 tahun, didampingi ayah/pendamping",
         "Biaya pendaftaran Rp15.000/peserta",
@@ -124,7 +123,6 @@ window.DTYF = {
         "Peserta merupakan pasangan antara anak dan ayah/pendamping",
         "Memakai pakaian olahraga nyaman dan menutup aurat",
         "Memakai alas kaki aman atau tanpa alas kaki sesuai jenis arena",
-        "Hadir tepat waktu dan mengikuti tata tertib lomba",
         "Pemenang ditentukan dari keberanian, menyelesaikan track, dan kecepatan"
       ],
       detailUrl: "https://docs.google.com/document/d/1lUIpNou_FX6GQhGs5q3LealXHf2ow0Tl/edit",
@@ -138,7 +136,7 @@ window.DTYF = {
       level: ["TK"],
       category: "Olahraga",
       schedule: "Selasa, 26 Januari 2027",
-      desc: "Lomba ketangkasan melewati rintangan bersama ayah/pendamping untuk anak usia 5–6 tahun. Menguji keberanian, keseimbangan, dan kecepatan.",
+      desc: "Lomba ketangkasan fisik melewati rintangan bersama pendamping untuk anak usia 5–6 tahun. Menguji keberanian, keseimbangan, dan kecepatan.",
       detail: "Ninja Warrior DTYF 2027 kategori usia 5–6 tahun. Peserta didampingi ayah/pendamping dalam menyelesaikan setiap track rintangan. Pemenang adalah peserta paling cepat menyelesaikan misi pada setiap track. Lokasi: Lapangan Parkir SD Daarut Tauhiid.",
       requirements: [
         "Peserta usia 5–6 tahun, didampingi ayah/pendamping",
@@ -149,7 +147,6 @@ window.DTYF = {
         "Peserta merupakan pasangan antara anak dan ayah/pendamping",
         "Memakai pakaian olahraga nyaman dan menutup aurat",
         "Memakai alas kaki aman atau tanpa alas kaki sesuai arena",
-        "Hadir tepat waktu dan mengikuti tata tertib lomba",
         "Pemenang ditentukan dari keberanian, menyelesaikan track, dan kecepatan"
       ],
       detailUrl: "https://docs.google.com/document/d/1rpdb2yCcXZdTulPE6miDe2W5d86M0W8L/edit",
@@ -164,7 +161,7 @@ window.DTYF = {
       category: "Keagamaan",
       schedule: "Rabu, 27 Januari 2027",
       desc: "Lomba hafalan surah pendek Al-Qur'an untuk anak usia 4–6 tahun. Menguji kelancaran, tajwid dasar, dan adab membaca Al-Qur'an.",
-      detail: "Musabaqah Hifzhil Qur'an (MHQ) TK DTYF 2027 diperuntukkan bagi peserta usia 4–6 tahun. Hafalan wajib: Surah Al-Fatihah dan Al-Ikhlas. Hafalan pilihan dari Surah Adh-Dhuha hingga An-Naas. Perlombaan terdiri atas babak penyisihan dan babak final (5 peserta terbaik). Peserta boleh didampingi 1 pendamping di atas panggung (hanya berdiri di belakang). Penilaian: Tahfidz (50 poin), Tajwid (30 poin), Fashahah & Adab (20 poin).",
+      detail: "Musabaqah Hifzhil Qur'an (MHQ) TK DTYF 2027 diperuntukkan bagi peserta usia 4–6 tahun. Hafalan wajib: Surah Al-Fatihah dan Al-Ikhlas. Hafalan pilihan dari Surah Adh-Dhuha hingga An-Naas. Terdiri atas babak penyisihan dan babak final (5 peserta terbaik). Peserta boleh didampingi 1 pendamping di atas panggung (hanya berdiri di belakang). Penilaian: Tahfidz (50 poin), Tajwid (30 poin), Fashahah & Adab (20 poin).",
       requirements: [
         "Peserta didik aktif TK/RA, usia 4–6 tahun (dibuktikan Akta Kelahiran)",
         "Biaya pendaftaran Rp25.000/peserta",
