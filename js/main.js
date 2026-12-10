@@ -95,15 +95,6 @@
   }
 
   /* ── Countdown: diserahkan sepenuhnya ke js/clock.js ──── */
-  /*
-     clock.js sudah mengurus #cd-d/#cd-h/#cd-m/#cd-s, #countNote,
-     dan #liveClock dalam satu tick engine (sinkron, tanpa drift).
-
-     Tugas main.js di sini HANYA menyinkronkan target date:
-     - Jika HTML #countdown punya `data-target`, biarkan itu yang menang.
-     - Jika tidak ada `data-target` dan data.js menyediakan ev.startDate,
-       push ke dtyfClock.setTarget() supaya countdown tetap jalan.
-  */
   var cdEl = $("#countdown");
   var hasDataTarget = cdEl && cdEl.getAttribute("data-target");
   if (window.dtyfClock && !hasDataTarget && ev.startDate) {
@@ -127,12 +118,12 @@
     if (!info || !Array.isArray(info.gender)) return false;
     if (info.genderMode === "exclusive") {
       return info.gender.length === 1 &&
-        (info.gender[0] === "ikhwan" || info.gender[0] === "akhwat");
+        (info.gender[0] === "putra" || info.gender[0] === "putri"); // Diubah ke putra/putri
     }
     if (info.genderMode === "separate") {
       return info.gender.length === 2 &&
-        info.gender.indexOf("ikhwan") >= 0 &&
-        info.gender.indexOf("akhwat") >= 0;
+        info.gender.indexOf("putra") >= 0 && // Diubah ke putra
+        info.gender.indexOf("putri") >= 0; // Diubah ke putri
     }
     if (info.genderMode === "mixed" || info.genderMode === "open") {
       return info.gender.length === 1 && info.gender[0] === "umum";
@@ -176,7 +167,7 @@
   var countEl = $("#compCount");
   var activeLevel = "all";
   var activeCategory = "all";
-  var activeGender = "ikhwan";
+  var activeGender = "putra"; // Diubah ke putra
   var searchQuery = "";
 
   function detailBtnHTML(c) {
@@ -242,8 +233,8 @@
   function buildFilters() {
     if (genderFilterWrap) {
       genderFilterWrap.innerHTML =
-        '<button type="button" class="chip gender-chip on" data-gender="ikhwan" aria-pressed="true">Ikhwan</button>' +
-        '<button type="button" class="chip gender-chip" data-gender="akhwat" aria-pressed="false">Akhwat</button>';
+        '<button type="button" class="chip gender-chip on" data-gender="putra" aria-pressed="true">Putra</button>' + // Diubah
+        '<button type="button" class="chip gender-chip" data-gender="putri" aria-pressed="false">Putri</button>'; // Diubah
     }
     if (!filterWrap) return;
     var levels = allLevels();
@@ -314,7 +305,7 @@
       } else {
         var lvlLabel = activeLevel !== "all" ? " jenjang " + activeLevel : "";
         var catLabel = activeCategory !== "all" ? " kategori " + activeCategory : "";
-        var genderLabel = activeGender === "ikhwan" ? "Ikhwan" : "Akhwat";
+        var genderLabel = activeGender === "putra" ? "Putra" : "Putri"; // Diubah
         var filterLabel = " untuk " + genderLabel +
           (lvlLabel || catLabel
             ? " ·" + (lvlLabel || "") + (catLabel ? (lvlLabel ? " ·" : "") + catLabel : "")
