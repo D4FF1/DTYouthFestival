@@ -1,7 +1,6 @@
 ﻿/* ============================================================
    DT YOUTH FESTIVAL 2027 — data.js
-   Satu-satunya file yang perlu diedit admin.
-   Data perlombaan diambil dari guidebook resmi & poster DTYF 2027.
+   Sudah disesuaikan dengan guidebook resmi DTYF 2027.
    ============================================================ */
 
 window.DTYF = {
@@ -57,7 +56,7 @@ window.DTYF = {
     "sma-dai-muda": { gender: ["umum"], genderMode: "open" },
     "sma-cci": { gender: ["putra", "putri"], genderMode: "separate" },
     "sma-kaligrafi": { gender: ["putra", "putri"], genderMode: "separate" },
-    "sma-nasyid": { gender: ["umum"], genderMode: "open" }
+    "sma-nasyid": { gender: ["putri"], genderMode: "exclusive" }
   },
 
   /* ── PENDAFTARAN UMUM ─────────────────────────────────── */
@@ -69,7 +68,7 @@ window.DTYF = {
       "Mengisi formulir pendaftaran secara online (Google Forms)",
       "Mengunggah kartu pelajar atau surat keterangan aktif dari sekolah",
       "Mengunggah bukti pembayaran biaya pendaftaran",
-      "Pendaftaran ditutup 9 Januari 2027"
+      "Pendaftaran ditutup 15 Januari 2027"
     ],
     note: "Technical Meeting dilaksanakan Sabtu, 16 Januari 2027 via Zoom. Grand Opening 25 Januari 2027. Rangkaian acara berlangsung 23–29 Januari 2027 di lingkungan Sekolah Daarut Tauhiid Indonesia, Bandung."
   },
@@ -107,7 +106,7 @@ window.DTYF = {
     },
 
     {
-      id: "tk-ninja-3-5", // Diperbarui
+      id: "tk-ninja-3-5",
       name: "Ninja Warrior (Usia 3-5 Tahun)",
       level: ["TK"],
       category: "Olahraga",
@@ -330,26 +329,37 @@ window.DTYF = {
 
     {
       id: "sd-futsal",
-      name: "Futsal Putra (Kelas 3-4 & 5-6)",
+      name: "Lomba Futsal",
       level: ["SD"],
       category: "Olahraga",
-      schedule: "26–29 Januari 2027",
-      desc: "Kompetisi futsal antarpelajar tingkat SD. Setiap tim terdiri dari maksimal 14 pemain. Sistem pertandingan sesuai jumlah tim terdaftar.",
-      detail: "Lomba Futsal DTYF 2027 diikuti oleh peserta SD (kelas 3–4 dan 5–6). Setiap pertandingan dimainkan 5 pemain inti + max 9 cadangan. Durasi: 2×10 menit (babak penyisihan), 2×15 menit (semifinal & final). Kuota: 16 tim SD kelas 3–4, 16 tim SD kelas 5–6.",
+      schedule: "23–28 Januari 2027",
+      desc: "Kompetisi futsal antarpelajar SD/MI putra kategori kelas 3–4 dan 5–6. Setiap sekolah maksimal 1 tim (kecuali tuan rumah), maksimal 14 pemain + 1–2 official/pelatih. Kuota 16 tim per kategori; jika kuota tidak terpenuhi akan digabung.",
+      detail: "Lomba Futsal DTYF 2027 untuk jenjang SD/MI putra dengan dua kategori: kelas 3–4 dan kelas 5–6. Setiap pertandingan dimainkan 5 pemain inti termasuk kiper + maksimal 9 pemain cadangan. Durasi pertandingan 2×10 menit (penyisihan) dan 2×15 menit (semifinal dan final). Sistem pertandingan ditentukan berdasarkan jumlah tim terdaftar. Tim yang tidak hadir sesuai batas waktu dinyatakan WO dan lawan menang 3–0. Peserta wajib mengikuti Grand Opening dan Grand Closing.",
       requirements: [
-        "Peserta siswa aktif SD sederajat",
-        "Setiap tim: maks 14 pemain + 1–2 official/pelatih",
-        "Biaya pendaftaran: SD Rp300.000",
-        "Deposit Rp150.000/tim"
+        "Peserta merupakan siswa aktif SD/MI/sederajat, putra",
+        "Setiap sekolah mengirimkan maksimal 1 tim, kecuali tuan rumah",
+        "Setiap tim terdiri dari maksimal 14 pemain + 1–2 official/pelatih",
+        "Wajib mengumpulkan kartu pelajar/biodata rapor dan surat rekomendasi sekolah",
+        "Pemain hanya diperbolehkan membela satu sekolah",
+        "Kuota 16 tim kelas 3–4 dan 16 tim kelas 5–6; jika kuota tidak terpenuhi akan digabung",
+        "Biaya pendaftaran Rp300.000/tim",
+        "Deposit Rp150.000/tim",
+        "Transfer ke: Bank Muamalat 740640262700011 a.n. SD LOMBA FUTSAL DTYF",
+        "Pendaftaran ditutup 15 Januari 2027"
       ],
       rules: [
-        "5 pemain inti termasuk kiper, maks 9 cadangan",
-        "Jersey bernomor, sepatu futsal, legging, dan shin guard wajib",
-        "Kartu kuning: denda Rp25.000; Kartu merah: denda Rp50.000 + absen 1 pertandingan"
+        "Setiap pertandingan dimainkan 5 pemain inti termasuk kiper, maksimal 9 pemain cadangan",
+        "Jersey bernomor, sepatu futsal, legging, dan shin guard wajib; tanpa legging dan shin guard tidak diperbolehkan bermain",
+        "Kartu kuning: denda Rp25.000",
+        "Kartu merah: denda Rp50.000 dan harus meninggalkan 1 pertandingan",
+        "Tim yang tidak hadir sesuai batas waktu dinyatakan WO; lawan menang 3–0",
+        "Keputusan wasit selama pertandingan bersifat mutlak",
+        "Peserta wajib mengikuti Grand Opening dan Grand Closing",
+        "Technical Meeting wajib dihadiri perwakilan setiap tim"
       ],
       detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: "Technical Meeting: Sabtu 16 Januari 2027 via Zoom"
+      note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
 
     {
@@ -377,7 +387,7 @@ window.DTYF = {
 
     {
       id: "sd-panahan",
-      name: "Horseback Archery",
+      name: "Lomba Panahan",
       level: ["SD"],
       category: "Olahraga",
       schedule: "Ahad, 24 Januari 2027",
@@ -431,8 +441,8 @@ window.DTYF = {
       level: ["SMP"],
       category: "Keagamaan",
       schedule: "Kamis, 28 Januari 2027",
-      desc: "Lomba membaca Al-Qur'an dengan tartil (tilawah) secara individu untuk siswa SMP putra dan putri. Penilaian tajwid, makharijul huruf, fashahah, dan irama tilawah.",
-      detail: "MMQ DTYF 2027 jenjang SMP adalah perlombaan murottal Al-Qur'an secara individu. Peserta boleh putra/putri. Al-Qur'an disediakan panitia. Biaya Rp80.000.",
+      desc: "Lomba Musabaqah Murottal Al-Qur'an (MMQ) individu untuk siswa SMP putra dan putri. Membaca Al-Qur'an secara tartil dengan mengutamakan ketepatan tajwid dan kejelasan makharijul huruf.",
+      detail: "MMQ DTYF 2027 jenjang SMP/sederajat adalah lomba membaca Al-Qur'an secara tartil dengan mengutamakan ketepatan hukum bacaan (tajwid) dan kejelasan pelafalan huruf (makharijul huruf), serta berfokus pada bacaan bertempo sedang, fasih, serta kekhidmatan ayat-ayat Al-Qur'an. Dilaksanakan secara individu, peserta putra dan putri.",
       requirements: [
         "Siswa/i aktif SMP/sederajat (putra/putri)",
         "Biaya pendaftaran Rp80.000/orang",
@@ -452,21 +462,33 @@ window.DTYF = {
       name: "Lomba MHQ",
       level: ["SMP"],
       category: "Keagamaan",
-      schedule: "Kamis, 28 Januari 2027",
-      desc: "Lomba hafalan Al-Qur'an individu untuk siswa SMP. Materi hafalan Juz 30 dan Juz 29. Empat bentuk soal dari dewan juri.",
-      detail: "MHQ DTYF 2027 jenjang SMP dilaksanakan secara individu. Materi hafalan Juz 30 dan Juz 29. Empat bentuk soal: (1) Membacakan surah, (2) Sambung ayat, (3) Melanjutkan hafalan surah, (4) Menebak nama surah.",
+      schedule: "Sabtu, 23 Januari 2027",
+      desc: "Lomba Musabaqah Hifzhil Qur'an (MHQ) individu untuk siswa/siswi SMP/sederajat. Materi hafalan Juz 30 dan Juz 29 dengan empat bentuk soal dari dewan juri.",
+      detail: "MHQ DTYF 2027 jenjang SMP/sederajat dilaksanakan secara individu. Materi hafalan Juz 30 dan Juz 29. Empat bentuk soal: (1) Membaca surah yang ditetapkan panitia dan Juz 30 atau Juz 29, (2) Sambung ayat, (3) Melanjutkan hafalan surah sesuai instruksi penguji, (4) Menebak nama surah berdasarkan potongan ayat kemudian melanjutkan bacaan. Penilaian meliputi kelancaran hafalan (25%), ketepatan ayat dan urutan hafalan (25%), tajwid (25%), serta makharijul huruf (25%).",
       requirements: [
-        "Siswa/i aktif SMP/sederajat",
-        "Biaya pendaftaran Rp65.000/orang"
+        "Peserta merupakan siswa/siswi SMP/sederajat yang masih aktif",
+        "Melampirkan kartu pelajar sebagai bukti identitas siswa",
+        "Melampirkan surat rekomendasi dari kepala sekolah",
+        "Mendaftar melalui formulir online panitia: https://bit.ly/Pendaftaran-DTYF2027",
+        "Biaya pendaftaran Rp75.000/orang",
+        "Transfer ke: Bank Muamalat 7406402027000016 a.n. SMP LOMBA MHQ DTYF",
+        "Mengunggah bukti transfer JPG/PNG/JPEG yang jelas",
+        "Wajib mengikuti akun Instagram resmi @sekolahdtindonesia dan @dtyfestival",
+        "Pendaftaran dibuka 10 Desember 2026 – 15 Januari 2027"
       ],
       rules: [
-        "Lomba individu",
-        "Materi: Juz 30 dan Juz 29",
-        "Keputusan dewan juri bersifat final"
+        "Lomba individu untuk siswa/siswi SMP/sederajat",
+        "Materi hafalan: Juz 30 dan Juz 29",
+        "Empat bentuk soal: membaca surah, sambung ayat, lanjut surat, tebak surah dan lanjutkan ayat",
+        "Penilaian: kelancaran hafalan 25%, ketepatan ayat dan urutan 25%, tajwid 25%, makharijul huruf 25%",
+        "Peserta dilarang membawa catatan, buku hafalan, atau alat bantu lain",
+        "Peserta dilarang menerima bantuan, bisikan, kode, atau petunjuk jawaban",
+        "Peserta dilarang menggunakan perangkat komunikasi/elektronik untuk mencari jawaban",
+        "Keputusan dewan juri bersifat final dan tidak dapat diganggu gugat"
       ],
       detailUrl: "https://docs.google.com/document/d/175pSih5mJKLt9pbvP_II0Z5uqGX8nB8wGp_QYBahNMY/edit",
-      registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: ""
+      registrationUrl: "https://bit.ly/Pendaftaran-DTYF2027",
+      note: "Technical Meeting: Sabtu, 16 Januari 2027 (online). Pelaksanaan: Aula RKB SMA DT Putri Gegerkalong. Contact Person: PJ Lomba MHQ Civitas (Yayan) 085294474535; Humas DTYF (Husna) 087776736350. Catatan: guidebook menulis 'Rabu, 23 Januari 2027', tetapi 23 Januari 2027 jatuh pada Sabtu—cek ulang ke panitia."
     },
 
     {
@@ -560,7 +582,7 @@ window.DTYF = {
       ],
       detailUrl: "https://docs.google.com/document/d/1QsZWkbpRTKVpYDX6R1zsyUw2IHfGjWFw0yUmsDhaYHg/edit",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: "Pendaftaran dibuka 10 Desember 2026 – 9 Januari 2027"
+      note: "Pendaftaran dibuka 10 Desember 2026 – 15 Januari 2027"
     },
 
     {
@@ -588,26 +610,34 @@ window.DTYF = {
 
     {
       id: "smp-futsal",
-      name: "Lomba Futsal Putra",
+      name: "Lomba Futsal",
       level: ["SMP"],
       category: "Olahraga",
-      schedule: "26–29 Januari 2027",
-      desc: "Kompetisi futsal antarpelajar tingkat SMP. Setiap tim terdiri dari maksimal 14 pemain.",
-      detail: "Lomba Futsal DTYF 2027 diikuti oleh peserta SMP. Setiap pertandingan dimainkan 5 pemain inti + max 9 cadangan. Kuota: 32 tim SMP.",
+      schedule: "23–28 Januari 2027",
+      desc: "Kompetisi futsal antarpelajar tingkat SMP putra. Setiap sekolah maksimal 1 tim (kecuali tuan rumah), maksimal 14 pemain + 1–2 official/pelatih. Kuota 32 tim.",
+      detail: "Lomba Futsal DTYF 2027 diikuti oleh peserta SMP putra. Setiap pertandingan dimainkan 5 pemain inti termasuk kiper + maksimal 9 pemain cadangan. Durasi pertandingan 2×10 menit (penyisihan) dan 2×15 menit (semifinal dan final). Tim yang tidak hadir sesuai batas waktu dinyatakan WO dan lawan menang 3–0. Peserta wajib mengikuti Grand Opening dan Grand Closing.",
       requirements: [
-        "Peserta siswa aktif SMP sederajat",
+        "Peserta siswa aktif SMP/sederajat, putra",
+        "Setiap sekolah mengirimkan maksimal 1 tim, kecuali tuan rumah",
         "Setiap tim: maks 14 pemain + 1–2 official/pelatih",
-        "Biaya pendaftaran: SMP Rp400.000",
-        "Deposit Rp150.000/tim"
+        "Wajib mengumpulkan kartu pelajar/biodata rapor dan surat rekomendasi sekolah",
+        "Pemain hanya diperbolehkan membela satu sekolah",
+        "Biaya pendaftaran Rp400.000/tim",
+        "Deposit Rp150.000/tim",
+        "Transfer ke: Bank Muamalat 740640262700022 a.n. SMP LOMBA FUTSAL DTYF",
+        "Pendaftaran ditutup 15 Januari 2027"
       ],
       rules: [
         "5 pemain inti termasuk kiper, maks 9 cadangan",
-        "Jersey bernomor, sepatu futsal, legging, dan shin guard wajib",
-        "Keputusan wasit bersifat mutlak"
+        "Jersey bernomor, sepatu futsal, legging, dan shin guard wajib; tanpa legging dan shin guard tidak diperbolehkan bermain",
+        "Kartu kuning: denda Rp25.000; Kartu merah: denda Rp50.000 + absen 1 pertandingan",
+        "Tim yang tidak hadir sesuai batas waktu dinyatakan WO; lawan menang 3–0",
+        "Keputusan wasit bersifat mutlak",
+        "Peserta wajib mengikuti Grand Opening dan Grand Closing"
       ],
       detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: "Technical Meeting: Sabtu 16 Januari 2027 via Zoom"
+      note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
 
     {
@@ -658,7 +688,7 @@ window.DTYF = {
 
     {
       id: "smp-panahan",
-      name: "Lomba Horseback Archery",
+      name: "Lomba Panahan",
       level: ["SMP"],
       category: "Olahraga",
       schedule: "Ahad, 24 Januari 2027",
@@ -685,7 +715,7 @@ window.DTYF = {
 
     {
       id: "sma-ilustrasi-digital",
-      name: "Lomba Ilustrasi Digital",
+      name: "Lomba Infografis Digital",
       level: ["SMA/K"],
       category: "Teknologi & Digital",
       schedule: "Akan diumumkan panitia",
@@ -702,7 +732,7 @@ window.DTYF = {
       ],
       detailUrl: "",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: "Nama lomba mengikuti poster: Lomba Ilustrasi Digital."
+      note: "Nama lomba mengikuti guidebook: Lomba Infografis Digital."
     },
 
     {
@@ -755,26 +785,34 @@ window.DTYF = {
 
     {
       id: "sma-futsal",
-      name: "Lomba Futsal Putra",
+      name: "Lomba Futsal",
       level: ["SMA/K"],
       category: "Olahraga",
-      schedule: "26–29 Januari 2027",
-      desc: "Kompetisi futsal antarpelajar tingkat SMA/SMK. Setiap tim terdiri dari maksimal 14 pemain.",
-      detail: "Lomba Futsal DTYF 2027 diikuti oleh peserta SMA/SMK. Setiap pertandingan dimainkan 5 pemain inti + max 9 cadangan. Kuota: 32 tim SMA.",
+      schedule: "23–28 Januari 2027",
+      desc: "Kompetisi futsal antarpelajar tingkat SMA/SMK putra. Setiap sekolah maksimal 1 tim (kecuali tuan rumah), maksimal 14 pemain + 1–2 official/pelatih. Kuota 32 tim.",
+      detail: "Lomba Futsal DTYF 2027 diikuti oleh peserta SMA/SMK putra. Setiap pertandingan dimainkan 5 pemain inti termasuk kiper + maksimal 9 pemain cadangan. Durasi pertandingan 2×10 menit (penyisihan) dan 2×15 menit (semifinal dan final). Tim yang tidak hadir sesuai batas waktu dinyatakan WO dan lawan menang 3–0. Peserta wajib mengikuti Grand Opening dan Grand Closing.",
       requirements: [
-        "Peserta siswa aktif SMA sederajat",
+        "Peserta siswa aktif SMA/SMK/sederajat, putra",
+        "Setiap sekolah mengirimkan maksimal 1 tim, kecuali tuan rumah",
         "Setiap tim: maks 14 pemain + 1–2 official/pelatih",
-        "Biaya pendaftaran: SMA Rp400.000",
-        "Deposit Rp150.000/tim"
+        "Wajib mengumpulkan kartu pelajar/biodata rapor dan surat rekomendasi sekolah",
+        "Pemain hanya diperbolehkan membela satu sekolah",
+        "Biaya pendaftaran Rp400.000/tim",
+        "Deposit Rp150.000/tim",
+        "Transfer ke: Bank Muamalat 740640262700029 a.n. SMA LOMBA FUTSAL DTYF",
+        "Pendaftaran ditutup 15 Januari 2027"
       ],
       rules: [
         "5 pemain inti termasuk kiper, maks 9 cadangan",
-        "Jersey bernomor, sepatu futsal, legging, dan shin guard wajib",
-        "Keputusan wasit bersifat mutlak"
+        "Jersey bernomor, sepatu futsal, legging, dan shin guard wajib; tanpa legging dan shin guard tidak diperbolehkan bermain",
+        "Kartu kuning: denda Rp25.000; Kartu merah: denda Rp50.000 + absen 1 pertandingan",
+        "Tim yang tidak hadir sesuai batas waktu dinyatakan WO; lawan menang 3–0",
+        "Keputusan wasit bersifat mutlak",
+        "Peserta wajib mengikuti Grand Opening dan Grand Closing"
       ],
       detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: "Technical Meeting: Sabtu 16 Januari 2027 via Zoom"
+      note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
 
     {
@@ -802,7 +840,7 @@ window.DTYF = {
 
     {
       id: "sma-cci",
-      name: "Lomba Cerdas Cermat Islam",
+      name: "LCC PAI",
       level: ["SMA/K"],
       category: "Keagamaan",
       schedule: "Akan diumumkan panitia",
@@ -848,26 +886,26 @@ window.DTYF = {
 
     {
       id: "sma-nasyid",
-      name: "Lomba Nasyid Putra Putri",
+      name: "Lomba Nasyid",
       level: ["SMA/K"],
       category: "Seni & Kreativitas",
       schedule: "Rabu, 27 Januari 2027",
-      desc: "Lomba nasyid beregu 5 orang untuk siswa/i SMA/SMK/MA. Lagu bernuansa islami dan dapat didukung iringan musik. Terbuka untuk putra dan putri.",
-      detail: "Nasyid DTYF 2027 jenjang SMA diikuti oleh grup 5 orang siswa/i SMA/MA/SMK (putra atau putri, tidak boleh campuran dalam satu grup). Lagu bernuansa islami. Biaya Rp165.000/grup.",
+      desc: "Lomba nasyid beregu 5 orang khusus siswi SMA/SMK/MA. Lagu bernuansa islami dan dapat didukung iringan musik. Khusus grup putri.",
+      detail: "Nasyid DTYF 2027 jenjang SMA diikuti oleh grup 5 orang siswi SMA/MA/SMK (khusus putri, tidak boleh campuran). Lagu bernuansa islami. Biaya Rp165.000/grup. Peserta wajib menutup aurat.",
       requirements: [
-        "Siswa/i aktif SMA/MA/SMK sederajat",
-        "Grup 5 orang (Putra atau Putri)",
+        "Siswi aktif SMA/MA/SMK sederajat",
+        "Grup 5 orang, khusus putri",
         "Biaya pendaftaran Rp165.000/grup",
         "Transfer ke: Bank Muamalat VA 7406402627000033 (a.n. SMA SMK LOMBA NASYID DTYF)"
       ],
       rules: [
-        "Grup 5 orang, (Putra atau Putri, tidak campuran)",
+        "Grup 5 orang, khusus putri (tidak campuran)",
         "Lagu bernuansa islami",
         "Dapat didukung iringan musik"
       ],
       detailUrl: "https://docs.google.com/document/d/1icDcQ8rp7bK5n-UFbPW6y35j-UpAPZYH/edit",
       registrationUrl: "https://docs.google.com/forms/d/17EB9-thVPwl5Ke0TwExgHxJAv1EUjK17swcCbTbm7y0/edit",
-      note: "Nama lomba dan gender mengikuti poster (Nasyid Putra Putri)."
+      note: "Gender mengikuti guidebook: khusus putri. Catatan: poster sebelumnya menyebut 'Nasyid Putra Putri'—konfirmasi ke panitia."
     }
 
   ],
@@ -904,7 +942,7 @@ window.DTYF = {
     },
     {
       q: "Bagaimana cara mendaftar?",
-      a: "Daftar melalui tautan Google Forms di https://bit.ly/PendaftaranDTYF2027. Pendaftaran dibuka 10 Desember 2026 dan ditutup 9 Januari 2027. Technical Meeting dilaksanakan Sabtu 16 Januari 2027 via Zoom."
+      a: "Daftar melalui tautan Google Forms di https://bit.ly/PendaftaranDTYF2027. Pendaftaran dibuka 10 Desember 2026 dan ditutup 15 Januari 2027. Technical Meeting dilaksanakan Sabtu 16 Januari 2027 via Zoom."
     },
     {
       q: "Apakah ada biaya pendaftaran?",
@@ -912,11 +950,11 @@ window.DTYF = {
     },
     {
       q: "Apakah setiap jenjang memiliki perlombaan berbeda?",
-      a: "Ya. Ada lomba khusus TK (Mewarnai, MHQ, Ninja Warrior), SD (Olimpiade MTK/IPA/IPS, Pildacil, Solo Vokal, MHQ, Futsal Putra, Pencak Silat, Panahan), SMP (LCC, MMQ, MHQ, Storytelling, Nasyid, Ilustrasi Digital, Reels, Fotografi, Futsal Putra, Pencak Silat, Robotik, Panahan), dan SMA/K (Ilustrasi Digital, MHQ, Speech, Futsal Putra, Da'i Muda, Cerdas Cermat Islam, Kaligrafi, Nasyid Putra Putri)."
+      a: "Ya. Ada lomba khusus TK (Mewarnai, MHQ, Ninja Warrior), SD (Olimpiade MTK/IPA/IPS, Pildacil, Solo Vokal, MHQ, Futsal Putra, Pencak Silat, Panahan), SMP (LCC, MMQ, MHQ, Storytelling, Nasyid, Ilustrasi Digital, Reels, Fotografi, Futsal Putra, Pencak Silat, Robotik, Panahan), dan SMA/K (Infografis Digital, MHQ, Speech, Futsal Putra, Da'i Muda, LCC PAI, Kaligrafi, Nasyid Putra Putri)."
     },
     {
       q: "Apakah satu lomba bisa diikuti beberapa jenjang?",
-      a: "Ya. Futsal Putra dapat diikuti SD, SMP, dan SMA/K. Panahan Horsebow SD + SMP. Pencak Silat SD + SMP. Gunakan filter jenjang di bagian Perlombaan."
+      a: "Ya. Futsal Putra dapat diikuti SD, SMP, dan SMA/K. Panahan SD + SMP. Pencak Silat SD + SMP. Gunakan filter jenjang di bagian Perlombaan."
     },
     {
       q: "Bagaimana cara mengetahui persyaratan lomba?",
