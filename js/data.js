@@ -855,7 +855,7 @@ window.DTYF = {
         "Tim 3 orang, tidak boleh digantikan",
         "3 babak: Penyisihan → Perebutan Tiket Final → Final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR/edit",
+      detailUrl: "https://docs.google.com/document/d/1MR0c85fu4t-1raX3XAo7DT8L9Xhi9ucY/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
