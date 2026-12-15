@@ -657,7 +657,7 @@ window.DTYF = {
         "Kategori tanding menggunakan pembagian kelas berdasarkan berat badan",
         "Kategori seni meliputi Tunggal Putra, Tunggal Putri, Tangan Kosong, dan Bersenjata"
       ],
-      detailUrl: "https://docs.google.com/document/d/10WNih98ijzvzO_6RqjACzV6Nl_PxsjWj/edit",
+      detailUrl: "",
       registrationUrl: "https://indosilat.com",
       note: "Pembayaran kolektif per kontingen. Biaya menyesuaikan kategori."
     },
@@ -681,7 +681,7 @@ window.DTYF = {
         "Robot harus Line Follower otomatis",
         "Robot tidak boleh membahayakan peserta"
       ],
-      detailUrl: "https://docs.google.com/document/d/1aCfmeKPkcNcvS-Bm8C2RWcpSK63RlVRY/edit",
+      detailUrl: "https://docs.google.com/document/d/12DyNjHdHVtINJHiBMr-K83QkunY96-M6/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -706,7 +706,7 @@ window.DTYF = {
         "1 bantalan target diisi 2 peserta",
         "Alat bantu bidik dilarang"
       ],
-      detailUrl: "https://docs.google.com/document/d/1AOwxU4ub2kKS5rVu1HEYcJVltUDIosV7/edit",
+      detailUrl: "https://docs.google.com/document/d/1xSiG6U1OUNXNw2N0ROw2gSZskjuDv796/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Contact Person: Pak Naufal (087837138837)"
     },
