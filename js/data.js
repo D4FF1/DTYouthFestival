@@ -879,7 +879,7 @@ window.DTYF = {
         "Durasi maksimal 3 jam",
         "Dilarang dibantu orang lain"
       ],
-      detailUrl: "https://docs.google.com/document/d/1iBVuK0cTpl8ZMzC4Pe-nuYSpZjY3jn7r/edit",
+      detailUrl: "https://docs.google.com/document/d/10WNih98ijzvzO_6RqjACzV6Nl_PxsjWj/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Contact Person DTYF: 083157542820"
     },
