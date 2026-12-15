@@ -380,7 +380,7 @@ window.DTYF = {
         "Kategori tanding menggunakan pembagian kelas berdasarkan berat badan",
         "Kategori seni meliputi Tunggal Putra, Tunggal Putri, Tangan Kosong, dan Bersenjata"
       ],
-      detailUrl: "https://docs.google.com/document/d/10WNih98ijzvzO_6RqjACzV6Nl_PxsjWj/edit",
+      detailUrl: "https://drive.google.com/file/d/1PhwJp-hVh9PsM9tCNc_U_3OOk8LEN0EF/view?usp=drive_link",
       registrationUrl: "https://indosilat.com",
       note: "Biaya pendaftaran: Tanding Rp300.000/atlet, Tunggal Rp300.000/atlet. Pembayaran kolektif per kontingen."
     },
@@ -657,7 +657,7 @@ window.DTYF = {
         "Kategori tanding menggunakan pembagian kelas berdasarkan berat badan",
         "Kategori seni meliputi Tunggal Putra, Tunggal Putri, Tangan Kosong, dan Bersenjata"
       ],
-      detailUrl: "",
+      detailUrl: "https://drive.google.com/file/d/1tvUaYDRZxNWpQqLqKitzn-6pIEP6zUDw/view?usp=drive_link",
       registrationUrl: "https://indosilat.com",
       note: "Pembayaran kolektif per kontingen. Biaya menyesuaikan kategori."
     },
