@@ -452,7 +452,7 @@ window.DTYF = {
         "Lomba individu, putra/putri",
         "Penilaian: tajwid, makharijul huruf, fashahah, irama tilawah"
       ],
-      detailUrl: "https://docs.google.com/document/d/1mOLk_4hbIaxcbON3K39CL3Y-_oLNYFde1Qr---U7dxs/edit",
+      detailUrl: "https://docs.google.com/document/d/1PbWWqgKDBDorh525uecKaGZD21FGSoCeR_PaoFAWPdvEf4vaGQ/edit?usp=sharinghttps://docs.google.com/document/d/1PbWWqgKDBDorh525uecKaGZD21FGSoCeR_PaoFAWPdvEf4vaGQ/edit?tab=t.0",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -778,7 +778,7 @@ window.DTYF = {
         "Naskah karya asli peserta, berbahasa Inggris",
         "Tema utama: Youth Voices, Real Changes"
       ],
-      detailUrl: "https://docs.google.com/document/d/1ax0TIz4zEj3cyYXudBz4oO7P4uqk81avCXnUzFxyffQ/edit",
+      detailUrl: "https://docs.google.com/document/d/160-UKjmb5se0T9lBlvrcTy-bHZBvG60Z/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Lokasi: Aula RKB SMA Daarut Tauhiid Pi, Geger Kalong"
     },
