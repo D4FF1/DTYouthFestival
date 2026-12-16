@@ -200,7 +200,7 @@ window.DTYF = {
         "Dilaksanakan secara tatap muka (onsite)",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1jK19aytjmEy4NMqB3Nz134cPy2fdI8qU/edit",
+      detailUrl: "https://docs.google.com/document/d/1HS_CrdfCwLJigLbrLuj8XXDgA3PDuEYU/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -224,7 +224,7 @@ window.DTYF = {
         "Dilaksanakan secara tatap muka (onsite)",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1jK19aytjmEy4NMqB3Nz134cPy2fdI8qU/edit",
+      detailUrl: "https://docs.google.com/document/d/1HS_CrdfCwLJigLbrLuj8XXDgA3PDuEYU/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -248,7 +248,7 @@ window.DTYF = {
         "Dilaksanakan secara tatap muka (onsite)",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1jK19aytjmEy4NMqB3Nz134cPy2fdI8qU/edit",
+      detailUrl: "https://docs.google.com/document/d/1HS_CrdfCwLJigLbrLuj8XXDgA3PDuEYU/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -405,7 +405,7 @@ window.DTYF = {
         "1 bantalan target diisi 2 peserta",
         "Busur satu bagian utuh; alat bantu bidik dilarang"
       ],
-      detailUrl: "https://docs.google.com/document/d/1AOwxU4ub2kKS5rVu1HEYcJVltUDIosV7/edit",
+      detailUrl: "https://docs.google.com/document/d/1xSiG6U1OUNXNw2N0ROw2gSZskjuDv796/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Contact Person: Pak Naufal (087837138837)"
     },
