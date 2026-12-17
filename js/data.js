@@ -730,7 +730,7 @@ window.DTYF = {
         "Karya berupa postingan Instagram berslide (carousel)",
         "Visualisasi gagasan berbasis nilai-nilai Al-Qur’an"
       ],
-      detailUrl: "",
+      detailUrl: "https://docs.google.com/document/d/1zfRir_ZOL5AS2b3Fberx-Hq7I1K0TPV3/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Nama lomba mengikuti guidebook: Lomba Infografis Digital."
     },
