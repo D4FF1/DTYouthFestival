@@ -19,7 +19,8 @@ window.DTYF = {
   competitionGender: {
     // TK
     "tk-mewarnai": { gender: ["umum"], genderMode: "open" },
-    "tk-ninja-3-5": { gender: ["umum"], genderMode: "open" },
+    "tk-ninja-3-4": { gender: ["umum"], genderMode: "open" },
+    "tk-ninja-4-5": { gender: ["umum"], genderMode: "open" },
     "tk-ninja-5-6": { gender: ["umum"], genderMode: "open" },
     "tk-mhq": { gender: ["umum"], genderMode: "open" },
 
@@ -106,15 +107,39 @@ window.DTYF = {
     },
 
     {
-      id: "tk-ninja-3-5",
-      name: "Ninja Warrior (Usia 3-5 Tahun)",
+      id: "tk-ninja-3-4",
+      name: "Ninja Warrior (Usia 3-4 Tahun)",
+      level: ["TK"],
+      category: "Olahraga",
+      schedule: "Senin, 25 Januari 2027",
+      desc: "Lomba ketangkasan fisik melewati rintangan bersama pendamping untuk anak usia 3–4 tahun. Menguji keberanian, keseimbangan, dan kecepatan.",
+      detail: "Ninja Warrior DTYF 2027 adalah kompetisi fisik anak yang mengasah keseimbangan, kelincahan, koordinasi, dan berpikir taktis. Peserta berusia 3–4 tahun didampingi ayah/pendamping. Pemenang ditentukan dari keberanian, keberhasilan menyelesaikan track, dan kecepatan. Lokasi: Dome Central V Gegerkalong.",
+      requirements: [
+        "Peserta usia 3–4 tahun, didampingi ayah/pendamping",
+        "Biaya pendaftaran Rp15.000/peserta",
+        "Mendaftar secara online melalui tautan panitia"
+      ],
+      rules: [
+        "Peserta merupakan pasangan antara anak dan ayah/pendamping",
+        "Memakai pakaian olahraga nyaman dan menutup aurat",
+        "Memakai alas kaki aman atau tanpa alas kaki sesuai jenis arena",
+        "Pemenang ditentukan dari keberanian, menyelesaikan track, dan kecepatan"
+      ],
+      detailUrl: "https://docs.google.com/document/d/1lUIpNou_FX6GQhGs5q3LealXHf2ow0Tl/edit",
+      registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
+      note: "Contact Person: Husna Athiyah R (087776736350)"
+    },
+
+        {
+      id: "tk-ninja-4-5",
+      name: "Ninja Warrior (Usia 4-5 Tahun)",
       level: ["TK"],
       category: "Olahraga",
       schedule: "Senin, 25 Januari 2027",
       desc: "Lomba ketangkasan fisik melewati rintangan bersama pendamping untuk anak usia 3–5 tahun. Menguji keberanian, keseimbangan, dan kecepatan.",
-      detail: "Ninja Warrior DTYF 2027 adalah kompetisi fisik anak yang mengasah keseimbangan, kelincahan, koordinasi, dan berpikir taktis. Peserta berusia 3–5 tahun didampingi ayah/pendamping. Pemenang ditentukan dari keberanian, keberhasilan menyelesaikan track, dan kecepatan. Lokasi: Dome Central V Gegerkalong.",
+      detail: "Ninja Warrior DTYF 2027 adalah kompetisi fisik anak yang mengasah keseimbangan, kelincahan, koordinasi, dan berpikir taktis. Peserta berusia 4–5 tahun didampingi ayah/pendamping. Pemenang ditentukan dari keberanian, keberhasilan menyelesaikan track, dan kecepatan. Lokasi: Dome Central V Gegerkalong.",
       requirements: [
-        "Peserta usia 3–5 tahun, didampingi ayah/pendamping",
+        "Peserta usia 4–5 tahun, didampingi ayah/pendamping",
         "Biaya pendaftaran Rp15.000/peserta",
         "Mendaftar secara online melalui tautan panitia"
       ],
