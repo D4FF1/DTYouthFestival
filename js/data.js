@@ -452,7 +452,7 @@ window.DTYF = {
         "Lomba individu, putra/putri",
         "Penilaian: tajwid, makharijul huruf, fashahah, irama tilawah"
       ],
-      detailUrl: "https://docs.google.com/document/d/1PbWWqgKDBDorh525uecKaGZD21FGSoCeR_PaoFAWPdvEf4vaGQ/edit?usp=sharing",
+      detailUrl: "https://docs.google.com/document/d/1WmO3Cr_c-lyRcY9VamJpxoGQxzpPqmDJMvaSR4oY_5w/edit?usp=sharing",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
