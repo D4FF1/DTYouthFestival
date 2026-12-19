@@ -19,8 +19,7 @@ window.DTYF = {
   competitionGender: {
     // TK
     "tk-mewarnai": { gender: ["umum"], genderMode: "open" },
-    "tk-ninja-3-4": { gender: ["umum"], genderMode: "open" },
-    "tk-ninja-4-5": { gender: ["umum"], genderMode: "open" },
+    "tk-ninja-3-5": { gender: ["umum"], genderMode: "open" },
     "tk-ninja-5-6": { gender: ["umum"], genderMode: "open" },
     "tk-mhq": { gender: ["umum"], genderMode: "open" },
 
@@ -57,7 +56,7 @@ window.DTYF = {
     "sma-dai-muda": { gender: ["umum"], genderMode: "open" },
     "sma-cci": { gender: ["putra", "putri"], genderMode: "separate" },
     "sma-kaligrafi": { gender: ["putra", "putri"], genderMode: "separate" },
-    "sma-nasyid": { gender: ["putri"], genderMode: "exclusive" }
+    "sma-nasyid": { gender: ["umum"], genderMode: "open" }
   },
 
   /* ── PENDAFTARAN UMUM ─────────────────────────────────── */
@@ -107,39 +106,15 @@ window.DTYF = {
     },
 
     {
-      id: "tk-ninja-3-4",
-      name: "Ninja Warrior (Usia 3-4 Tahun)",
-      level: ["TK"],
-      category: "Olahraga",
-      schedule: "Senin, 25 Januari 2027",
-      desc: "Lomba ketangkasan fisik melewati rintangan bersama pendamping untuk anak usia 3–4 tahun. Menguji keberanian, keseimbangan, dan kecepatan.",
-      detail: "Ninja Warrior DTYF 2027 adalah kompetisi fisik anak yang mengasah keseimbangan, kelincahan, koordinasi, dan berpikir taktis. Peserta berusia 3–4 tahun didampingi ayah/pendamping. Pemenang ditentukan dari keberanian, keberhasilan menyelesaikan track, dan kecepatan. Lokasi: Dome Central V Gegerkalong.",
-      requirements: [
-        "Peserta usia 3–4 tahun, didampingi ayah/pendamping",
-        "Biaya pendaftaran Rp15.000/peserta",
-        "Mendaftar secara online melalui tautan panitia"
-      ],
-      rules: [
-        "Peserta merupakan pasangan antara anak dan ayah/pendamping",
-        "Memakai pakaian olahraga nyaman dan menutup aurat",
-        "Memakai alas kaki aman atau tanpa alas kaki sesuai jenis arena",
-        "Pemenang ditentukan dari keberanian, menyelesaikan track, dan kecepatan"
-      ],
-      detailUrl: "https://docs.google.com/document/d/1lUIpNou_FX6GQhGs5q3LealXHf2ow0Tl/edit",
-      registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: "Contact Person: Husna Athiyah R (087776736350)"
-    },
-
-        {
-      id: "tk-ninja-4-5",
-      name: "Ninja Warrior (Usia 4-5 Tahun)",
+      id: "tk-ninja-3-5",
+      name: "Ninja Warrior (Usia 3-5 Tahun)",
       level: ["TK"],
       category: "Olahraga",
       schedule: "Senin, 25 Januari 2027",
       desc: "Lomba ketangkasan fisik melewati rintangan bersama pendamping untuk anak usia 3–5 tahun. Menguji keberanian, keseimbangan, dan kecepatan.",
-      detail: "Ninja Warrior DTYF 2027 adalah kompetisi fisik anak yang mengasah keseimbangan, kelincahan, koordinasi, dan berpikir taktis. Peserta berusia 4–5 tahun didampingi ayah/pendamping. Pemenang ditentukan dari keberanian, keberhasilan menyelesaikan track, dan kecepatan. Lokasi: Dome Central V Gegerkalong.",
+      detail: "Ninja Warrior DTYF 2027 adalah kompetisi fisik anak yang mengasah keseimbangan, kelincahan, koordinasi, dan berpikir taktis. Peserta berusia 3–5 tahun didampingi ayah/pendamping. Pemenang ditentukan dari keberanian, keberhasilan menyelesaikan track, dan kecepatan. Lokasi: Dome Central V Gegerkalong.",
       requirements: [
-        "Peserta usia 4–5 tahun, didampingi ayah/pendamping",
+        "Peserta usia 3–5 tahun, didampingi ayah/pendamping",
         "Biaya pendaftaran Rp15.000/peserta",
         "Mendaftar secara online melalui tautan panitia"
       ],
@@ -225,7 +200,7 @@ window.DTYF = {
         "Dilaksanakan secara tatap muka (onsite)",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1HS_CrdfCwLJigLbrLuj8XXDgA3PDuEYU/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1HS_CrahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -249,7 +224,7 @@ window.DTYF = {
         "Dilaksanakan secara tatap muka (onsite)",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1HS_CrdfCwLJigLbrLuj8XXDgA3PDuEYU/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1HS_CrahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -273,7 +248,8 @@ window.DTYF = {
         "Dilaksanakan secara tatap muka (onsite)",
         "Keputusan dewan juri bersifat final"
       ],
-      detailUrl: "https://docs.google.com/document/d/1HS_CrdfCwLJigLbrLuj8XXDgA3PDuEYU/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
+
+            detailUrl: "https://docs.google.com/document/d/1HS_CrahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
@@ -382,7 +358,7 @@ window.DTYF = {
         "Peserta wajib mengikuti Grand Opening dan Grand Closing",
         "Technical Meeting wajib dihadiri perwakilan setiap tim"
       ],
-      detailUrl: "https://docs.google.com/document/d/1GDJC6UHbwAhl4ye7tfzbqqIptNEP-czS/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
@@ -477,7 +453,7 @@ window.DTYF = {
         "Lomba individu, putra/putri",
         "Penilaian: tajwid, makharijul huruf, fashahah, irama tilawah"
       ],
-      detailUrl: "https://docs.google.com/document/d/1WmO3Cr_c-lyRcY9VamJpxoGQxzpPqmDJMvaSR4oY_5w/edit?usp=sharing",
+      detailUrl: "https://docs.google.com/document/d/1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR_PaoFAWPdvEf4vaGQ/edit?usp=sharinghttps://docs.google.com/document/d/1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR_PaoFAWPdvEf4vaGQ/edit?tab=t.0",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: ""
     },
@@ -660,7 +636,7 @@ window.DTYF = {
         "Keputusan wasit bersifat mutlak",
         "Peserta wajib mengikuti Grand Opening dan Grand Closing"
       ],
-      detailUrl: "https://docs.google.com/document/d/1VhcnYpC4sTqhNEkaGkYOEFX0Y2bzQUk0/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
@@ -740,7 +716,7 @@ window.DTYF = {
 
     {
       id: "sma-ilustrasi-digital",
-      name: "Lomba Ilustrasi Digital",
+      name: "Lomba Infografis Digital",
       level: ["SMA/K"],
       category: "Teknologi & Digital",
       schedule: "Akan diumumkan panitia",
@@ -765,26 +741,30 @@ window.DTYF = {
       name: "Lomba MHQ",
       level: ["SMA/K"],
       category: "Keagamaan",
-      schedule: "Kamis, 28 Januari 2027",
-      desc: "Lomba hafalan Al-Qur'an khusus siswi SMA/SMK/MA. Materi Juz 26–30 (5 Juz). Sistem sambung ayat. Khusus putri.",
-      detail: "MHQ DTYF 2027 jenjang SMA untuk siswi (khusus putri). Materi hafalan Juz 26 sampai Juz 30 (5 juz). Setiap peserta mendapat 5 soal sambung ayat. Biaya Rp80.000.",
+      schedule: "Rabu, 27 Januari 2027",
+      desc: "Lomba hafalan Al-Qur'an untuk siswi SMA/SMK/MA. Materi Juz 26–30 dengan sistem sambung ayat. Khusus putri.",
+      detail: "Musabaqah Hifzhil Qur'an (MHQ) DTYF 2027 jenjang SMA diperuntukkan bagi peserta putri secara individu. Materi hafalan mencakup Juz 26 sampai Juz 30. Setiap peserta mendapatkan 5 soal sambung ayat, masing-masing satu soal dari setiap juz. Durasi maksimal 10 menit. Biaya pendaftaran Rp75.000/peserta.",
       requirements: [
-        "Pelajar putri aktif SMA/MA/SMK sederajat",
-        "Khusus putri",
-        "Biaya pendaftaran Rp80.000/siswi",
-        "Transfer ke: Bank Danamon 007700202067 (a.n. YAYASAN DAARUT TAUHIID)"
+        "Siswi aktif SMA/MA/SMK sederajat",
+        "Lomba individu, khusus putri",
+        "Biaya pendaftaran Rp75.000/peserta",
+        "Transfer ke: Bank Muamalat VA 7406402627000027 (a.n. SMA SMK LOMBA MHQ DTYF)"
       ],
       rules: [
-        "Lomba individu, khusus putri",
-        "Materi: Juz 26 s.d. Juz 30 (5 juz)",
-        "5 soal sambung ayat"
+        "Lomba bersifat individu dan khusus putri",
+        "Materi hafalan Juz 26, 27, 28, 29, dan 30",
+        "Peserta menjawab 5 soal sambung ayat",
+        "Durasi maksimal 10 menit",
+        "Peserta boleh meminta penguji mengulang soal satu kali pada setiap soal",
+        "Peserta tidak diperbolehkan membawa mushaf, catatan, atau alat bantu",
+        "Tidak diperbolehkan menerima bantuan dari pihak luar"
       ],
-      detailUrl: "https://docs.google.com/document/d/19K6jYIet1w1SfxM_uOGwPuy4jMceclhJg9nn4T80I5c/edit",
+      detailUrl: "https://docs.google.com/document/d/19K6jYIet1w1SfxM_uOGwPuy4jMceclhJg9nn4T80I5c/edit?usp=sharing",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: ""
+      note: "Pelaksanaan 27 Januari 2027 di Eco Pesantren. Technical Meeting 16 Januari 2027 melalui Zoom. Pengumuman pemenang 28 Januari 2027 secara online. Pembagian hadiah 29 Januari 2027 di Eco Pesantren."
     },
 
-    {
+        {
       id: "sma-speech",
       name: "Lomba Speech",
       level: ["SMA/K"],
@@ -824,7 +804,7 @@ window.DTYF = {
         "Pemain hanya diperbolehkan membela satu sekolah",
         "Biaya pendaftaran Rp400.000/tim",
         "Deposit Rp150.000/tim",
-        "Transfer ke: Bank Muamalat 740640262700029 a.n. SMA LOMBA FUTSAL DTYF",
+        "Transfer ke: Bank Muamalat VA 740640262700029 a.n. SMA LOMBA FUTSAL DTYF",
         "Pendaftaran ditutup 15 Januari 2027"
       ],
       rules: [
@@ -835,7 +815,7 @@ window.DTYF = {
         "Keputusan wasit bersifat mutlak",
         "Peserta wajib mengikuti Grand Opening dan Grand Closing"
       ],
-      detailUrl: "https://docs.google.com/document/d/1tqeA0C1EvUgDTrrF83ryH07ovOGWGsWi/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
@@ -914,33 +894,36 @@ window.DTYF = {
       name: "Lomba Nasyid",
       level: ["SMA/K"],
       category: "Seni & Kreativitas",
-      schedule: "Rabu, 27 Januari 2027",
-      desc: "Lomba nasyid beregu 5 orang khusus siswi SMA/SMK/MA. Lagu bernuansa islami dan dapat didukung iringan musik. Khusus grup putri.",
-      detail: "Nasyid DTYF 2027 jenjang SMA diikuti oleh grup 5 orang siswi SMA/MA/SMK (khusus putri, tidak boleh campuran). Lagu bernuansa islami. Biaya Rp165.000/grup. Peserta wajib menutup aurat.",
+      schedule: "Kamis, 28 Januari 2027",
+      desc: "Lomba nasyid beregu untuk siswa SMA/MA/SMK sederajat. Setiap grup terdiri dari 5 orang dan dapat berupa grup putra, putri, atau campuran.",
+      detail: "Nasyid DTYF 2027 jenjang SMA/MA/SMK sederajat merupakan kompetisi vokal grup beranggotakan 5 orang. Komposisi grup dapat putra, putri, atau campuran dengan tetap menjaga ketentuan dan adab Islami. Lagu yang dibawakan bernuansa Islami dan menyampaikan pesan kebaikan. Biaya pendaftaran Rp165.000 per grup.",
       requirements: [
-        "Siswi aktif SMA/MA/SMK sederajat",
-        "Grup 5 orang, khusus putri",
+        "Peserta merupakan pelajar aktif SMA/MA/SMK sederajat",
+        "Setiap grup terdiri dari 5 orang",
+        "Komposisi grup dapat putra, putri, atau campuran",
         "Biaya pendaftaran Rp165.000/grup",
-        "Transfer ke: Bank Muamalat VA 7406402627000033 (a.n. SMA SMK LOMBA NASYID DTYF)"
+        "Transfer ke: Bank Muamalat VA 7406402627000033 (a.n. SMA SMK LOMBA NASYID DTYF)",
+        "Melampirkan kartu pelajar atau surat keterangan aktif dari sekolah"
       ],
       rules: [
-        "Grup 5 orang, khusus putri (tidak campuran)",
-        "Lagu bernuansa islami",
-        "Dapat didukung iringan musik"
+        "Lagu bernuansa Islami dan menyampaikan pesan dakwah, motivasi, persaudaraan, atau kebaikan",
+        "Lagu boleh merupakan lagu yang sudah ada atau karya sendiri",
+        "Ketentuan durasi, jumlah lagu, dan penggunaan backing track mengikuti hasil Technical Meeting",
+        "Penampilan wajib menjaga adab dan ketentuan Islami"
       ],
       detailUrl: "https://docs.google.com/document/d/1icDcQ8rp7bK5n-UFbPW6y35j-UpAPZYH/edit",
-      registrationUrl: "https://docs.google.com/forms/d/17EB9-thVPwl5Ke0TwExgHxJAv1EUjK17swcCbTbm7y0/edit",
-      note: "Gender mengikuti guidebook: khusus putri. Catatan: poster sebelumnya menyebut 'Nasyid Putra Putri'—konfirmasi ke panitia."
+      registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
+      note: "Technical Meeting: 16 Januari 2027 secara online. Lomba: 28 Januari 2027 di Daarul Hajj. Guidebook memuat beberapa ketentuan teknis yang perlu dipastikan kembali saat Technical Meeting, terutama durasi, jumlah lagu, dan iringan musik."
     }
-
   ],
 
-  /* ── KONTAK ───────────────────────────────────────────── */
+    /* ── KONTAK ───────────────────────────────────────────── */
   contacts: [
     { name: "Ustadzah Dini H.", phone: "08112243019" },
     { name: "M. Satria Gigih", phone: "085147303364" },
     { name: "Husna Athiyah", phone: "087776736350" }
   ],
+
   email: "dtyouthfestival27@gmail.com",
 
   /* ── MEDIA SOSIAL ──────────────────────────────────────── */
@@ -975,7 +958,7 @@ window.DTYF = {
     },
     {
       q: "Apakah setiap jenjang memiliki perlombaan berbeda?",
-      a: "Ya. Ada lomba khusus TK (Mewarnai, MHQ, Ninja Warrior), SD (Olimpiade MTK/IPA/IPS, Pildacil, Solo Vokal, MHQ, Futsal Putra, Pencak Silat, Panahan), SMP (LCC, MMQ, MHQ, Storytelling, Nasyid, Ilustrasi Digital, Reels, Fotografi, Futsal Putra, Pencak Silat, Robotik, Panahan), dan SMA/K (Infografis Digital, MHQ, Speech, Futsal Putra, Da'i Muda, LCC PAI, Kaligrafi, Nasyid Putra Putri)."
+      a: "Ya. Ada lomba khusus TK (Mewarnai, MHQ, Ninja Warrior), SD (Olimpiade MTK/IPA/IPS, Pildacil, Solo Vokal, MHQ, Futsal Putra, Pencak Silat, Panahan), SMP (LCC, MMQ, MHQ, Storytelling, Nasyid, Ilustrasi Digital, Reels, Fotografi, Futsal Putra, Pencak Silat, Robotik, Panahan), dan SMA/K (Infografis Digital, MHQ, Speech, Futsal Putra, Da'i Muda, LCC PAI, Kaligrafi, Nasyid Putra, Putri, dan Campuran)."
     },
     {
       q: "Apakah satu lomba bisa diikuti beberapa jenjang?",
