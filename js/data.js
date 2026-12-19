@@ -866,6 +866,33 @@ window.DTYF = {
     },
 
     {
+      id: "sma-nasyid",
+      name: "Lomba Nasyid",
+      level: ["SMA/K"],
+      category: "Keagamaan",
+      schedule: "Kamis, 28 Januari 2027",
+      desc: "Lomba nasyid beregu untuk siswa SMA/MA/SMK sederajat. Setiap grup terdiri dari 5 orang dan dapat berupa grup putra, putri, atau campuran.",
+      detail: "Nasyid DTYF 2027 jenjang SMA/MA/SMK sederajat merupakan kompetisi vokal grup beranggotakan 5 orang. Komposisi grup dapat putra, putri, atau campuran dengan tetap menjaga ketentuan dan adab Islami. Lagu yang dibawakan bernuansa Islami dan menyampaikan pesan kebaikan. Biaya pendaftaran Rp165.000 per grup.",
+      requirements: [
+        "Peserta merupakan pelajar aktif SMA/MA/SMK sederajat",
+        "Setiap grup terdiri dari 5 orang",
+        "Komposisi grup dapat putra, putri, atau campuran",
+        "Biaya pendaftaran Rp165.000/grup",
+        "Transfer ke: Bank Muamalat VA 7406402627000033 (a.n. SMA SMK LOMBA NASYID DTYF)",
+        "Melampirkan kartu pelajar atau surat keterangan aktif dari sekolah"
+      ],
+      rules: [
+        "Lagu bernuansa Islami dan menyampaikan pesan dakwah, motivasi, persaudaraan, atau kebaikan",
+        "Lagu boleh merupakan lagu yang sudah ada atau karya sendiri",
+        "Ketentuan durasi, jumlah lagu, dan penggunaan backing track mengikuti hasil Technical Meeting",
+        "Penampilan wajib menjaga adab dan ketentuan Islami"
+      ],
+      detailUrl: "https://docs.google.com/document/d/1icDcQ8rp7bK5n-UFbPW6y35j-UpAPZYH/edit",
+      registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
+      note: "Technical Meeting: 16 Januari 2027 secara online. Lomba: 28 Januari 2027 di Daarul Hajj. Guidebook memuat beberapa ketentuan teknis yang perlu dipastikan kembali saat Technical Meeting, terutama durasi, jumlah lagu, dan iringan musik."
+    },
+
+    {
       id: "sma-kaligrafi",
       name: "Lomba Kaligrafi",
       level: ["SMA/K"],
@@ -888,33 +915,6 @@ window.DTYF = {
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Contact Person DTYF: 083157542820"
     },
-
-    {
-      id: "sma-nasyid",
-      name: "Lomba Nasyid",
-      level: ["SMA/K"],
-      category: "Seni & Kreativitas",
-      schedule: "Kamis, 28 Januari 2027",
-      desc: "Lomba nasyid beregu untuk siswa SMA/MA/SMK sederajat. Setiap grup terdiri dari 5 orang dan dapat berupa grup putra, putri, atau campuran.",
-      detail: "Nasyid DTYF 2027 jenjang SMA/MA/SMK sederajat merupakan kompetisi vokal grup beranggotakan 5 orang. Komposisi grup dapat putra, putri, atau campuran dengan tetap menjaga ketentuan dan adab Islami. Lagu yang dibawakan bernuansa Islami dan menyampaikan pesan kebaikan. Biaya pendaftaran Rp165.000 per grup.",
-      requirements: [
-        "Peserta merupakan pelajar aktif SMA/MA/SMK sederajat",
-        "Setiap grup terdiri dari 5 orang",
-        "Komposisi grup dapat putra, putri, atau campuran",
-        "Biaya pendaftaran Rp165.000/grup",
-        "Transfer ke: Bank Muamalat VA 7406402627000033 (a.n. SMA SMK LOMBA NASYID DTYF)",
-        "Melampirkan kartu pelajar atau surat keterangan aktif dari sekolah"
-      ],
-      rules: [
-        "Lagu bernuansa Islami dan menyampaikan pesan dakwah, motivasi, persaudaraan, atau kebaikan",
-        "Lagu boleh merupakan lagu yang sudah ada atau karya sendiri",
-        "Ketentuan durasi, jumlah lagu, dan penggunaan backing track mengikuti hasil Technical Meeting",
-        "Penampilan wajib menjaga adab dan ketentuan Islami"
-      ],
-      detailUrl: "https://docs.google.com/document/d/1icDcQ8rp7bK5n-UFbPW6y35j-UpAPZYH/edit",
-      registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
-      note: "Technical Meeting: 16 Januari 2027 secara online. Lomba: 28 Januari 2027 di Daarul Hajj. Guidebook memuat beberapa ketentuan teknis yang perlu dipastikan kembali saat Technical Meeting, terutama durasi, jumlah lagu, dan iringan musik."
-    }
   ],
 
     /* ── KONTAK ───────────────────────────────────────────── */
