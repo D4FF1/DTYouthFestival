@@ -382,7 +382,7 @@ window.DTYF = {
         "Peserta wajib mengikuti Grand Opening dan Grand Closing",
         "Technical Meeting wajib dihadiri perwakilan setiap tim"
       ],
-      detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
+      detailUrl: "https://docs.google.com/document/d/1GDJC6UHbwAhl4ye7tfzbqqIptNEP-czS/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
@@ -660,7 +660,7 @@ window.DTYF = {
         "Keputusan wasit bersifat mutlak",
         "Peserta wajib mengikuti Grand Opening dan Grand Closing"
       ],
-      detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
+      detailUrl: "https://docs.google.com/document/d/1VhcnYpC4sTqhNEkaGkYOEFX0Y2bzQUk0/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
@@ -835,7 +835,7 @@ window.DTYF = {
         "Keputusan wasit bersifat mutlak",
         "Peserta wajib mengikuti Grand Opening dan Grand Closing"
       ],
-      detailUrl: "https://docs.google.com/document/d/1RYff4jgRWQ_R7Yed04uuX3fNe52LN48m/edit",
+      detailUrl: "https://docs.google.com/document/d/1tqeA0C1EvUgDTrrF83ryH07ovOGWGsWi/edit?usp=drive_link&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Technical Meeting: Sabtu, 16 Januari 2027 via Zoom. Contact Person: PJ Lomba Civitas (0821-4104-3056 – Pak Azmil), PJ Humas Santri (0831-5754-2820 – DTYF), PJ Lomba Santri (0856-9716-1374 – Syabil)."
     },
