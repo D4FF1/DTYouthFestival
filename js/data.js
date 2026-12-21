@@ -249,7 +249,7 @@ window.DTYF = {
         "Keputusan dewan juri bersifat final"
       ],
 
-            detailUrl: "https://docs.google.com/document/d/1HS_CrahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
+      detailUrl: "https://docs.google.com/document/d/1hF1UsP0Twd6biaJJFVJS3A-6jhpwLyZL/edit?usp=sharing&ouid=114538050403537288406&rtpof=true&sd=true",
       registrationUrl: "https://bit.ly/PendaftaranDTYF2027",
       note: "Kisi-kisi lengkap tersedia dalam guidebook resmi"
     },
