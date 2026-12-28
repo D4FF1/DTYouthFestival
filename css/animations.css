@@ -324,23 +324,46 @@ body.is-loading { overflow: hidden; }
 
 /* ════════════════════════════════════════════════════════════
    COMPETITION CARDS — 3D tilt + spotlight + animated borders
-   ════════════════════════════════════════════════════════════ */
+   ════════════════════════════════════════════════════════════
+   Catatan:
+   - `transition` pada .comp-card sengaja TIDAK mengikutkan
+     `transform`, agar tidak bentrok dengan GSAP yang menulis
+     inline transform (tilt/rotateX/rotateY/lift) lewat
+     initCardTilt() di animations.js. Override transition
+     dilakukan pada selector `.comp .comp-card` (spesifisitas
+     lebih tinggi dari `.comp-card` milik poster-theme.css
+     yang dimuat setelah file ini).
+   - `.comp-card::before` memakai `z-index: -1` agar cincin
+     2px berada di belakang seluruh konten kartu (teks, badge,
+     tombol) namun tetap di atas background kartu, berkat
+     `isolation: isolate` yang sudah ada di style.css.
+   ──────────────────────────────────────────────────────────── */
+
 .comp-card {
   transform-style: preserve-3d;
   will-change: transform;
   position: relative;
   overflow: hidden;
-  transition:
-    transform .2s ease,
-    box-shadow .2s ease;
 }
 
-/* Animated gradient border on hover */
+/* Override transition .comp-card dari poster-theme.css
+   (specificity 0,2,0 > 0,1,0). Hanya box-shadow yang
+   ditransisikan — transform dikuasai GSAP saat tilt aktif. */
+.comp .comp-card {
+  transition: box-shadow .25s ease;
+}
+
+/* Animated gradient border on hover — memakai mask agar
+   yang tampil hanya cincin 2px di tepi kartu, bukan
+   menutupi permukaan kartu. z-index: -1 memastikan cincin
+   berada di belakang konten (di dalam stacking context
+   kartu dari isolation: isolate), di atas background kartu. */
 .comp-card::before {
   content: "";
   position: absolute;
-  inset: -2px;
-  border-radius: calc(var(--r) + 2px);
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
   background: linear-gradient(
     135deg,
     var(--yellow) 0%,
@@ -350,6 +373,15 @@ body.is-loading { overflow: hidden; }
   background-size: 200% 200%;
   opacity: 0;
   z-index: -1;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+          mask-composite: exclude;
   transition: opacity .35s ease;
   animation: borderRotate 3s linear infinite paused;
 }
@@ -379,10 +411,14 @@ body.is-loading { overflow: hidden; }
   z-index: 5;
 }
 
-/* Category icon pulse on hover */
+/* Category badge — hover state terbaca di light & dark.
+   Menggunakan pasangan `--yellow` + `--navy` dari token
+   global supaya kontras tetap tinggi di kedua mode
+   (mengalahkan `html.dark .comp-cat` via spesifisitas). */
 .comp-card:hover .comp-cat {
+  background: var(--yellow);
   color: var(--navy);
-  transition: color .2s ease;
+  transition: color .2s ease, background-color .2s ease;
 }
 
 /* Image mask shimmer on new cards (class added by JS) */
@@ -404,6 +440,49 @@ body.is-loading { overflow: hidden; }
 }
 @keyframes shimmerPass {
   to { left: 160%; }
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   COMPETITION STAGE — 3D Playful Festival decorations
+   ════════════════════════════════════════════════════════════
+   Animasi untuk layer dekorasi baru (.comp-stage, .comp-stage__bg,
+   .comp-stage__decor) dan maskot header (.comp-mascot img).
+   Elemen ini terpisah dari pseudo-element yang sudah dipakai
+   (.comp::before, .comp-card::before, .comp-card::after),
+   sehingga tidak menabrak animasi yang ada.
+   ──────────────────────────────────────────────────────────── */
+
+.comp-stage__bg {
+  will-change: transform;
+  animation: stageDrift 26s ease-in-out infinite alternate;
+}
+@keyframes stageDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-1.5%, 1%, 0) scale(1.03); }
+}
+
+/* Pakai `translate` (individual property) agar tidak menimpa
+   `transform: rotate(-4deg)` yang di-set di style.css.
+   `will-change` disamakan dengan properti yang berubah. */
+.comp-stage__decor {
+  will-change: translate;
+  animation: decorFloat 9s ease-in-out infinite;
+}
+@keyframes decorFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+
+/* Sama: `translate` kompos dengan `transform: translateY(6px) rotate(-2deg)`
+   dari style.css. Gerakan kecil, tidak menutupi header. */
+.comp-mascot img {
+  will-change: translate;
+  animation: mascotBob 6s ease-in-out infinite;
+}
+@keyframes mascotBob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -6px; }
 }
 
 
@@ -789,7 +868,10 @@ footer a {
   .fact,
   .chip,
   .foot-grid > *,
-  .steps li {
+  .steps li,
+  .comp-stage__bg,
+  .comp-stage__decor,
+  .comp-mascot img {
     will-change: auto;
   }
 
@@ -801,6 +883,18 @@ footer a {
 
   .foot-accent-bar { display: none; }
   .comp-card::before { display: none; }
+
+  /* Redam gerakan dekorasi baru di layar kecil —
+     tetap hidup tapi tidak mengganggu performa. */
+  .comp-stage__bg {
+    animation-duration: 38s;
+  }
+  .comp-stage__decor {
+    animation-duration: 12s;
+  }
+  .comp-mascot img {
+    animation-duration: 8s;
+  }
 }
 
 
@@ -814,15 +908,20 @@ footer a {
   #atmCanvas  { display: none; }
   .btn-shine  { display: none; }
   .atm-mesh,
-  .atm-beam   { display: none; }
+  .atm-beam   { display: none; animation: none; }
   .foot-accent-bar { display: none; }
   .qr-scan    { display: none; }
   .comp-card::before { display: none; }
   .card-spotlight { display: none; }
 
+  /* Animasi CSS dekoratif dinonaktifkan secara eksplisit:
+     preloader sweep, blob atmosphere, ripple tombol, marquee
+     ticker, shimmer kartu, dekorasi Competition Stage. */
   .pl-bg::after   { animation: none; }
   .atm-blob       { animation: none; }
-  beamSway        { animation: none; }
+  .btn-ripple     { display: none; }
+  .ticker-track   { animation: none; }
+  .comp-card-shimmer::after { display: none; }
 
   [data-gsap-handled="1"].rv,
   [data-gsap-handled="1"].rv.pre {
@@ -837,4 +936,12 @@ footer a {
   .hl::after { transform: scaleX(1) !important; }
   .values::before { width: 100% !important; }
   .acc-item.open .acc-btn { padding-left: 22px; }
+
+  /* Matikan seluruh animasi dekorasi Competition Stage.
+     Elemen tetap tampil statis di posisi akhirnya. */
+  .comp-stage__bg,
+  .comp-stage__decor,
+  .comp-mascot img {
+    animation: none !important;
+  }
 }

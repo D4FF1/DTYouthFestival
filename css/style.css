@@ -1,4 +1,3 @@
-
 /* ============================================================
    DT YOUTH FESTIVAL 2027
    Modern Youth Festival × Premium Editorial
@@ -1710,6 +1709,118 @@ section .wrap {
   max-width: none;
   margin: 0;
   color: var(--ink-70);
+}
+
+
+/* ─── Competition Stage & Mascot (3D Playful Festival) ───────
+   Layer dekorasi + maskot untuk mendukung markup baru di
+   section#lomba. Memakai elemen .comp-stage / .comp-mascot
+   (bukan pseudo-element .comp::before, .comp-card::before,
+   atau .comp-card::after yang sudah dipakai komponen lain).
+   ─────────────────────────────────────────────────────────── */
+
+.comp-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.comp-stage__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: clamp(260px, 44vw, 480px);
+  object-fit: cover;
+  object-position: center top;
+  opacity: .4;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+
+.comp-stage__decor {
+  position: absolute;
+  top: 4%;
+  right: 2%;
+  display: block;
+  width: clamp(120px, 14vw, 200px);
+  height: auto;
+  opacity: .32;
+  pointer-events: none;
+  transform: rotate(-4deg);
+}
+
+/* Mascot di header: desktop — kolom khusus grid */
+
+@media (min-width: 941px) {
+  .comp .sec-head.split {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) auto;
+  }
+}
+
+.comp-mascot {
+  display: block;
+  width: clamp(90px, 10vw, 130px);
+  align-self: end;
+  justify-self: end;
+  pointer-events: none;
+}
+
+.comp-mascot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 24px rgba(0, 27, 54, .22));
+  transform: translateY(6px) rotate(-2deg);
+}
+
+/* Tablet / mobile: mascot di bawah header, kecil, rata kanan */
+
+@media (max-width: 940px) {
+  .comp-mascot {
+    width: clamp(88px, 22vw, 130px);
+    justify-self: end;
+    margin-top: 8px;
+  }
+
+  .comp-mascot img {
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .comp-stage__bg {
+    height: clamp(190px, 42vw, 280px);
+    opacity: .34;
+  }
+
+  .comp-stage__decor {
+    width: clamp(80px, 18vw, 130px);
+    opacity: .28;
+  }
+
+  .comp-mascot {
+    width: clamp(76px, 20vw, 108px);
+  }
+}
+
+/* Dark mode: dekorasi lebih redup agar tidak menabrak bg gelap */
+
+html.dark .comp-stage__bg {
+  opacity: .22;
+}
+
+html.dark .comp-stage__decor {
+  opacity: .2;
+}
+
+html.dark .comp-mascot img {
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .45));
 }
 
 

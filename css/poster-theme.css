@@ -1,8 +1,14 @@
+
 /* ============================================================
-   DT YOUTH FESTIVAL 2027 — POSTER-LED VISUAL REDESIGN
-   Visual-only layer. Existing content, data and interactions stay intact.
+   DT YOUTH FESTIVAL 2027 — POSTER-THEME.CSS v4
+   3D Playful Festival Experience
+   Visual-only layer. Content, data, interactions stay intact.
    ============================================================ */
 
+
+/* ════════════════════════════════════════════════════════════
+   01. BRAND TOKENS (POSTER-LED PALETTE)
+   ════════════════════════════════════════════════════════════ */
 :root {
   --yellow: #ffb800;
   --navy: #07345f;
@@ -36,7 +42,10 @@ section {
   overflow: hidden;
 }
 
-/* ── Navigation ────────────────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   02. NAVIGATION
+   ════════════════════════════════════════════════════════════ */
 .nav {
   background: rgba(239, 249, 255, .78);
   border-bottom: 1px solid rgba(255, 255, 255, .75);
@@ -80,7 +89,10 @@ section {
   background: var(--navy);
 }
 
-/* ── Hero: sky, soft clouds, city skyline and meadow ────────── */
+
+/* ════════════════════════════════════════════════════════════
+   03. HERO — sky, soft clouds, city skyline and meadow
+   ════════════════════════════════════════════════════════════ */
 .hero {
   isolation: isolate;
   min-height: 760px;
@@ -238,7 +250,10 @@ section {
   color: #087fc5;
 }
 
-/* ── Festival ticker ───────────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   04. FESTIVAL TICKER
+   ════════════════════════════════════════════════════════════ */
 .ticker {
   background: #087fc5;
   color: #fff;
@@ -255,7 +270,10 @@ section {
   color: #ffca35;
 }
 
-/* ── Shared section language ───────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   05. SHARED SECTION LANGUAGE
+   ════════════════════════════════════════════════════════════ */
 .kicker {
   color: #0783c8;
   font-weight: 1000;
@@ -293,7 +311,10 @@ section {
   box-shadow: 0 4px 0 #07558b;
 }
 
-/* ── About ─────────────────────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   06. ABOUT
+   ════════════════════════════════════════════════════════════ */
 .about {
   background: #f4fbff;
 }
@@ -346,7 +367,10 @@ section {
   color: #07345f;
 }
 
-/* ── Event facts ───────────────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   07. EVENT FACTS
+   ════════════════════════════════════════════════════════════ */
 .event {
   background: linear-gradient(135deg, #087fc5, #075b9e);
   color: #fff;
@@ -405,67 +429,568 @@ section {
   font-weight: 900;
 }
 
-/* ── Competition cards ─────────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   08. COMPETITION GALLERY — 3D FESTIVAL EXPERIENCE
+   Konsep:
+   - Background festival berlapis dengan overlay lembut.
+   - Kartu collectible dengan base putih yang konsisten.
+   - Aksen kategori berbeda tanpa mengubah warna dasar kartu.
+   - Search dan filter bergaya pill.
+   - Tidak mengambil alih pseudo-element animations.css.
+   - Tidak memakai transform hover pada .comp-card karena GSAP.
+   ════════════════════════════════════════════════════════════ */
+
 .comp {
+  position: relative;
+  isolation: isolate;
   background: #e8f6ff;
 }
 
-.comp::before {
+/* ── FESTIVAL BACKGROUND ──────────────────────────────────── */
+.comp-stage {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.comp-stage__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.comp-stage__bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: .24;
+  filter: saturate(.82);
+}
+
+.comp-stage::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 8% 15%, rgba(255, 255, 255, .8), transparent 32%),
-    radial-gradient(ellipse at 90% 90%, rgba(255, 255, 255, .7), transparent 30%);
+    linear-gradient(
+      180deg,
+      rgba(232, 246, 255, .88) 0%,
+      rgba(232, 246, 255, .76) 38%,
+      rgba(232, 246, 255, .91) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 20%,
+      rgba(255, 255, 255, .72),
+      transparent 60%
+    );
+}
+
+.comp-stage__decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.comp-stage__decor img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Pastikan konten section berada di atas background */
+.comp > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Lapisan dekorasi lembut */
+.comp::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 8% 15%, rgba(255, 255, 255, .68), transparent 32%),
+    radial-gradient(ellipse at 90% 90%, rgba(255, 255, 255, .58), transparent 30%);
   pointer-events: none;
 }
 
-.filters .chip,
-.filters button {
-  border-radius: 999px !important;
-  border: 2px solid #b9e1f6 !important;
-  background: #fff !important;
-  color: #14527d !important;
-  font-weight: 900 !important;
+/* ── SECTION HEADER ──────────────────────────────────────── */
+.comp .sec-head {
+  position: relative;
+  z-index: 1;
 }
 
-.filters .chip.active,
-.filters button.active {
-  background: #087fc5 !important;
-  border-color: #087fc5 !important;
-  color: #fff !important;
-  box-shadow: 0 3px 0 #07558b;
-}
-
-.comp-card {
-  background: #fff;
-  border: 2px solid #c5e6f8;
-  border-radius: 24px;
-  box-shadow: 0 6px 0 rgba(7, 52, 95, .1);
-  transition: transform .25s, box-shadow .25s;
-}
-
-.comp-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 0 rgba(7, 52, 95, .12);
-}
-
-.comp-cat {
-  background: #fff1c7;
-  color: #805400;
-  border-radius: 999px;
-}
-
-.comp-name {
+.comp .sec-head h2 {
   color: #07345f;
+  text-wrap: balance;
 }
 
-.comp-desc,
-.comp-meta {
+.comp .sec-head .lead {
   color: #456780;
 }
 
-/* ── Location cards ────────────────────────────────────────── */
+.comp .comp-mascot {
+  position: relative;
+  filter: drop-shadow(0 12px 16px rgba(7, 52, 95, .15));
+}
+
+.comp .comp-mascot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── SEARCH CONTROL ──────────────────────────────────────── */
+.comp-controls {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 560px);
+  margin: 0 auto 22px;
+}
+
+.comp-search {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px 14px 48px;
+
+  border: 2px solid #c5e6f8;
+  border-radius: 999px;
+  outline: none;
+
+  background-color: rgba(255, 255, 255, .94);
+  color: #10375b;
+
+  font: 700 .96rem var(--f-body);
+  box-shadow:
+    0 4px 0 rgba(7, 52, 95, .08),
+    0 12px 26px -16px rgba(7, 52, 95, .24);
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+.comp-search::placeholder {
+  color: #8aa8bb;
+  font-weight: 700;
+}
+
+.comp-search:hover {
+  border-color: #91c9eb;
+}
+
+.comp-search:focus {
+  border-color: #168bd5;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px rgba(22, 139, 213, .13),
+    0 5px 0 rgba(7, 52, 95, .08),
+    0 14px 28px -16px rgba(7, 52, 95, .3);
+}
+
+/* ── FILTER WRAPPERS ─────────────────────────────────────── */
+.comp .filters {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 14px auto;
+}
+
+.comp .filters .chip,
+.comp .filters button {
+  min-height: 38px;
+  padding: 8px 16px;
+
+  border-radius: 999px !important;
+  border: 2px solid #b9e1f6 !important;
+
+  background: linear-gradient(180deg, #fff 0%, #f0f8ff 100%) !important;
+  color: #14527d !important;
+
+  font: 900 .82rem var(--f-body) !important;
+  letter-spacing: .01em;
+
+  box-shadow:
+    0 3px 0 rgba(7, 52, 95, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    box-shadow .2s ease;
+}
+
+.comp .filters .chip:hover,
+.comp .filters button:hover {
+  border-color: #80bfe5 !important;
+  box-shadow:
+    0 4px 0 rgba(7, 52, 95, .15),
+    inset 0 1px 0 #fff !important;
+}
+
+.comp .filters .chip.active,
+.comp .filters button.active,
+.comp .filters .chip.on,
+.comp .filters button.on {
+  background: linear-gradient(180deg, #2196e3 0%, #087fc5 100%) !important;
+  border-color: #087fc5 !important;
+  color: #fff !important;
+  box-shadow:
+    0 3px 0 #07558b,
+    inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+
+/* Gender filter tetap navy agar semantik berbeda */
+.comp .filters.gender-filters .chip.on,
+.comp .filters.gender-filters button.on,
+.comp .filters.gender-filters .chip.active,
+.comp .filters.gender-filters button.active {
+  background: linear-gradient(180deg, #0a4a7c 0%, #07345f 100%) !important;
+  color: #fff !important;
+  border-color: #07345f !important;
+  box-shadow:
+    0 3px 0 #041d33,
+    inset 0 1px 0 rgba(255, 255, 255, .15) !important;
+}
+
+/* Filter kategori sedikit lebih rapat */
+.comp .cat-filters {
+  margin-top: 12px;
+}
+
+/* ── RESULT COUNT ────────────────────────────────────────── */
+.comp-count {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto 20px;
+  padding: 8px 16px;
+
+  border: 1px solid rgba(22, 139, 213, .18);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, .68);
+  color: #456780;
+
+  font-size: .86rem;
+  font-weight: 800;
+  text-align: center;
+
+  box-shadow: 0 4px 16px rgba(7, 52, 95, .05);
+  backdrop-filter: blur(8px);
+}
+
+/* ── GRID ────────────────────────────────────────────────── */
+.comp-grid {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: stretch;
+}
+
+/* ── CATEGORY ACCENT TOKENS ──────────────────────────────── */
+.comp-card {
+  --cat-accent: #168bd5;
+  --cat-accent-bg: #e8f6ff;
+  --cat-accent-text: #075b9e;
+}
+
+/* Akademik — blue */
+.comp-card[data-cat="Akademik"] {
+  --cat-accent: #168bd5;
+  --cat-accent-bg: #e8f6ff;
+  --cat-accent-text: #075b9e;
+}
+
+/* Keagamaan — green */
+.comp-card[data-cat="Keagamaan"] {
+  --cat-accent: #79b82a;
+  --cat-accent-bg: #f0f9e6;
+  --cat-accent-text: #4a7a10;
+}
+
+/* Olahraga — orange */
+.comp-card[data-cat="Olahraga"] {
+  --cat-accent: #f39a18;
+  --cat-accent-bg: #fff5e4;
+  --cat-accent-text: #945400;
+}
+
+/* Seni & Kreativitas — purple */
+.comp-card[data-cat="Seni & Kreativitas"] {
+  --cat-accent: #8b5cf6;
+  --cat-accent-bg: #f3ecff;
+  --cat-accent-text: #5b21b6;
+}
+
+/* Teknologi & Digital — cyan */
+.comp-card[data-cat="Teknologi & Digital"] {
+  --cat-accent: #06b6d4;
+  --cat-accent-bg: #ecfeff;
+  --cat-accent-text: #0e7490;
+}
+
+/* ── CARD — Uniform base, category accent ────────────────── */
+.comp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 22px 22px 20px;
+  min-height: 340px;
+
+  /* Base seragam untuk semua kategori */
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .9) 0%,
+      rgba(255, 255, 255, 0) 40%
+    ),
+    #fff;
+
+  border: 2px solid #c5e6f8;
+  border-radius: 24px;
+
+  /* Aksen kategori sebagai garis inset, bukan background penuh */
+  box-shadow:
+    inset 4px 0 0 var(--cat-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 20px 20px -20px rgba(22, 139, 213, .08),
+    0 6px 0 rgba(7, 52, 95, .12),
+    0 16px 32px -12px rgba(7, 52, 95, .18);
+
+  overflow: hidden;
+}
+
+/* Tidak mengubah transform karena GSAP mengatur tilt */
+.comp .comp-card {
+  transition:
+    box-shadow .28s cubic-bezier(.22, 1, .36, 1),
+    border-color .22s ease;
+}
+
+/* Hover: border + shadow saja */
+.comp .comp-card:hover {
+  border-color: var(--cat-accent);
+  box-shadow:
+    inset 5px 0 0 var(--cat-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 20px 20px -20px rgba(22, 139, 213, .12),
+    0 10px 0 rgba(7, 52, 95, .14),
+    0 24px 44px -14px rgba(7, 52, 95, .25);
+}
+
+/* ── METADATA ────────────────────────────────────────────── */
+.comp-card .card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+/* Badge kategori mengikuti warna kategori kartu */
+.comp-card .comp-cat {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+
+  padding: 5px 12px;
+
+  background: var(--cat-accent-bg);
+  color: var(--cat-accent-text);
+
+  border: 1.5px solid var(--cat-accent);
+  border-radius: 999px;
+
+  font: 900 .7rem var(--f-body);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--cat-accent) 22%, transparent);
+}
+
+/* Badge jenjang tetap seragam */
+.lvl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lvl {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+
+  background: linear-gradient(180deg, #fff 0%, #eef8ff 100%);
+  color: #07345f;
+
+  border: 1.5px solid #07345f;
+  border-radius: 999px;
+
+  font: 800 .72rem var(--f-head);
+  letter-spacing: .02em;
+
+  box-shadow:
+    0 2px 0 rgba(7, 52, 95, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+/* ── CARD TYPOGRAPHY ─────────────────────────────────────── */
+.comp-name {
+  margin: 0;
+  color: #07345f;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  min-height: 2.6em;
+}
+
+.comp-desc {
+  margin: 0;
+  color: #456780;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+.comp-meta {
+  margin: 0;
+  color: #6b8ba1;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+/* ── CARD ACTIONS ───────────────────────────────────────── */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* Detail — secondary blue button */
+.card-actions .btn.ghost {
+  flex: 1 1 auto;
+  min-width: 100px;
+  padding: .55em 1em;
+  font-size: .85rem;
+
+  background: linear-gradient(180deg, #eef8ff 0%, #d6ecfb 100%);
+  color: #0b4a7c;
+
+  border: 2px solid #168bd5;
+
+  box-shadow:
+    0 3px 0 #168bd5,
+    0 6px 12px -4px rgba(22, 139, 213, .3);
+
+  font-weight: 800;
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+.card-actions .btn.ghost:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #e3f2fc 0%, #c3e3fa 100%);
+  box-shadow:
+    0 5px 0 #168bd5,
+    0 8px 14px -4px rgba(22, 139, 213, .4);
+}
+
+.card-actions .btn.ghost:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #168bd5;
+}
+
+/* Daftar — primary yellow button */
+.card-actions .btn:not(.ghost):not(.is-off) {
+  flex: 1 1 auto;
+  min-width: 100px;
+  padding: .55em 1em;
+  font-size: .85rem;
+
+  background: linear-gradient(180deg, #ffd45d 0%, #ffb800 100%);
+  color: #07345f;
+
+  border: 2px solid #07345f;
+
+  box-shadow:
+    0 3px 0 #07345f,
+    0 6px 12px -4px rgba(255, 184, 0, .4);
+
+  font-weight: 900;
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+.card-actions .btn:not(.ghost):not(.is-off):hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #ffe07a 0%, #ffca33 100%);
+  box-shadow:
+    0 5px 0 #07345f,
+    0 8px 14px -4px rgba(255, 184, 0, .45);
+}
+
+.card-actions .btn:not(.ghost):not(.is-off):active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #07345f;
+}
+
+/* is-off tetap diatur style.css / dark-mode.css */
+
+/* ── EMPTY STATE ─────────────────────────────────────────── */
+.comp .empty {
+  position: relative;
+  z-index: 1;
+
+  max-width: 520px;
+  margin: 28px auto 0;
+  padding: 28px 24px;
+
+  border: 2px dashed #a9d5ef;
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, .72);
+  color: #456780;
+
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   09. LOCATION CARDS
+   ════════════════════════════════════════════════════════════ */
 .loc {
   background: #f8fcff;
 }
@@ -497,7 +1022,11 @@ section {
   padding: 28px;
 }
 
-/* ── Registration ──────────────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   10. REGISTRATION
+   Supports both #daftar (existing HTML) and #register (alt ID)
+   ════════════════════════════════════════════════════════════ */
 .reg {
   background: linear-gradient(125deg, #ffbf1c, #ffd45d);
   color: #07345f;
@@ -523,12 +1052,12 @@ section {
   color: #07345f;
 }
 
-#daftar .sec-head {
+:is(#daftar, #register) .sec-head {
   max-width: 760px;
   margin-bottom: clamp(28px, 3.5vw, 44px);
 }
 
-#daftar .note {
+:is(#daftar, #register) .note {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -542,7 +1071,7 @@ section {
   font-weight: 800;
 }
 
-#daftar .note::before {
+:is(#daftar, #register) .note::before {
   content: "";
   width: 9px;
   height: 9px;
@@ -552,7 +1081,7 @@ section {
   flex: none;
 }
 
-#daftar .steps {
+:is(#daftar, #register) .steps {
   gap: 18px;
   margin-bottom: clamp(28px, 3.8vw, 44px);
 }
@@ -564,7 +1093,7 @@ section {
   padding: 18px;
 }
 
-#daftar .steps li {
+:is(#daftar, #register) .steps li {
   flex-direction: column;
   gap: 12px;
   padding: 22px 22px 24px;
@@ -575,7 +1104,7 @@ section {
   backdrop-filter: blur(8px);
 }
 
-#daftar .steps li:hover {
+:is(#daftar, #register) .steps li:hover {
   background: #fff;
   transform: translateY(-4px);
   box-shadow: 0 9px 0 rgba(7, 52, 95, .15);
@@ -588,7 +1117,7 @@ section {
   box-shadow: 0 3px 0 #07558b;
 }
 
-#daftar .steps span {
+:is(#daftar, #register) .steps span {
   width: 42px;
   height: 42px;
   font-size: 1.05rem;
@@ -596,23 +1125,23 @@ section {
   border: 2px solid var(--navy);
 }
 
-#daftar .steps h3 {
+:is(#daftar, #register) .steps h3 {
   font-size: 1.15rem;
   color: var(--navy);
   margin-bottom: 4px;
 }
 
-#daftar .steps p {
+:is(#daftar, #register) .steps p {
   font-size: .95rem;
   line-height: 1.6;
 }
 
-#daftar .reg-grid {
+:is(#daftar, #register) .reg-grid {
   align-items: stretch;
   gap: clamp(20px, 3.5vw, 36px);
 }
 
-#daftar .reg-grid > div:first-child {
+:is(#daftar, #register) .reg-grid > div:first-child {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -628,7 +1157,7 @@ section {
   color: #07345f;
 }
 
-#daftar .reg-sub {
+:is(#daftar, #register) .reg-sub {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -636,7 +1165,7 @@ section {
   margin-bottom: 14px;
 }
 
-#daftar .reg-sub::before {
+:is(#daftar, #register) .reg-sub::before {
   content: "✓";
   display: grid;
   place-items: center;
@@ -650,7 +1179,7 @@ section {
   font-weight: 900;
 }
 
-#daftar .req-list {
+:is(#daftar, #register) .req-list {
   gap: 10px;
   margin-bottom: 24px;
   padding-left: 1.15em;
@@ -660,17 +1189,17 @@ section {
   color: #244d6c;
 }
 
-#daftar .req-list li {
+:is(#daftar, #register) .req-list li {
   color: var(--navy);
   font-weight: 600;
   line-height: 1.55;
 }
 
-#daftar .reg-grid > div:first-child .btn {
+:is(#daftar, #register) .reg-grid > div:first-child .btn {
   align-self: flex-start;
 }
 
-#daftar .qr-wrapper {
+:is(#daftar, #register) .qr-wrapper {
   justify-content: center;
 }
 
@@ -681,7 +1210,7 @@ section {
   box-shadow: 0 8px 0 rgba(7, 52, 95, .2);
 }
 
-#daftar .qr {
+:is(#daftar, #register) .qr {
   flex-direction: column;
   gap: 14px;
   max-width: 340px;
@@ -696,12 +1225,12 @@ section {
   transform: rotate(1.5deg);
 }
 
-#daftar .qr:hover {
+:is(#daftar, #register) .qr:hover {
   transform: rotate(0deg) translateY(-5px);
   box-shadow: 0 13px 0 var(--navy);
 }
 
-#daftar .qr-caption {
+:is(#daftar, #register) .qr-caption {
   margin: 0;
   font-family: var(--f-head);
   font-size: .92rem;
@@ -711,7 +1240,7 @@ section {
   letter-spacing: .02em;
 }
 
-#daftar .qr-caption small {
+:is(#daftar, #register) .qr-caption small {
   display: block;
   margin-top: 2px;
   font-family: var(--f-body);
@@ -720,13 +1249,17 @@ section {
   color: var(--ink-70);
 }
 
-/* ── FAQ and contact ───────────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   11. FAQ & CONTACT
+   ════════════════════════════════════════════════════════════ */
 .faq {
   background: #eaf7ff;
 }
 
 .acc details,
-.acc .faq-item {
+.acc .faq-item,
+.acc .acc-item {
   background: #fff;
   border: 2px solid #c6e7f8;
   border-radius: 18px;
@@ -747,7 +1280,10 @@ section {
   color: #087fc5;
 }
 
-/* ── Footer ────────────────────────────────────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   12. FOOTER
+   ════════════════════════════════════════════════════════════ */
 footer {
   background: #07345f;
   color: #eaf7ff;
@@ -770,24 +1306,51 @@ footer a:hover {
   border-top: 1px solid rgba(255, 255, 255, .2);
 }
 
-/* ── Modal, controls and responsive details ────────────────── */
+
+/* ════════════════════════════════════════════════════════════
+   13. MODAL — 3D PLAYFUL DETAIL VIEW
+   ════════════════════════════════════════════════════════════ */
 .modal-in {
   border: 3px solid #fff;
-  border-radius: 26px;
-  background: #f5fbff;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #fff 0%, #f5fbff 100%);
+  box-shadow:
+    0 14px 0 rgba(7, 52, 95, .22),
+    0 28px 60px -14px rgba(7, 52, 95, .4),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .modal-x {
   border-radius: 50%;
-  background: #ffbf1c;
+  background: linear-gradient(180deg, #ffd45d 0%, #ffbf1c 100%);
   color: #07345f;
+  border: 2px solid #07345f;
+  box-shadow:
+    0 3px 0 #07345f,
+    0 6px 12px -4px rgba(255, 184, 0, .4);
+  transition: transform .22s ease, box-shadow .22s ease;
 }
 
+.modal-x:hover {
+  transform: rotate(90deg) scale(1.05);
+  box-shadow:
+    0 5px 0 #07345f,
+    0 8px 14px -4px rgba(255, 184, 0, .45);
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   14. ::SELECTION
+   ════════════════════════════════════════════════════════════ */
 ::selection {
   background: #ffcf45;
   color: #07345f;
 }
 
+
+/* ════════════════════════════════════════════════════════════
+   15. RESPONSIVE — TABLET (≤ 760px)
+   ════════════════════════════════════════════════════════════ */
 @media (max-width: 760px) {
   .hero {
     min-height: 0;
@@ -833,30 +1396,406 @@ footer a:hover {
     padding-block: 70px;
   }
 
-  #daftar .note {
+  :is(#daftar, #register) .note {
     border-radius: 16px;
     align-items: flex-start;
   }
 
-  #daftar .note::before {
+  :is(#daftar, #register) .note::before {
     margin-top: 6px;
   }
 
-  #daftar .reg-grid > div:first-child .btn {
+  :is(#daftar, #register) .reg-grid > div:first-child .btn {
     width: 100%;
   }
 
-  #daftar .qr {
+  :is(#daftar, #register) .qr {
     max-width: 290px;
     transform: rotate(0deg);
   }
+
+  /* Competition responsive */
+  .comp-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .comp-card {
+    padding: 16px 16px 14px;
+    gap: 10px;
+    min-height: 300px;
+  }
+
+  .comp-name {
+    font-size: 1rem;
+  }
+
+  .comp-desc {
+    font-size: .86rem;
+  }
+
+  .card-actions .btn.ghost,
+  .card-actions .btn:not(.ghost):not(.is-off) {
+    padding: .5em .85em;
+    font-size: .78rem;
+    min-width: 80px;
+  }
+
+  .comp-controls {
+    width: min(100%, 520px);
+  }
+
+  .comp-search {
+    min-height: 50px;
+  }
+
+  .comp .filters {
+    gap: 8px;
+  }
+
+  .comp .filters .chip,
+  .comp .filters button {
+    padding: 7px 13px;
+    font-size: .78rem !important;
+  }
 }
 
+
+/* ════════════════════════════════════════════════════════════
+   16. RESPONSIVE — MOBILE (≤ 640px)
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .comp-card {
+    padding: 16px 16px 14px;
+    min-height: auto;
+  }
+
+  .comp-grid {
+    gap: 14px;
+  }
+
+  .comp-controls {
+    margin-bottom: 18px;
+  }
+
+  .comp-search {
+    padding: 12px 16px;
+    font-size: .9rem;
+  }
+
+  .comp-count {
+    margin-block: 18px;
+    font-size: .8rem;
+  }
+
+  .comp .filters {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+    margin-inline: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #9acde9 transparent;
+  }
+
+  .comp .filters .chip,
+  .comp .filters button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .card-actions {
+    gap: 6px;
+  }
+
+  .card-actions .btn.ghost,
+  .card-actions .btn:not(.ghost):not(.is-off) {
+    flex: 1 1 100%;
+  }
+
+  .comp .empty {
+    padding: 22px 18px;
+    font-size: .9rem;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   17. RESPONSIVE — SINGLE COLUMN ON SMALL MOBILE
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .comp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comp .sec-head {
+    text-align: center;
+  }
+
+  .comp .comp-mascot {
+    max-width: 210px;
+    margin-inline: auto;
+  }
+
+  .comp-stage__bg img {
+    object-position: center;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   18. DARK MODE — 3D FESTIVAL ENHANCEMENTS
+   dark-mode.css tetap menjadi sumber warna dasar dark mode.
+   Di sini hanya ditambahkan visual depth dan kontras.
+   ════════════════════════════════════════════════════════════ */
+
+/* Competition section background */
+html.dark .comp {
+  background: var(--dm-bg, #071525);
+}
+
+html.dark .comp-stage::after {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 21, 37, .88) 0%,
+      rgba(7, 21, 37, .78) 45%,
+      rgba(7, 21, 37, .93) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 20%,
+      rgba(35, 104, 153, .16),
+      transparent 65%
+    );
+}
+
+html.dark .comp-stage__bg img {
+  opacity: .16;
+  filter: saturate(.65) brightness(.7);
+}
+
+html.dark .comp::before {
+  background:
+    radial-gradient(ellipse at 8% 15%, rgba(49, 115, 164, .12), transparent 32%),
+    radial-gradient(ellipse at 90% 90%, rgba(49, 115, 164, .1), transparent 30%);
+}
+
+html.dark .comp .sec-head h2 {
+  color: var(--dm-text, #edf6ff);
+}
+
+html.dark .comp .sec-head .lead {
+  color: var(--dm-text-2, #a9bfd2);
+}
+
+/* Search */
+html.dark .comp-search {
+  background: var(--dm-surface, #10243a);
+  color: var(--dm-text, #edf6ff);
+  border-color: var(--dm-border-2, rgba(148, 197, 240, .28));
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, .25),
+    0 12px 26px -16px rgba(0, 0, 0, .5);
+}
+
+html.dark .comp-search::placeholder {
+  color: var(--dm-text-50, #7890a7);
+}
+
+html.dark .comp-search:focus {
+  border-color: #4fb8ff;
+  box-shadow:
+    0 0 0 4px rgba(79, 184, 255, .14),
+    0 4px 0 rgba(0, 0, 0, .25);
+}
+
+/* Filters */
+html.dark .comp .filters .chip,
+html.dark .comp .filters button {
+  background: linear-gradient(180deg, #18344f 0%, #10243a 100%) !important;
+  color: #c7dced !important;
+  border-color: rgba(148, 197, 240, .24) !important;
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, .3),
+    inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+
+html.dark .comp .filters .chip:hover,
+html.dark .comp .filters button:hover {
+  border-color: rgba(79, 184, 255, .55) !important;
+}
+
+html.dark .comp .filters .chip.active,
+html.dark .comp .filters button.active,
+html.dark .comp .filters .chip.on,
+html.dark .comp .filters button.on {
+  background: linear-gradient(180deg, #168bd5 0%, #075b9e 100%) !important;
+  color: #fff !important;
+  border-color: #4fb8ff !important;
+  box-shadow:
+    0 3px 0 #04395f,
+    inset 0 1px 0 rgba(255, 255, 255, .15) !important;
+}
+
+html.dark .comp .filters.gender-filters .chip.on,
+html.dark .comp .filters.gender-filters button.on,
+html.dark .comp .filters.gender-filters .chip.active,
+html.dark .comp .filters.gender-filters button.active {
+  background: linear-gradient(180deg, #0a4a7c 0%, #07345f 100%) !important;
+  border-color: #4c91c1 !important;
+}
+
+/* Count */
+html.dark .comp-count {
+  background: rgba(16, 36, 58, .78);
+  color: #b6ccdf;
+  border-color: rgba(148, 197, 240, .18);
+}
+
+/* Card glossy + depth */
+html.dark .comp .comp-card {
+  box-shadow:
+    inset 4px 0 0 var(--cat-accent),
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    inset 0 20px 20px -20px rgba(79, 184, 255, .08),
+    0 6px 0 rgba(0, 0, 0, .35),
+    0 16px 32px -12px rgba(0, 0, 0, .5);
+}
+
+html.dark .comp .comp-card:hover {
+  box-shadow:
+    inset 5px 0 0 var(--cat-accent),
+    inset 0 1px 0 rgba(255, 255, 255, .1),
+    inset 0 20px 20px -20px rgba(79, 184, 255, .12),
+    0 10px 0 rgba(0, 0, 0, .4),
+    0 24px 44px -14px rgba(0, 0, 0, .6);
+}
+
+/* Badge kategori — tint kategori tetap terlihat di dark mode */
+html.dark .comp-card .comp-cat {
+  background: color-mix(in srgb, var(--cat-accent) 18%, #10243a);
+  color: color-mix(in srgb, var(--cat-accent) 48%, #fff);
+  border-color: color-mix(in srgb, var(--cat-accent) 65%, transparent);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .3);
+}
+
+/* Badge jenjang */
+html.dark .lvl {
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+}
+
+/* Empty state */
+html.dark .comp .empty {
+  background: rgba(16, 36, 58, .72);
+  color: var(--dm-text-2, #a9bfd2);
+  border-color: rgba(148, 197, 240, .28);
+}
+
+/* Detail button */
+html.dark .card-actions .btn.ghost {
+  background: linear-gradient(180deg, #1877b0 0%, #0a4a7c 100%);
+  color: #fff;
+  border-color: #5fb4e8;
+  box-shadow:
+    0 3px 0 #041d33,
+    0 6px 12px -4px rgba(22, 139, 213, .5);
+}
+
+html.dark .card-actions .btn.ghost:hover {
+  background: linear-gradient(180deg, #1f85bf 0%, #0c5580 100%);
+  box-shadow:
+    0 5px 0 #041d33,
+    0 8px 14px -4px rgba(22, 139, 213, .6);
+}
+
+html.dark .card-actions .btn.ghost:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #041d33;
+}
+
+/* Register button */
+html.dark .card-actions .btn:not(.ghost):not(.is-off) {
+  background: linear-gradient(180deg, #ffd45d 0%, #ffb800 100%);
+  color: #07345f;
+  border-color: #fff;
+  box-shadow:
+    0 3px 0 #b37700,
+    0 6px 12px -4px rgba(255, 184, 0, .45);
+}
+
+html.dark .card-actions .btn:not(.ghost):not(.is-off):hover {
+  background: linear-gradient(180deg, #ffe07a 0%, #ffca33 100%);
+  box-shadow:
+    0 5px 0 #b37700,
+    0 8px 14px -4px rgba(255, 184, 0, .55);
+}
+
+html.dark .card-actions .btn:not(.ghost):not(.is-off):active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #b37700;
+}
+
+/* is-off tetap diatur dark-mode.css */
+
+/* Modal */
+html.dark .modal-in {
+  box-shadow:
+    0 14px 0 rgba(0, 0, 0, .4),
+    0 28px 60px -14px rgba(0, 0, 0, .6),
+    inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   19. REDUCED MOTION — freeze visual state changes
+   ════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   .hero-logo,
   .comp-card,
+  .comp .comp-card,
   .card-loc,
-  .btn {
+  .btn,
+  .card-actions .btn.ghost,
+  .card-actions .btn:not(.ghost):not(.is-off),
+  .modal-x,
+  .comp-search,
+  .comp .filters .chip,
+  .comp .filters button {
     transition: none !important;
+  }
+
+  /* Freeze shadow kartu ke base di light mode */
+  .comp .comp-card:hover {
+    border-color: #c5e6f8;
+    box-shadow:
+      inset 4px 0 0 var(--cat-accent),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 20px 20px -20px rgba(22, 139, 213, .08),
+      0 6px 0 rgba(7, 52, 95, .12),
+      0 16px 32px -12px rgba(7, 52, 95, .18);
+  }
+
+  /* Freeze shadow kartu ke base di dark mode */
+  html.dark .comp .comp-card:hover {
+    border-color: var(--dm-border-2, rgba(148, 197, 240, .28));
+    box-shadow:
+      inset 4px 0 0 var(--cat-accent),
+      inset 0 1px 0 rgba(255, 255, 255, .08),
+      inset 0 20px 20px -20px rgba(79, 184, 255, .08),
+      0 6px 0 rgba(0, 0, 0, .35),
+      0 16px 32px -12px rgba(0, 0, 0, .5);
+  }
+
+  /* Freeze tombol */
+  .card-actions .btn.ghost:hover,
+  .card-actions .btn.ghost:active,
+  .card-actions .btn:not(.ghost):not(.is-off):hover,
+  .card-actions .btn:not(.ghost):not(.is-off):active {
+    transform: none;
+  }
+
+  /* Freeze modal close */
+  .modal-x:hover {
+    transform: none;
   }
 }

@@ -1,48 +1,87 @@
 <!doctype html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#001B36">
-<title>DT Youth Festival 2027 · Young Spirit, Big Impact!</title>
-<meta name="description" content="Daarut Tauhiid Youth Festival 2027 — festival kreativitas, prestasi, dan karya bermanfaat untuk jenjang TK, SD, SMP, dan SMA/K di Bandung. Young Spirit, Big Impact!">
-<meta name="author" content="Sekolah Daarut Tauhiid Indonesia">
-<link rel="canonical" href="https://dtyouthfestival.id/">
-<link rel="icon" type="image/png" href="assets/logo.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DT Youth Festival 2027">
-<meta property="og:title" content="DT Youth Festival 2027 · Young Spirit, Big Impact!">
-<meta property="og:description" content="Panggung kreativitas, prestasi, dan karya bermanfaat untuk generasi muda TK–SMA/K. Bandung, 2027.">
-<meta property="og:image" content="assets/logo.png">
-<meta property="og:locale" content="id_ID">
-<meta name="twitter:card" content="summary_large_image">
+  <!-- Basic SEO -->
+  <meta name="theme-color" content="#001B36">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Sekolah Daarut Tauhiid Indonesia">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Daarut Tauhiid Youth Festival 2027 — festival kreativitas, prestasi, dan karya bermanfaat bagi generasi muda jenjang TK, SD, SMP, dan SMA/K di Bandung.">
 
-<!-- Anti-FOUC theme — HARUS jalan sebelum CSS diload -->
-<script>
-(function () {
-  try {
-    var stored = localStorage.getItem('dtyf-theme');
-    var dark = stored ? stored === 'dark'
-                      : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (dark) {
-      document.documentElement.classList.add('dark');
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', '#081B30');
-    }
-  } catch (e) {}
-})();
-</script>
+  <title>DT Youth Festival 2027 — Young Spirit, Big Impact!</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/animations.css">
-<link rel="stylesheet" href="css/poster-theme.css">
-<link rel="stylesheet" href="css/dark-mode.css">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://dtyouthfest.netlify.app/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DT Youth Festival 2027">
+  <meta property="og:title" content="DT Youth Festival 2027 — Young Spirit, Big Impact!">
+  <meta property="og:description" content="Panggung kreativitas, prestasi, dan karya bermanfaat bagi generasi muda TK–SMA/K. Bandung, 2027.">
+  <meta property="og:url" content="https://dtyouthfest.netlify.app/">
+  <meta property="og:image" content="https://dtyouthfest.netlify.app/assets/image/og-cover.jpg">
+  <meta property="og:image:secure_url" content="https://dtyouthfest.netlify.app/assets/image/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DT Youth Festival 2027 — Young Spirit, Big Impact!">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DT Youth Festival 2027 — Young Spirit, Big Impact!">
+  <meta name="twitter:description" content="Festival kreativitas, prestasi, dan karya bermanfaat bagi generasi muda di Bandung. TK, SD, SMP, dan SMA/K.">
+  <meta name="twitter:image" content="https://dtyouthfest.netlify.app/assets/image/og-cover.jpg">
+  <meta name="twitter:image:alt" content="DT Youth Festival 2027 — Young Spirit, Big Impact!">
+
+  <!-- Anti-FOUC Theme -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("dtyf-theme");
+        var dark = stored
+          ? stored === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (dark) {
+          document.documentElement.classList.add("dark");
+
+          var themeMeta = document.querySelector(
+            'meta[name="theme-color"]'
+          );
+
+          if (themeMeta) {
+            themeMeta.setAttribute("content", "#081B30");
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Main Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/poster-theme.css">
+  <link rel="stylesheet" href="css/dark-mode.css">
 </head>
+
 
 <body class="is-loading">
 
@@ -50,7 +89,7 @@
 <a class="skip" href="#main">Lewati ke konten utama</a>
 
 <!-- ══════════ PRELOADER ══════════ -->
-<div id="preloader" aria-hidden="true">
+<!-- <div id="preloader" aria-hidden="true">
   <button id="preloaderSkip" type="button">Skip intro</button>
   <div class="pl-bg"></div>
   <div class="pl-geo" aria-hidden="true">
@@ -71,7 +110,7 @@
   </div>
   <div class="pl-bar"><div class="pl-fill"></div></div>
   <div class="pl-year">2027</div>
-</div>
+</div> -->
 
 <!-- ══════════ CUSTOM CURSOR ══════════ -->
 <div id="cursor" aria-hidden="true">
@@ -663,6 +702,10 @@ html.dark .rd-note b { color: var(--dm-text, #EAF3FC); }
 
   <!-- ══════════ COMPETITIONS ══════════ -->
   <section class="comp" id="lomba">
+    <div class="comp-stage" aria-hidden="true">
+      <img class="comp-stage__bg" src="assets/image/environment/festival-world.png.jpeg" alt="" loading="lazy" decoding="async">
+      <img class="comp-stage__decor" src="assets/image/decorations/floating-objects.png.jpeg" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="wrap">
       <header class="sec-head split rv">
         <div>
@@ -670,6 +713,9 @@ html.dark .rd-note b { color: var(--dm-text, #EAF3FC); }
           <h2>Temukan lomba<br>sesuai jenjangmu.</h2>
         </div>
         <p class="sec-note">Pilih jenjang kelas untuk menyaring daftar lomba. Klik <b>Lihat detail</b> untuk membaca deskripsi, persyaratan, dan ketentuan lengkap sebelum mendaftar.</p>
+        <div class="comp-mascot" aria-hidden="true">
+          <img src="assets/image/mascots/mascot-main.png.png" alt="" loading="lazy" decoding="async">
+        </div>
       </header>
 
       <div class="comp-controls">
@@ -684,7 +730,7 @@ html.dark .rd-note b { color: var(--dm-text, #EAF3FC); }
       <ul class="comp-grid" id="compGrid"></ul>
 
       <div class="empty" id="compEmpty" hidden>
-        <img src="assets/logo.png" alt="" width="120" height="80" loading="lazy">
+        <img src="assets/image/mascots/mascot-books.png.png" alt="" width="120" height="80" loading="lazy">
         <div>
           <h3>Belum ada lomba untuk filter ini</h3>
           <p>Coba ubah filter gender, jenjang, kategori, atau kata kunci pencarian.</p>
